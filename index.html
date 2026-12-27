@@ -1373,173 +1373,308 @@ button{font-family:inherit;}
   color:var(--ink-2);
 }
 .season-lead strong{color:var(--gold-l); font-weight:800;}
-.season-summary{
+.season-kpis{
   display:grid;
-  grid-template-columns:repeat(3, minmax(0,1fr));
+  grid-template-columns:repeat(2, minmax(0,1fr));
   gap:8px;
 }
-.season-summary div{
+.skpi{
   display:flex;
   flex-direction:column;
-  gap:1px;
-  padding:10px 12px;
-  border-radius:12px;
-  border:1px solid rgba(94,128,170,.22);
-  background:rgba(9,14,22,.55);
+  gap:2px;
   min-width:0;
+  padding:11px 12px 10px;
+  border-radius:14px;
+  border:1px solid rgba(94,128,170,.28);
+  background:linear-gradient(170deg, rgba(27,40,58,.78), rgba(9,14,22,.66));
 }
-.season-summary span{
+.skpi-k{
   font-size:13px;
+  font-weight:700;
+  color:var(--gray);
+  letter-spacing:.01em;
+  line-height:1.3;
+}
+.skpi-v{
+  display:flex;
+  align-items:baseline;
+  gap:3px;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(25px, 7vw, 31px);
+  line-height:1.08;
+  letter-spacing:.01em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.skpi-v small{
+  font-family:var(--font-body);
+  font-size:13.5px;
   font-weight:600;
   color:var(--gray);
+  margin-left:1px;
 }
-.season-summary b{
-  font-family:var(--font-display);
-  font-size:clamp(19px, 5.4vw, 24px);
-  font-weight:700;
-  letter-spacing:.02em;
-  line-height:1.15;
+.skpi.gold .skpi-v b{color:var(--gold-l);}
+.skpi.cyan .skpi-v b{color:var(--cyan-l);}
+.skpi.mint .skpi-v b{color:#6EE7B7;}
+.season-meta{
+  margin:10px 2px 0;
+  font-size:13.5px;
+  font-weight:600;
+  line-height:1.45;
+  color:var(--muted);
+}
+.season-hint{
+  margin:0 3px 8px;
+  font-size:13.5px;
+  font-weight:600;
+  line-height:1.4;
+  color:var(--gray);
+}
+.season-list{display:grid; gap:8px;}
+.season-row{overflow:hidden;}
+.season-row::before{display:none;}
+.season-row.is-open{
+  border-color:rgba(245,183,59,.55);
+  box-shadow:0 14px 32px rgba(0,0,0,.4), 0 0 0 1px rgba(245,183,59,.12), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.rider-toggle{
+  appearance:none;
+  -webkit-appearance:none;
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr) auto 22px;
+  grid-template-areas:
+    "rank name animal chev"
+    "stats stats stats stats";
+  align-items:center;
+  column-gap:8px;
+  row-gap:6px;
+  width:100%;
+  min-height:58px;
+  padding:12px 12px 11px 14px;
+  border:0;
+  background:transparent;
   color:var(--ink);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease;
+}
+.rider-toggle:hover{background:rgba(125,165,210,.05);}
+.rider-toggle:active{background:rgba(125,165,210,.09);}
+.rider-toggle:focus-visible{outline:2px solid var(--cyan-l); outline-offset:-3px; border-radius:18px;}
+.sr-rank{
+  grid-area:rank;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:1px;
+  font-family:var(--font-display);
+  color:var(--gold-l);
+  font-variant-numeric:tabular-nums;
+  line-height:1;
   white-space:nowrap;
 }
-.season-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:10px;
-}
-.rider{padding:16px 16px 14px;}
-.rider-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:10px;
-}
-.rider-name{
-  font-size:20px;
+.sr-rank b{font-size:23px; font-weight:700; letter-spacing:.01em;}
+.sr-rank small{font-family:var(--font-body); font-size:11.5px; font-weight:700; color:var(--gray);}
+.sr-name{
+  grid-area:name;
+  min-width:0;
+  font-size:17.5px;
   font-weight:800;
   color:var(--ink);
+  line-height:1.25;
   white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
-.rider-name .team{
-  font-size:14px;
+.sr-name .team{
+  font-size:13px;
   font-weight:700;
   color:var(--cyan-l);
   margin-left:2px;
 }
-.badge-steady{
-  flex:none;
-  font-size:12.5px;
-  font-weight:700;
-  letter-spacing:.02em;
-  padding:3px 10px;
-  border-radius:999px;
-  border:1px solid rgba(245,183,59,.6);
-  background:rgba(245,183,59,.12);
-  color:var(--gold-l);
-  white-space:nowrap;
-}
-.dots-row{
-  display:grid;
-  grid-template-columns:auto 1fr auto;
+.sr-animal{
+  grid-area:animal;
+  justify-self:end;
+  display:inline-flex;
   align-items:center;
-  gap:10px;
-  margin-bottom:12px;
-}
-.bar-k{
-  font-size:14.5px;
-  font-weight:700;
-  color:var(--gray);
-  white-space:nowrap;
-}
-.round-dots{
-  display:flex;
-  gap:5px;
+  gap:4px;
   min-width:0;
-}
-.round-dot{
-  flex:1;
-  height:9px;
-  border-radius:999px;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(120,160,205,.16);
-}
-.round-dot.is-done{
-  background:linear-gradient(90deg, #F5B73B, #FFDC82);
-  border-color:transparent;
-  box-shadow:0 0 8px rgba(245,183,59,.3);
-}
-.dots-val{
-  font-family:var(--font-display);
-  font-size:19px;
-  font-weight:600;
-  letter-spacing:.02em;
-  color:var(--gold-l);
+  line-height:1;
   white-space:nowrap;
-  font-variant-numeric:tabular-nums;
+  color:var(--a, var(--gray));
+  font-size:14px;
+  font-weight:800;
 }
-.dots-val small{
-  font-family:var(--font-body);
-  font-size:12.5px;
-  font-weight:600;
-  color:var(--gray);
-  margin-left:1px;
-}
-.bars{display:grid; gap:10px;}
-.bar-top{
+.sr-animal .animal-emoji{font-size:21px;}
+.sr-animal-txt{display:none;}
+.sr-stats{
+  grid-area:stats;
   display:flex;
   align-items:baseline;
   justify-content:space-between;
-  gap:8px;
-  margin-bottom:4px;
+  gap:4px 10px;
+  min-width:0;
+  padding-left:2px;
 }
-.bar-v{
+.sr-stat{
+  display:inline-flex;
+  align-items:baseline;
+  gap:3px;
+  white-space:nowrap;
+  line-height:1.2;
+}
+.sr-k{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+  margin-right:1px;
+}
+.sr-stat b{
   font-family:var(--font-display);
   font-size:19px;
+  font-weight:700;
+  letter-spacing:.01em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.sr-stat i{
+  font-style:normal;
+  font-size:12px;
   font-weight:600;
+  color:var(--gray);
+}
+.sr-stat.st-done b{color:var(--gold-l);}
+.sr-stat.st-wkg b{color:var(--cyan-l);}
+.sr-chev{
+  grid-area:chev;
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:22px;
+  height:22px;
+  font-size:14px;
+  line-height:1;
+  color:var(--cyan-l);
+  transition:transform .22s ease, color .2s ease;
+}
+.rider-toggle[aria-expanded="true"] .sr-chev{transform:rotate(180deg); color:var(--gold-l);}
+
+/* ── 겨울 시즌 누적 — 펼침 상세 ──────────────────────────────────────── */
+.rider-panel{
+  padding:4px 13px 15px;
+  border-top:1px solid rgba(94,128,170,.25);
+  animation:panelIn .24s ease both;
+}
+.detail-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+  gap:8px;
+  margin-top:11px;
+}
+.dstat{
+  min-width:0;
+  padding:10px 11px 10px;
+  border-radius:12px;
+  border:1px solid rgba(94,128,170,.24);
+  background:rgba(9,14,22,.55);
+}
+.dstat-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  margin-bottom:1px;
+}
+.dstat-k{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--gray);
+  line-height:1.3;
+  white-space:nowrap;
+}
+.dstat-badge{
+  flex:none;
+  font-size:11.5px;
+  font-weight:700;
   letter-spacing:.02em;
+  padding:1px 7px;
+  border-radius:999px;
+  border:1px solid rgba(245,183,59,.6);
+  background:rgba(245,183,59,.14);
+  color:var(--gold-l);
+  white-space:nowrap;
+}
+.dstat-v{
+  display:flex;
+  align-items:baseline;
+  gap:3px;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(21px, 6vw, 25px);
+  line-height:1.12;
+  letter-spacing:.01em;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
-.bar-v small{
+.dstat-v small{
   font-family:var(--font-body);
   font-size:12.5px;
   font-weight:600;
   color:var(--gray);
   margin-left:1px;
 }
-.bar{
-  height:10px;
+.dmeter{
+  height:7px;
+  margin-top:7px;
   border-radius:999px;
   background:rgba(255,255,255,.07);
   border:1px solid rgba(120,160,205,.16);
   overflow:hidden;
 }
-.bar-fill{
+.dmeter-fill{
   display:block;
   height:100%;
   border-radius:999px;
 }
-.bar-fill.gold{
-  background:linear-gradient(90deg, #D69A1F, #F5B73B 60%, #FFDC82);
-  box-shadow:0 0 12px rgba(245,183,59,.35);
+.dmeter-fill.gold{background:linear-gradient(90deg, #D69A1F, #F5B73B 60%, #FFDC82); box-shadow:0 0 10px rgba(245,183,59,.35);}
+.dmeter-fill.cyan{background:linear-gradient(90deg, #0EA5E9, #38BDF8 60%, #7DD3FC); box-shadow:0 0 10px rgba(56,189,248,.3);}
+.dmeter-fill.mint{background:linear-gradient(90deg, #10B981, #34D399 60%, #A7F3D0); box-shadow:0 0 10px rgba(52,211,153,.3);}
+.dstat-dots{
+  display:flex;
+  gap:4px;
+  margin-top:8px;
 }
-.bar-fill.cyan{
-  background:linear-gradient(90deg, #0EA5E9, #38BDF8 60%, #7DD3FC);
-  box-shadow:0 0 12px rgba(56,189,248,.3);
+.dstat-dot{
+  flex:1;
+  height:7px;
+  border-radius:999px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(120,160,205,.16);
 }
-.bar-fill.mint{
-  background:linear-gradient(90deg, #10B981, #34D399 60%, #A7F3D0);
-  box-shadow:0 0 12px rgba(52,211,153,.3);
+.dstat-dot.is-done{
+  background:linear-gradient(90deg, #F5B73B, #FFDC82);
+  border-color:transparent;
+  box-shadow:0 0 8px rgba(245,183,59,.3);
 }
-/* ── 겨울 시즌 누적 — 만난 훈련 동물 ─────────────────────────────────── */
-.season-animals{
-  margin-top:12px;
+.dstat-note{
+  margin:5px 0 0;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.4;
+  color:var(--muted);
+}
+.detail-section{
+  margin-top:13px;
   padding-top:12px;
   border-top:1px solid rgba(94,128,170,.22);
 }
-.season-animals-head{
+.detail-sec-head{
   display:flex;
   flex-wrap:wrap;
   align-items:baseline;
@@ -1547,6 +1682,15 @@ button{font-family:inherit;}
   gap:2px 10px;
   margin-bottom:8px;
 }
+.detail-sec-title{
+  margin:0;
+  font-size:14px;
+  font-weight:700;
+  color:var(--gray);
+  letter-spacing:.01em;
+  line-height:1.4;
+}
+.detail-section > .detail-sec-title{margin-bottom:8px;}
 .season-top{
   margin-left:auto;
   font-size:14px;
@@ -1596,6 +1740,76 @@ button{font-family:inherit;}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
 }
 .animal-chip.is-top b{color:var(--a);}
+.round-log{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:6px;
+}
+.round-log-item{
+  display:grid;
+  grid-template-columns:50px minmax(0,1fr);
+  align-items:baseline;
+  column-gap:10px;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid rgba(94,128,170,.2);
+  background:rgba(9,14,22,.42);
+}
+.round-log-item.is-empty{opacity:.74;}
+.round-log-r{
+  font-size:13px;
+  font-weight:800;
+  color:var(--gold-l);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  line-height:1.5;
+}
+.round-log-item.is-empty .round-log-r{color:var(--muted);}
+.round-log-main{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:1px;
+}
+.round-log-val{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:1px 8px;
+  min-width:0;
+}
+.round-log-time{
+  font-family:var(--font-display);
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  line-height:1.25;
+}
+.round-log-sub{
+  font-size:13px;
+  font-weight:600;
+  color:var(--gray);
+  white-space:nowrap;
+}
+.round-log-memo{
+  font-size:13.5px;
+  font-weight:600;
+  line-height:1.45;
+  color:var(--ink-2);
+  overflow-wrap:anywhere;
+}
+.round-log-memo .animal-emoji{font-size:15px; margin-right:3px;}
+.round-log-empty{
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--muted);
+  line-height:1.5;
+}
 .season-scale{
   margin:10px 4px 0;
   font-size:13px;
@@ -1607,6 +1821,116 @@ button{font-family:inherit;}
   font-size:14px;
   line-height:1.5;
   color:var(--gray);
+}
+
+/* ── 플라이바이 공개 설정 안내 ────────────────────────────────────────── */
+.flyby-privacy{
+  margin:0 0 12px;
+  padding:14px 16px 13px;
+  border-color:rgba(245,183,59,.46);
+  background:
+    radial-gradient(120% 180% at 100% 0%, rgba(245,183,59,.13), transparent 58%),
+    linear-gradient(165deg, rgba(27,39,56,.92), rgba(12,19,30,.94));
+}
+.flyby-privacy-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 10px;
+  margin-bottom:6px;
+}
+.flyby-privacy-badge{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  padding:3px 10px;
+  border-radius:999px;
+  border:1px solid rgba(245,183,59,.65);
+  background:rgba(245,183,59,.14);
+  color:var(--gold-l);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  line-height:1.4;
+}
+.flyby-privacy-title{
+  margin:0;
+  font-size:16.5px;
+  font-weight:800;
+  letter-spacing:-.01em;
+  color:var(--ink);
+  line-height:1.35;
+}
+.flyby-privacy-title strong{color:var(--gold-l); font-weight:800;}
+.flyby-privacy-desc{
+  margin:0 0 9px;
+  font-size:14.5px;
+  font-weight:600;
+  line-height:1.55;
+  color:var(--ink-2);
+}
+.flyby-privacy-desc strong{color:var(--ink); font-weight:800;}
+.flyby-privacy-path{
+  display:block;
+  margin:0;
+  padding:8px 11px;
+  border-radius:10px;
+  border:1px solid rgba(56,189,248,.3);
+  background:rgba(8,14,23,.62);
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.55;
+  color:var(--cyan-l);
+}
+.flyby-privacy-path-k{
+  display:inline-block;
+  margin-right:6px;
+  padding:1px 7px;
+  border-radius:6px;
+  background:rgba(56,189,248,.16);
+  color:var(--cyan-l);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  vertical-align:1px;
+}
+
+/* ── 겨울 시즌 누적 · 플라이바이 안내 (넓은 화면) ────────────────────── */
+@media (min-width:520px){
+  .sr-stats{justify-content:flex-start; gap:22px;}
+}
+@media (min-width:780px){
+  .season-kpis{grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px;}
+  .skpi{padding:13px 14px 12px;}
+  .rider-toggle{
+    grid-template-columns:42px auto auto minmax(0,1fr) auto 22px;
+    grid-template-areas:"rank name animal . stats chev";
+    column-gap:12px;
+    row-gap:0;
+    padding:13px 16px;
+    min-height:62px;
+  }
+  .sr-name{font-size:19px; max-width:190px;}
+  .sr-name .team{font-size:14px;}
+  .sr-animal{
+    justify-self:start;
+    gap:6px;
+    padding:4px 11px 4px 9px;
+    border-radius:999px;
+    border:1px solid rgba(var(--a-rgb, 94,128,170), .6);
+    background:rgba(var(--a-rgb, 94,128,170), .10);
+    color:var(--ink);
+    font-size:14.5px;
+  }
+  .sr-animal-txt{display:inline; color:var(--a);}
+  .sr-stats{justify-content:flex-end; gap:20px; padding-left:0;}
+  .sr-stat b{font-size:20px;}
+  .rider-panel{padding:6px 18px 18px;}
+  .detail-grid{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; margin-top:13px;}
+  .round-log{grid-template-columns:repeat(2, minmax(0,1fr));}
+  .flyby-privacy{padding:16px 20px 15px;}
 }
 
 /* ── 푸터 ─────────────────────────────────────────────────────────────── */
@@ -1628,7 +1952,6 @@ button{font-family:inherit;}
   .animal-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
 }
 @media (min-width:720px){
-  .season-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px;}
   .control-top{
     grid-template-columns:auto auto 1fr;
     grid-template-areas:"clock play speed";
@@ -1887,6 +2210,15 @@ button{font-family:inherit;}
 
     <!-- ── 탭 2: 플라이바이 ──────────────────────────────────────────── -->
     <section id="panel-flyby" class="tab-panel" role="tabpanel" aria-labelledby="tab-flyby" hidden>
+      <div class="card flyby-privacy" role="note" aria-label="스트라바 플라이바이 공개 설정 안내">
+        <div class="flyby-privacy-head">
+          <span class="flyby-privacy-badge">참여 조건</span>
+          <p class="flyby-privacy-title">스트라바 <strong>플라이바이(Flyby) 공개</strong> 설정이 필요해요</p>
+        </div>
+        <p class="flyby-privacy-desc"><strong>스트라바(Strava)에서 Flyby를 '공개(Everyone)'로 설정해 둔 분만</strong> 이 화면에 함께 표시됩니다. 활동 공개 범위도 'Everyone'이어야 보여요.</p>
+        <p class="flyby-privacy-path"><span class="flyby-privacy-path-k">설정 경로</span> 스트라바 앱/웹 → 설정 → 공개 범위 관리(Privacy Controls) → Flyby → Everyone(모두)</p>
+      </div>
+
       <p class="flyby-notice">※ 예시 리플레이 (실제 주행 파일 반영 시 초 단위 재현)</p>
 
       <div class="flyby-grid">
@@ -1978,16 +2310,14 @@ button{font-family:inherit;}
           <span class="pill-sample">예시 화면</span>
         </div>
         <p class="season-lead">매주·격주 이어지는 겨울 실내 레이스. 서열보다 <strong>꾸준함</strong>이 쌓이는 모습을 미리 보여드립니다.</p>
-        <div class="season-summary">
-          <div><span>예시 시즌</span><b>6회</b></div>
-          <div><span>1회 코스</span><b>31.1km</b></div>
-          <div><span>1회 획득고도</span><b>280m</b></div>
-        </div>
+        <div id="seasonKpis" class="season-kpis" role="group" aria-label="겨울 시즌 전체 요약 (예시 수치)"></div>
+        <p id="seasonMeta" class="season-meta"></p>
       </div>
 
-      <div id="seasonRiders" class="season-grid"></div>
-      <p class="season-scale">※ 평균 W/kg 게이지는 0~5.0 W/kg 기준, 거리·고도 막대는 6회 완주 기준입니다.</p>
-      <p class="season-note">※ 실제 회차가 쌓이면 회원별 누적 그래프와 그날 만난 훈련 동물이 자동으로 채워집니다.</p>
+      <p class="season-hint">※ 회원 줄을 누르면 그 회원의 세부 기록이 펼쳐집니다.</p>
+      <div id="seasonRiders" class="season-list" role="list" aria-label="회원별 겨울 시즌 누적 기록"></div>
+      <p id="seasonScale" class="season-scale"></p>
+      <p class="season-note">※ 실제 회차가 쌓이면 회원별 누적 기록과 그날 만난 훈련 동물이 자동으로 채워집니다.</p>
     </section>
   </main>
 
@@ -2054,15 +2384,59 @@ button{font-family:inherit;}
     }
   ];
 
-  /* 겨울 시즌 누적 미리보기 (예시) */
+  /* 겨울 시즌 누적 미리보기 (예시)
+     · 회차가 끝날 때마다 riders[i].rounds[회차-1]에 그 회차 기록을 넣습니다 (참여하지 않은 회차는 null).
+     · 완주 횟수·누적 거리/고도·평균 파워/W/kg·최고 기록·만난 동물·상단 전체 요약은 이 기록에서 자동 계산됩니다. */
   const SEASON_DATA = {
     plannedRounds: 6,
+    courseKm: 31.1,
+    courseElevM: 280,
     wkgMax: 5.0,
     riders: [
-      { name: '홍OO', team: '[RCS]', finished: 5, distanceKm: 155.5, elevationM: 1400, avgWkg: 4.0, animals: { lion: 2, cheetah: 1, boar: 1, cow: 1 } },
-      { name: '김OO', team: '[RCS]', finished: 6, distanceKm: 186.6, elevationM: 1680, avgWkg: 3.8, animals: { boar: 3, cow: 2, wolf: 1 } },
-      { name: '이OO', team: '[RCS]', finished: 4, distanceKm: 124.4, elevationM: 1120, avgWkg: 3.5, animals: { cheetah: 2, cow: 1, turtle: 1 } },
-      { name: '노OO', team: '[RCS]', finished: 6, distanceKm: 186.6, elevationM: 1680, avgWkg: 3.1, animals: { cow: 4, camel: 1, turtle: 1 } }
+      {
+        name: '홍OO', team: '[RCS]',
+        rounds: [
+          { time: '45:42', powerW: 248, wkg: 4.0, animal: 'lion', memo: '막판 스퍼트로 선두를 지켰어요' },
+          { time: '46:09', powerW: 252, wkg: 4.1, animal: 'lion', memo: '마지막 한 방, 스프린트로 다시 1위' },
+          { time: '46:35', powerW: 245, wkg: 3.9, animal: 'cheetah', memo: '초반 고강도 인터벌로 치고 나갔어요' },
+          { time: '46:31', powerW: 248, wkg: 4.0, animal: 'boar', memo: '업힐에서 스위트스팟 페이스 유지' },
+          { time: '46:55', powerW: 247, wkg: 4.0, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
+          null
+        ]
+      },
+      {
+        name: '김OO', team: '[RCS]',
+        rounds: [
+          { time: '47:18', powerW: 231, wkg: 3.8, animal: 'boar', memo: '업힐에서 스위트스팟 페이스로 추월' },
+          { time: '46:50', powerW: 237, wkg: 3.8, animal: 'boar', memo: '업힐에서 같은 페이스로 다시 추월' },
+          { time: '46:44', powerW: 241, wkg: 3.9, animal: 'wolf', memo: '고강도 구간에서 격차를 좁혔어요' },
+          { time: '47:20', powerW: 229, wkg: 3.7, animal: 'boar', memo: '흔들린 날에도 스위트스팟 사수' },
+          { time: '46:58', powerW: 238, wkg: 3.9, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
+          { time: '47:06', powerW: 230, wkg: 3.7, animal: 'cow', memo: '페이스 지키며 6회 개근' }
+        ]
+      },
+      {
+        name: '이OO', team: '[RCS]',
+        rounds: [
+          { time: '49:05', powerW: 215, wkg: 3.5, animal: 'cheetah', memo: '초반 고강도 인터벌로 치고 나가' },
+          { time: '49:50', powerW: 216, wkg: 3.5, animal: 'cheetah', memo: '또 한 번 인터벌로 초반 선두를 잡았어요' },
+          null,
+          { time: '49:58', powerW: 216, wkg: 3.5, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
+          { time: '51:30', powerW: 216, wkg: 3.4, animal: 'turtle', memo: '천천히 낮은 강도로 회복 라이딩' },
+          null
+        ]
+      },
+      {
+        name: '노OO', team: '[RCS]',
+        rounds: [
+          { time: '52:30', powerW: 190, wkg: 3.1, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
+          { time: '52:05', powerW: 192, wkg: 3.1, animal: 'cow', memo: '같은 페이스로 흔들림 없이 완주' },
+          { time: '51:40', powerW: 195, wkg: 3.2, animal: 'cow', memo: '오늘은 페이스가 살짝 올라왔어요' },
+          { time: '53:10', powerW: 186, wkg: 3.0, animal: 'camel', memo: '길게 이어가는 저강도 지구력 라이딩' },
+          { time: '52:20', powerW: 192, wkg: 3.1, animal: 'cow', memo: '변함없이 꾸준한 베이스 페이스' },
+          { time: '52:48', powerW: 193, wkg: 3.1, animal: 'turtle', memo: '천천히 회복 라이딩으로 마무리' }
+        ]
+      }
     ]
   };
 
@@ -2355,117 +2729,322 @@ button{font-family:inherit;}
   /* ════════════════════════════════════════════════════════════════════
      탭 3: 겨울 시즌 누적
      ════════════════════════════════════════════════════════════════════ */
+  const seasonKpis = document.getElementById('seasonKpis');
+  const seasonMeta = document.getElementById('seasonMeta');
+  const seasonScale = document.getElementById('seasonScale');
   const seasonRiders = document.getElementById('seasonRiders');
+  const seasonRows = [];
+  const seasonOpen = { index: -1 };
 
-  function buildBarRow(label, valueText, unit, pct, fillClass, ariaLabel) {
-    const wrap = el('div', 'bar-row');
-    const top = el('div', 'bar-top');
-    top.appendChild(el('span', 'bar-k', label));
-    const val = el('span', 'bar-v');
-    val.appendChild(document.createTextNode(valueText + ' '));
-    val.appendChild(el('small', null, unit));
-    top.appendChild(val);
-    const bar = el('div', 'bar');
-    bar.setAttribute('role', 'img');
-    bar.setAttribute('aria-label', ariaLabel);
-    const fill = el('i', 'bar-fill ' + fillClass);
-    fill.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
-    bar.appendChild(fill);
-    wrap.appendChild(top);
-    wrap.appendChild(bar);
-    return wrap;
+  function timeToSec(label) {
+    const parts = String(label).split(':');
+    return Number(parts[0]) * 60 + Number(parts[1]);
+  }
+  function fmtKm(km) {
+    return km.toFixed(1);
+  }
+
+  /* 회원의 회차별 기록(rounds)에서 누적 지표를 계산 */
+  function buildSeasonStats(rider) {
+    const rounds = rider.rounds || [];
+    const animals = {};
+    let finished = 0, wkgSum = 0, powerSum = 0;
+    let best = null;
+    rounds.forEach(function (rec, idx) {
+      if (!rec) return;
+      finished += 1;
+      if (ANIMALS[rec.animal]) animals[rec.animal] = (animals[rec.animal] || 0) + 1;
+      wkgSum += rec.wkg;
+      powerSum += rec.powerW;
+      const sec = timeToSec(rec.time);
+      if (best === null || sec < best.sec) {
+        best = { sec: sec, time: rec.time, round: idx + 1, powerW: rec.powerW };
+      }
+    });
+    const animalKeys = Object.keys(animals).sort(function (a, b) {
+      return animals[b] - animals[a];
+    });
+    return {
+      name: rider.name, team: rider.team, rounds: rounds,
+      finished: finished,
+      distanceKm: finished * SEASON_DATA.courseKm,
+      elevationM: finished * SEASON_DATA.courseElevM,
+      avgWkg: finished ? wkgSum / finished : 0,
+      avgPowerW: finished ? Math.round(powerSum / finished) : 0,
+      animals: animals, animalKeys: animalKeys,
+      topAnimal: animalKeys.length ? animalKeys[0] : null,
+      best: best
+    };
+  }
+
+  /* 순서: 완주 횟수 많은 순 → 누적 거리 많은 순 → 평균 W/kg 높은 순 */
+  function getSeasonStats() {
+    return SEASON_DATA.riders.map(buildSeasonStats).sort(function (a, b) {
+      if (b.finished !== a.finished) return b.finished - a.finished;
+      if (Math.abs(b.distanceKm - a.distanceKm) > 1e-9) return b.distanceKm - a.distanceKm;
+      return b.avgWkg - a.avgWkg;
+    });
+  }
+
+  function renderSeasonKpis(stats) {
+    seasonKpis.replaceChildren();
+    const participants = stats.filter(function (s) { return s.finished > 0; }).length;
+    const totalKm = stats.reduce(function (s, x) { return s + x.distanceKm; }, 0);
+    const totalElev = stats.reduce(function (s, x) { return s + x.elevationM; }, 0);
+    const totalFinished = stats.reduce(function (s, x) { return s + x.finished; }, 0);
+    [
+      { cls: '', k: 'RCS 총 참가인원', v: fmtNum(participants), unit: '명' },
+      { cls: 'gold', k: '총 누적거리', v: fmtKm(totalKm), unit: 'km' },
+      { cls: 'cyan', k: '총 누적고도', v: fmtNum(totalElev), unit: 'm' },
+      { cls: 'mint', k: '총 완주 횟수', v: fmtNum(totalFinished), unit: '회' }
+    ].forEach(function (item) {
+      const tile = el('div', 'skpi' + (item.cls ? ' ' + item.cls : ''));
+      tile.appendChild(el('span', 'skpi-k', item.k));
+      const val = el('span', 'skpi-v');
+      val.appendChild(el('b', null, item.v));
+      val.appendChild(el('small', null, item.unit));
+      tile.appendChild(val);
+      seasonKpis.appendChild(tile);
+    });
+    setText(seasonMeta, '예시 시즌 ' + SEASON_DATA.plannedRounds + '회 · 1회 코스 ' +
+      fmtKm(SEASON_DATA.courseKm) + 'km · 1회 획득고도 ' + fmtNum(SEASON_DATA.courseElevM) + 'm');
+    setText(seasonScale, '※ 평균 W/kg 게이지는 0~' + SEASON_DATA.wkgMax.toFixed(1) +
+      ' W/kg 기준, 거리·고도 막대는 ' + SEASON_DATA.plannedRounds + '회 완주 기준입니다.');
+  }
+
+  function buildDetailTile(opts) {
+    const tile = el('div', 'dstat');
+    const head = el('div', 'dstat-head');
+    head.appendChild(el('span', 'dstat-k', opts.label));
+    if (opts.badge) head.appendChild(el('span', 'dstat-badge', opts.badge));
+    tile.appendChild(head);
+    const val = el('div', 'dstat-v');
+    val.appendChild(el('b', null, opts.value));
+    if (opts.unit) val.appendChild(el('small', null, opts.unit));
+    tile.appendChild(val);
+    if (opts.meterPct !== undefined) {
+      const meter = el('div', 'dmeter');
+      meter.setAttribute('role', 'img');
+      meter.setAttribute('aria-label', opts.meterAria);
+      const fill = el('i', 'dmeter-fill ' + opts.meterClass);
+      fill.style.width = Math.max(0, Math.min(100, opts.meterPct)).toFixed(1) + '%';
+      meter.appendChild(fill);
+      tile.appendChild(meter);
+    }
+    if (opts.dots) {
+      const dots = el('div', 'dstat-dots');
+      dots.setAttribute('role', 'img');
+      dots.setAttribute('aria-label', opts.dotsAria);
+      opts.dots.forEach(function (on) {
+        dots.appendChild(el('span', 'dstat-dot' + (on ? ' is-done' : '')));
+      });
+      tile.appendChild(dots);
+    }
+    if (opts.note) tile.appendChild(el('p', 'dstat-note', opts.note));
+    return tile;
+  }
+
+  function closeOpenSeasonRow() {
+    if (seasonOpen.index < 0) return;
+    const ref = seasonRows[seasonOpen.index];
+    if (ref) {
+      ref.btn.setAttribute('aria-expanded', 'false');
+      ref.panel.hidden = true;
+      ref.row.classList.remove('is-open');
+    }
+    seasonOpen.index = -1;
+  }
+
+  function buildSeasonRow(st, idx) {
+    const planned = SEASON_DATA.plannedRounds;
+    const row = el('article', 'card season-row');
+    row.setAttribute('role', 'listitem');
+
+    const btn = el('button', 'rider-toggle');
+    btn.type = 'button';
+    btn.id = 'seasonToggle-' + idx;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'seasonPanel-' + idx);
+
+    const rank = el('span', 'sr-rank');
+    rank.appendChild(el('b', null, String(idx + 1)));
+    rank.appendChild(el('small', null, '위'));
+    btn.appendChild(rank);
+
+    const name = el('span', 'sr-name');
+    name.appendChild(document.createTextNode(st.name + ' '));
+    name.appendChild(el('span', 'team', st.team));
+    btn.appendChild(name);
+
+    if (st.topAnimal && ANIMALS[st.topAnimal]) {
+      const topA = ANIMALS[st.topAnimal];
+      const animal = el('span', 'sr-animal tone-' + topA.tone);
+      const emo = el('span', 'animal-emoji', topA.emoji);
+      emo.setAttribute('aria-hidden', 'true');
+      animal.appendChild(emo);
+      animal.appendChild(el('span', 'sr-animal-txt', topA.name));
+      animal.title = '대표 동물 · ' + topA.name + ' ' + topA.full;
+      btn.appendChild(animal);
+    }
+
+    const stats = el('span', 'sr-stats');
+    const doneStat = el('span', 'sr-stat st-done');
+    doneStat.appendChild(el('span', 'sr-k', '완주'));
+    doneStat.appendChild(el('b', null, String(st.finished)));
+    doneStat.appendChild(el('i', null, '회'));
+    stats.appendChild(doneStat);
+    const distStat = el('span', 'sr-stat st-dist');
+    distStat.appendChild(el('span', 'sr-k', '누적'));
+    distStat.appendChild(el('b', null, fmtKm(st.distanceKm)));
+    distStat.appendChild(el('i', null, 'km'));
+    stats.appendChild(distStat);
+    const wkgStat = el('span', 'sr-stat st-wkg');
+    wkgStat.appendChild(el('span', 'sr-k', '평균'));
+    wkgStat.appendChild(el('b', null, st.avgWkg.toFixed(1)));
+    wkgStat.appendChild(el('i', null, 'W/kg'));
+    stats.appendChild(wkgStat);
+    btn.appendChild(stats);
+
+    const chev = el('span', 'sr-chev', '▾');
+    chev.setAttribute('aria-hidden', 'true');
+    btn.appendChild(chev);
+
+    row.appendChild(btn);
+
+    /* 상세 패널 — 처음에는 모두 접힘 */
+    const panel = el('div', 'rider-panel');
+    panel.id = 'seasonPanel-' + idx;
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('aria-labelledby', btn.id);
+    panel.hidden = true;
+
+    const grid = el('div', 'detail-grid');
+    grid.appendChild(buildDetailTile({
+      label: '누적 거리', value: fmtKm(st.distanceKm), unit: 'km',
+      meterPct: st.distanceKm / (planned * SEASON_DATA.courseKm) * 100,
+      meterClass: 'gold', meterAria: '누적 거리 ' + fmtKm(st.distanceKm) + '킬로미터'
+    }));
+    grid.appendChild(buildDetailTile({
+      label: '누적 고도', value: fmtNum(st.elevationM), unit: 'm',
+      meterPct: st.elevationM / (planned * SEASON_DATA.courseElevM) * 100,
+      meterClass: 'cyan', meterAria: '누적 고도 ' + fmtNum(st.elevationM) + '미터'
+    }));
+    grid.appendChild(buildDetailTile({
+      label: '평균 W/kg', value: st.avgWkg.toFixed(1), unit: 'W/kg',
+      meterPct: st.avgWkg / SEASON_DATA.wkgMax * 100,
+      meterClass: 'mint', meterAria: '평균 ' + st.avgWkg.toFixed(1) + ' 와트 퍼 킬로그램'
+    }));
+    grid.appendChild(buildDetailTile({
+      label: '완주 횟수', value: st.finished + ' / ' + planned, unit: '회',
+      badge: st.finished >= planned ? planned + '회 개근' : '',
+      dots: st.rounds.map(function (rec) { return !!rec; }),
+      dotsAria: planned + '회 중 ' + st.finished + '회 완주'
+    }));
+    grid.appendChild(buildDetailTile({
+      label: '평균 파워', value: fmtNum(st.avgPowerW), unit: 'W'
+    }));
+    grid.appendChild(buildDetailTile({
+      label: '최고 기록', value: st.best ? st.best.time : '-',
+      note: st.best ? st.best.round + '회차 · ' + st.best.powerW + 'W' : '기록 없음'
+    }));
+    panel.appendChild(grid);
+
+    /* 만난 훈련 동물 전체 목록 */
+    if (st.animalKeys.length) {
+      const sec = el('div', 'detail-section');
+      const secHead = el('div', 'detail-sec-head');
+      secHead.appendChild(el('h4', 'detail-sec-title', '만난 훈련 동물'));
+      const topA = ANIMALS[st.topAnimal];
+      const topTxt = el('span', 'season-top');
+      topTxt.appendChild(document.createTextNode('가장 많은 동물 '));
+      const topStrong = el('b', 'tone-' + topA.tone);
+      const topEmo = el('span', 'animal-emoji', topA.emoji);
+      topEmo.setAttribute('aria-hidden', 'true');
+      topStrong.appendChild(topEmo);
+      topStrong.appendChild(document.createTextNode(topA.name + ' · ' + topA.label));
+      topTxt.appendChild(topStrong);
+      secHead.appendChild(topTxt);
+      sec.appendChild(secHead);
+
+      const chips = el('div', 'animal-chips');
+      chips.setAttribute('role', 'list');
+      chips.setAttribute('aria-label', st.name + ' 님이 만난 훈련 동물');
+      st.animalKeys.forEach(function (k) {
+        const a = ANIMALS[k];
+        const chip = el('span', 'animal-chip tone-' + a.tone + (k === st.topAnimal ? ' is-top' : ''));
+        chip.setAttribute('role', 'listitem');
+        const em = el('span', 'animal-chip-emoji', a.emoji);
+        em.setAttribute('aria-hidden', 'true');
+        chip.appendChild(em);
+        chip.appendChild(document.createTextNode(a.name));
+        chip.appendChild(el('b', null, '×' + st.animals[k]));
+        chip.title = a.name + ' · ' + a.full + ' — ' + a.zone;
+        chips.appendChild(chip);
+      });
+      sec.appendChild(chips);
+      panel.appendChild(sec);
+    }
+
+    /* 회차별 참여 요약 */
+    const logSec = el('div', 'detail-section');
+    logSec.appendChild(el('h4', 'detail-sec-title', '회차별 참여 요약'));
+    const log = el('ol', 'round-log');
+    for (let i = 0; i < planned; i++) {
+      const rec = st.rounds[i];
+      const item = el('li', 'round-log-item' + (rec ? '' : ' is-empty'));
+      item.appendChild(el('span', 'round-log-r', (i + 1) + '회차'));
+      const main = el('span', 'round-log-main');
+      if (rec) {
+        const val = el('span', 'round-log-val');
+        val.appendChild(el('span', 'round-log-time', rec.time));
+        val.appendChild(el('span', 'round-log-sub', rec.powerW + 'W · ' + rec.wkg.toFixed(1) + ' W/kg'));
+        main.appendChild(val);
+        const a = ANIMALS[rec.animal];
+        const memo = el('span', 'round-log-memo');
+        if (a) {
+          const em = el('span', 'animal-emoji', a.emoji);
+          em.setAttribute('aria-hidden', 'true');
+          memo.appendChild(em);
+          memo.appendChild(document.createTextNode(a.name + ' · ' + a.label + ' — ' + rec.memo));
+        } else {
+          memo.textContent = rec.memo;
+        }
+        main.appendChild(memo);
+      } else {
+        main.appendChild(el('span', 'round-log-empty', '아직 기록 없음'));
+      }
+      item.appendChild(main);
+      log.appendChild(item);
+    }
+    logSec.appendChild(log);
+    panel.appendChild(logSec);
+
+    row.appendChild(panel);
+
+    btn.addEventListener('click', function () {
+      const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+      closeOpenSeasonRow();
+      if (!wasOpen) {
+        btn.setAttribute('aria-expanded', 'true');
+        panel.hidden = false;
+        row.classList.add('is-open');
+        seasonOpen.index = idx;
+      }
+    });
+
+    return { row: row, btn: btn, panel: panel };
   }
 
   function renderSeason() {
     seasonRiders.replaceChildren();
-    const planned = SEASON_DATA.plannedRounds;
-    const maxElev = planned * 280;
-
-    SEASON_DATA.riders.forEach(function (r) {
-      const card = el('article', 'card rider');
-
-      const head = el('header', 'rider-head');
-      const name = el('div', 'rider-name');
-      name.appendChild(document.createTextNode(r.name + ' '));
-      name.appendChild(el('span', 'team', r.team));
-      head.appendChild(name);
-      if (r.finished >= planned) head.appendChild(el('span', 'badge-steady', planned + '회 개근'));
-      card.appendChild(head);
-
-      const dotsRow = el('div', 'dots-row');
-      dotsRow.appendChild(el('span', 'bar-k', '완주 횟수'));
-      const dots = el('div', 'round-dots');
-      dots.setAttribute('role', 'img');
-      dots.setAttribute('aria-label', planned + '회 중 ' + r.finished + '회 완주');
-      for (let i = 0; i < planned; i++) {
-        dots.appendChild(el('span', 'round-dot' + (i < r.finished ? ' is-done' : '')));
-      }
-      dotsRow.appendChild(dots);
-      const dotsVal = el('span', 'dots-val');
-      dotsVal.appendChild(document.createTextNode(String(r.finished) + ' / ' + planned));
-      dotsVal.appendChild(el('small', null, '회'));
-      dotsRow.appendChild(dotsVal);
-      card.appendChild(dotsRow);
-
-      const bars = el('div', 'bars');
-      bars.appendChild(buildBarRow(
-        '누적 거리', r.distanceKm.toFixed(1), 'km',
-        r.distanceKm / (planned * 31.1) * 100, 'gold',
-        '누적 거리 ' + r.distanceKm.toFixed(1) + '킬로미터'
-      ));
-      bars.appendChild(buildBarRow(
-        '누적 획득고도', fmtNum(r.elevationM), 'm',
-        r.elevationM / maxElev * 100, 'cyan',
-        '누적 획득고도 ' + fmtNum(r.elevationM) + '미터'
-      ));
-      bars.appendChild(buildBarRow(
-        '평균 W/kg', r.avgWkg.toFixed(1), 'W/kg',
-        r.avgWkg / SEASON_DATA.wkgMax * 100, 'mint',
-        '평균 ' + r.avgWkg.toFixed(1) + ' 와트 퍼 킬로그램'
-      ));
-      card.appendChild(bars);
-
-      if (r.animals) {
-        const keys = Object.keys(r.animals).filter(function (k) {
-          return ANIMALS[k] && r.animals[k] > 0;
-        }).sort(function (a, b) { return r.animals[b] - r.animals[a]; });
-        if (keys.length) {
-          const top = keys[0];
-          const topA = ANIMALS[top];
-          const wrap = el('div', 'season-animals');
-          const head = el('div', 'season-animals-head');
-          head.appendChild(el('span', 'bar-k', '만난 훈련 동물'));
-          const topTxt = el('span', 'season-top');
-          topTxt.appendChild(document.createTextNode('가장 많은 동물 '));
-          const topStrong = el('b', 'tone-' + topA.tone);
-          const topEmo = el('span', 'animal-emoji', topA.emoji);
-          topEmo.setAttribute('aria-hidden', 'true');
-          topStrong.appendChild(topEmo);
-          topStrong.appendChild(document.createTextNode(topA.name + ' · ' + topA.label));
-          topTxt.appendChild(topStrong);
-          head.appendChild(topTxt);
-          wrap.appendChild(head);
-
-          const chips = el('div', 'animal-chips');
-          chips.setAttribute('role', 'list');
-          chips.setAttribute('aria-label', r.name + ' 님이 만난 훈련 동물');
-          keys.forEach(function (k) {
-            const a = ANIMALS[k];
-            const chip = el('span', 'animal-chip tone-' + a.tone + (k === top ? ' is-top' : ''));
-            chip.setAttribute('role', 'listitem');
-            const em = el('span', 'animal-chip-emoji', a.emoji);
-            em.setAttribute('aria-hidden', 'true');
-            chip.appendChild(em);
-            chip.appendChild(document.createTextNode(a.name));
-            chip.appendChild(el('b', null, '×' + r.animals[k]));
-            chip.title = a.name + ' · ' + a.full + ' — ' + a.zone;
-            chips.appendChild(chip);
-          });
-          wrap.appendChild(chips);
-          card.appendChild(wrap);
-        }
-      }
-      seasonRiders.appendChild(card);
+    seasonRows.length = 0;
+    seasonOpen.index = -1;
+    const stats = getSeasonStats();
+    renderSeasonKpis(stats);
+    stats.forEach(function (st, idx) {
+      const ref = buildSeasonRow(st, idx);
+      seasonRows.push(ref);
+      seasonRiders.appendChild(ref.row);
     });
   }
 
