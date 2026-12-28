@@ -2683,7 +2683,7 @@ button{font-family:inherit;}
 
 /* ═════════════════════════════════════════════════════════════════════════
    v2.4 — 금속 오각 별(★) · 오늘의 타이틀 · 개인 선수 카드 · 공유 이미지 ·
-          업데이트 이력 · 3D 확대/축소 · 경기재생 컨트롤 밀착
+          3D 확대/축소 · 경기재생 컨트롤 밀착
    v2.4.1 — 피니쉬 광고판 제거(FINISH 관문·관중만) · 모바일 상단 배지 겹침 수정
    ═════════════════════════════════════════════════════════════════════════ */
 .helmet-star-unit{position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; line-height:0;}
@@ -2842,27 +2842,6 @@ body.modal-open{overflow:hidden;}
 .share-native{border:1px solid rgba(56,189,248,.55); background:rgba(56,189,248,.12); color:var(--cyan-l);}
 .share-native[hidden]{display:none;}
 .share-note{margin:9px 16px 18px; text-align:center; font-size:12px; font-weight:600; color:var(--muted); line-height:1.45;}
-
-/* ── 업데이트 이력 모달 + 귀퉁이 유리 버튼 ───────────────────────────── */
-.changelog-card{max-width:520px;}
-.cl-list{list-style:none; margin:0; padding:14px 18px 20px; display:grid; gap:9px;}
-.cl-item{position:relative; padding:11px 12px 11px 17px; border-radius:14px; border:1px solid rgba(94,128,170,.24); background:rgba(9,14,22,.45);}
-.cl-item::before{content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:2px; background:rgba(94,128,170,.5);}
-.cl-item.is-latest{border-color:rgba(245,183,59,.55); background:linear-gradient(180deg, rgba(54,45,22,.5), rgba(14,20,26,.72));}
-.cl-item.is-latest::before{background:linear-gradient(180deg, var(--gold-l), var(--gold));}
-.cl-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:8px;}
-.cl-ver{font-family:var(--font-display); font-size:20px; font-weight:700; letter-spacing:.03em; line-height:1; color:var(--gold-l);}
-.cl-date{font-family:var(--font-display); font-size:14px; font-weight:600; letter-spacing:.03em; color:var(--gray);}
-.cl-now{padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; background:var(--gold); color:#1A1305;}
-.cl-desc{margin:5px 0 0; font-size:13.5px; font-weight:600; line-height:1.55; color:var(--ink-2);}
-.cl-desc code{font-family:var(--font-body); font-size:12.5px; font-weight:700; padding:0 4px; border-radius:5px; background:rgba(255,255,255,.07); color:var(--cyan-l);}
-.changelog-fab{position:fixed; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:80; appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; gap:4px; min-height:34px; padding:0 11px 0 9px; border-radius:999px; border:1px solid rgba(120,160,205,.45); background:rgba(11,19,30,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:var(--ink-2); font-size:12px; font-weight:800; letter-spacing:.01em; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08); transition:border-color .16s ease, color .16s ease, transform .12s ease; -webkit-tap-highlight-color:transparent;}
-.changelog-fab:hover{border-color:rgba(245,183,59,.55); color:var(--gold-l);}
-.changelog-fab:active{transform:scale(.96);}
-.changelog-fab:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
-.changelog-fab svg{flex:none; color:var(--gold-l);}
-.changelog-fab-ver{font-family:var(--font-display); font-size:13.5px; font-weight:700; letter-spacing:.03em; color:var(--gold-l);}
-.changelog-fab-sep{color:var(--muted);}
 
 /* ── 경기재생 v2.4: 컨트롤을 3D 캔버스 바로 아래(같은 카드)로 · 줌 버튼 ── */
 .flyby-grid{grid-template-areas:"map" "riders" "live";}
@@ -3212,7 +3191,7 @@ body.modal-open{overflow:hidden;}
   </footer>
 </div>
 
-<!-- ══ 모달: 개인 선수 카드 · 공유 이미지 · 업데이트 이력 (v2.4) ══════════ -->
+<!-- ══ 모달: 개인 선수 카드 · 공유 이미지 (v2.4) ══════════ -->
 <div class="modal-backdrop" id="playerModal" hidden>
   <div class="modal-card player-card" role="dialog" aria-modal="true" aria-labelledby="playerCardName">
     <button type="button" class="modal-close" data-close-modal aria-label="선수 카드 닫기">✕</button>
@@ -3249,52 +3228,6 @@ body.modal-open{overflow:hidden;}
     <p class="share-note" id="shareNote">카톡용 · 1:1 · 1080×1080px — 외부 라이브러리 없이 이 기기에서 바로 그립니다</p>
   </div>
 </div>
-
-<div class="modal-backdrop" id="changelogModal" hidden>
-  <div class="modal-card changelog-card" role="dialog" aria-modal="true" aria-labelledby="changelogTitle">
-    <button type="button" class="modal-close" data-close-modal aria-label="업데이트 이력 닫기">✕</button>
-    <div class="modal-head">
-      <p class="modal-eyebrow">UPDATE HISTORY</p>
-      <h3 class="modal-title" id="changelogTitle">업데이트 이력</h3>
-      <p class="modal-sub">RCS 마이우쉬 레이스 보드가 함께 자라온 기록</p>
-    </div>
-    <ol class="cl-list">
-      <li class="cl-item is-latest">
-        <div class="cl-head"><span class="cl-ver">v2.4.1</span><span class="cl-date">2026-12-28</span><span class="cl-now">최신</span></div>
-        <p class="cl-desc">피니쉬라인 정리 — 어수선한 광고판 제거, FINISH 관문과 관중만 깔끔하게 · 모바일 좁은 화면 상단 배지 <code>31.1km · ↑280m</code> 슬림화로 <code>3D 기본</code> 버튼과 겹침 없음</p>
-      </li>
-      <li class="cl-item">
-        <div class="cl-head"><span class="cl-ver">v2.4</span><span class="cl-date">2026-12-28</span></div>
-        <p class="cl-desc">3종 SNS 공유 이미지(카톡·인스타·스트라바) · 헬멧 금속 오각 별 누적 · 개인 선수 카드 · 재미 타이틀 · 업데이트 이력 · 3D 확대/축소·핀치 줌 · 실제 Tour de Corse 코스 · 피니쉬 관문·관중 연출 · 예시 10명 확장</p>
-      </li>
-      <li class="cl-item">
-        <div class="cl-head"><span class="cl-ver">v2.3</span><span class="cl-date">2026-12-28</span></div>
-        <p class="cl-desc">초경량 3D 입체 통합 경기재생 (드래그 회전 · 고도 커튼 · 3D 기본/탑뷰) · 상단 <code>다음 레이스</code> 슬림화</p>
-      </li>
-      <li class="cl-item">
-        <div class="cl-head"><span class="cl-ver">v2.2</span><span class="cl-date">2026-12-28</span></div>
-        <p class="cl-desc">포디엄 금·은·동 트로피 360° 3D 회전 · 실사 헬멧 누끼 적용(노정림 MET Trenta 정정) · <code>단독</code> 버튼 제거 · Flyby 안내 상단 이동</p>
-      </li>
-      <li class="cl-item">
-        <div class="cl-head"><span class="cl-ver">v2.1</span><span class="cl-date">2026-12-28</span></div>
-        <p class="cl-desc">6각 눈꽃 결정 배경 · 성별/연령대 카테고리 필터(<code>오픈·마스터·그랜드마스터·우먼스</code>) · <code>경기재생</code> 명칭 개편</p>
-      </li>
-      <li class="cl-item">
-        <div class="cl-head"><span class="cl-ver">v2.0</span><span class="cl-date">2026-12-28</span></div>
-        <p class="cl-desc">겨울 시즌 누적 1줄 압축 아코디언 · 라이덕 동물 훈련 효과 14종 · GitHub Pages 웹 주소 배포</p>
-      </li>
-      <li class="cl-item">
-        <div class="cl-head"><span class="cl-ver">v1.0</span><span class="cl-date">2026-12-27</span></div>
-        <p class="cl-desc">RCS 마이우쉬 레이스 보드 첫 공개</p>
-      </li>
-    </ol>
-  </div>
-</div>
-
-<button type="button" class="changelog-fab" id="changelogFab" aria-label="업데이트 이력 보기 (v2.4.1)">
-  <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 7v5l3.2 1.9M21 12a9 9 0 1 1-2.64-6.36M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span class="changelog-fab-ver">v2.4.1</span><span class="changelog-fab-sep" aria-hidden="true">·</span><span>이력</span>
-</button>
 
 <script>
 (function () {
@@ -6660,7 +6593,7 @@ body.modal-open{overflow:hidden;}
   }
 
   /* ════════════════════════════════════════════════════════════════════
-     v2.4 모달 — 개인 선수 카드 · 3비율 공유 이미지(canvas) · 업데이트 이력
+     v2.4 모달 — 개인 선수 카드 · 3비율 공유 이미지(canvas)
      ════════════════════════════════════════════════════════════════════ */
   const modalBackdrops = Array.prototype.slice.call(document.querySelectorAll('.modal-backdrop'));
   let modalLastFocus = null;
@@ -7303,13 +7236,11 @@ body.modal-open{overflow:hidden;}
   syncViewButtons();
   renderFlyby();
 
-  /* v2.4 모달 · 공유 이미지 · 업데이트 이력 */
+  /* v2.4 모달 · 공유 이미지 */
   initModals();
   initShareModal();
   const starRuleIco = document.querySelector('.star-rule-ico');
   if (starRuleIco) starRuleIco.innerHTML = starSvg('gold', 14);
-  const changelogFab = document.getElementById('changelogFab');
-  if (changelogFab) changelogFab.addEventListener('click', function () { openModal('changelogModal'); });
 })();
 </script>
 </body>
