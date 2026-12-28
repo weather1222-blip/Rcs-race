@@ -1297,8 +1297,6 @@ button{font-family:inherit;}
 .replay-canvas.is-dragging{cursor:grabbing;}
 @media (max-width:519px){
   .replay-canvas{aspect-ratio:6 / 5;}
-  .map-meta{font-size:12.5px; padding:3px 8px;}
-  .view-btn{min-height:32px; padding:0 9px; font-size:12px;}
 }
 .view-toggle{
   position:absolute;
@@ -1386,6 +1384,14 @@ button{font-family:inherit;}
   border-radius:999px;
   padding:3px 10px;
   pointer-events:none;
+}
+.map-meta-short{display:none;}
+/* 좁은 화면 — 상단 코스 배지를 짧게(31.1km · ↑280m) 줄여 우상단 3D 기본 버튼과 겹치지 않게 */
+@media (max-width:519px){
+  .map-meta{font-size:12px; padding:3px 8px; letter-spacing:.04em;}
+  .map-meta-full{display:none;}
+  .map-meta-short{display:inline;}
+  .view-btn{min-height:32px; padding:0 9px; font-size:12px;}
 }
 .map-legend{
   display:flex;
@@ -2678,6 +2684,7 @@ button{font-family:inherit;}
 /* ═════════════════════════════════════════════════════════════════════════
    v2.4 — 금속 오각 별(★) · 오늘의 타이틀 · 개인 선수 카드 · 공유 이미지 ·
           업데이트 이력 · 3D 확대/축소 · 경기재생 컨트롤 밀착
+   v2.4.1 — 피니쉬 광고판 제거(FINISH 관문·관중만) · 모바일 상단 배지 겹침 수정
    ═════════════════════════════════════════════════════════════════════════ */
 .helmet-star-unit{position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; line-height:0;}
 .star-svg{display:block; flex:none; pointer-events:none;}
@@ -3093,7 +3100,7 @@ body.modal-open{overflow:hidden;}
 
           <div class="map-wrap" id="mapWrap">
             <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 리플레이 — 드래그로 시점을 회전하고 휠·핀치로 확대·축소할 수 있습니다"></canvas>
-            <span class="map-meta">2 LAPS · 31.1km · ↑280m</span>
+            <span class="map-meta"><span class="map-meta-full">2 LAPS · 31.1km · ↑280m</span><span class="map-meta-short">31.1km · ↑280m</span></span>
             <div class="view-toggle" role="group" aria-label="3D 카메라 시점">
               <button type="button" class="view-btn is-active" id="view3dBtn" aria-pressed="true">3D 기본</button>
               <button type="button" class="view-btn" id="viewTopBtn" aria-pressed="false">탑뷰</button>
@@ -3253,7 +3260,11 @@ body.modal-open{overflow:hidden;}
     </div>
     <ol class="cl-list">
       <li class="cl-item is-latest">
-        <div class="cl-head"><span class="cl-ver">v2.4</span><span class="cl-date">2026-12-28</span><span class="cl-now">최신</span></div>
+        <div class="cl-head"><span class="cl-ver">v2.4.1</span><span class="cl-date">2026-12-28</span><span class="cl-now">최신</span></div>
+        <p class="cl-desc">피니쉬라인 정리 — 어수선한 광고판 제거, FINISH 관문과 관중만 깔끔하게 · 모바일 좁은 화면 상단 배지 <code>31.1km · ↑280m</code> 슬림화로 <code>3D 기본</code> 버튼과 겹침 없음</p>
+      </li>
+      <li class="cl-item">
+        <div class="cl-head"><span class="cl-ver">v2.4</span><span class="cl-date">2026-12-28</span></div>
         <p class="cl-desc">3종 SNS 공유 이미지(카톡·인스타·스트라바) · 헬멧 금속 오각 별 누적 · 개인 선수 카드 · 재미 타이틀 · 업데이트 이력 · 3D 확대/축소·핀치 줌 · 실제 Tour de Corse 코스 · 피니쉬 관문·관중 연출 · 예시 10명 확장</p>
       </li>
       <li class="cl-item">
@@ -3280,9 +3291,9 @@ body.modal-open{overflow:hidden;}
   </div>
 </div>
 
-<button type="button" class="changelog-fab" id="changelogFab" aria-label="업데이트 이력 보기 (v2.4)">
+<button type="button" class="changelog-fab" id="changelogFab" aria-label="업데이트 이력 보기 (v2.4.1)">
   <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 7v5l3.2 1.9M21 12a9 9 0 1 1-2.64-6.36M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <span class="changelog-fab-ver">v2.4</span><span class="changelog-fab-sep" aria-hidden="true">·</span><span>이력</span>
+  <span class="changelog-fab-ver">v2.4.1</span><span class="changelog-fab-sep" aria-hidden="true">·</span><span>이력</span>
 </button>
 
 <script>
@@ -5050,10 +5061,11 @@ body.modal-open{overflow:hidden;}
     helmetImages[k] = img;
   });
 
-  /* ── 피니쉬라인 연출 (v2.4 추가) ──────────────────────────────────────
+  /* ── 피니쉬라인 연출 (v2.4 추가 · v2.4.1 정리) ──────────────────────────
      · 진행률(선두 주행 거리) 88% ~ 93.5%에서만 부드럽게 페이드인 —
        2바퀴째 결승선 직전부터 통과 시점까지, 평소 주행 화면은 깔끔하게 유지
-     · 피니쉬 관문(아치) · 도로변 광고판 · 환호하는 관중 · 선두 완주 콘페티
+     · 피니쉬 관문(아치) · 양옆 환호하는 관중 · 선두 완주 콘페티
+       (v2.4.1: 어수선하던 도로변 광고판 배리어 16개 제거 — 관문·관중만)
      · 외부 라이브러리 0 — 전부 canvas 3D 원근 투영, reduced-motion 시 정지 */
   let finishGantryH = 0;
   let confettiFired = false;
@@ -5093,22 +5105,6 @@ body.modal-open{overflow:hidden;}
     return arr;
   })();
 
-  const FINISH_BOARDS = [
-    { idx: 238, side: -1 }, { idx: 238, side: 1 },
-    { idx: 236, side: -1 }, { idx: 236, side: 1 },
-    { idx: 234, side: -1 }, { idx: 234, side: 1 },
-    { idx: 232, side: -1 }, { idx: 232, side: 1 },
-    { idx: 2, side: -1 }, { idx: 2, side: 1 },
-    { idx: 4, side: -1 }, { idx: 4, side: 1 },
-    { idx: 6, side: -1 }, { idx: 6, side: 1 },
-    { idx: 8, side: -1 }, { idx: 8, side: 1 }
-  ];
-  const FINISH_BOARD_STYLES = [
-    { label: 'RCS', bg: '#0F1B2B', fg: '#FFDC82', bd: 'rgba(245,183,59,.85)', accent: '#F5B73B' },
-    { label: 'Tour de Corse', bg: '#0C2230', fg: '#7DD3FC', bd: 'rgba(56,189,248,.8)', accent: '#38BDF8' },
-    { label: 'MyWhoosh', bg: '#F1F5FA', fg: '#0B0F14', bd: 'rgba(148,163,184,.9)', accent: '#38BDF8' }
-  ];
-
   function drawSpectator(c, sp, foot, now, reduced) {
     const f = foot.f || 1;
     const h = sp.hp * f;
@@ -5138,53 +5134,20 @@ body.modal-open{overflow:hidden;}
     }
   }
 
-  function drawBarrierBoard(c, q1, q2, q3, q4, st) {
-    c.beginPath();
-    c.moveTo(q1.x, q1.y); c.lineTo(q2.x, q2.y); c.lineTo(q3.x, q3.y); c.lineTo(q4.x, q4.y);
-    c.closePath();
-    c.fillStyle = st.bg;
-    c.fill();
-    /* 아핀 변환 — 광고판 평면에 글자까지 투영 */
-    c.save();
-    const ax = (q2.x - q1.x) / 100, ay = (q2.y - q1.y) / 100;
-    const bx = (q4.x - q1.x) / 32, by = (q4.y - q1.y) / 32;
-    if (Math.abs(ax * by - ay * bx) > 1e-4) {
-      c.transform(ax, ay, bx, by, q1.x, q1.y);
-      c.fillStyle = st.bg; c.fillRect(0, 0, 100, 32);
-      c.fillStyle = st.accent; c.fillRect(0, 0, 100, 4);
-      c.strokeStyle = st.bd; c.lineWidth = 2.6; c.strokeRect(1.3, 1.3, 97.4, 29.4);
-      c.fillStyle = st.fg;
-      c.font = '800 ' + (st.label.length > 8 ? 15 : 19) + 'px "Barlow Condensed", Pretendard, sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText(st.label, 50, 19);
-    }
-    c.restore();
-    c.beginPath();
-    c.moveTo(q1.x, q1.y); c.lineTo(q2.x, q2.y); c.lineTo(q3.x, q3.y); c.lineTo(q4.x, q4.y);
-    c.closePath();
-    c.strokeStyle = st.bd;
-    c.lineWidth = 1;
-    c.stroke();
-  }
-
   function drawFinishGantry(c, framePt, halfW, postH, bh, trackW) {
-    const postW = Math.max(2.6, trackW * 0.36);
+    const postW = Math.max(2.4, trackW * 0.3);
     for (let s = -1; s <= 1; s += 2) {
       const base = framePt(0, s * halfW, 0);
       const top = framePt(0, s * halfW, postH);
       c.lineCap = 'round';
       c.strokeStyle = 'rgba(5,10,16,.92)';
-      c.lineWidth = postW + 2.6;
+      c.lineWidth = postW + 2.4;
       c.beginPath(); c.moveTo(base.x, base.y); c.lineTo(top.x, top.y); c.stroke();
       c.strokeStyle = '#9DB3CC';
       c.lineWidth = postW;
       c.beginPath(); c.moveTo(base.x, base.y); c.lineTo(top.x, top.y); c.stroke();
       c.fillStyle = '#FFD24D';
       c.beginPath(); c.arc(top.x, top.y, postW * 0.72, 0, Math.PI * 2); c.fill();
-      const mid = framePt(0, s * halfW, postH * 0.48);
-      c.fillStyle = 'rgba(56,189,248,.85)';
-      c.fillRect(mid.x - postW * 0.65, mid.y - postW * 0.4, postW * 1.3, postW * 0.8);
     }
     function quad(s0, s1, u0, u1) {
       return [framePt(0, s0, u0), framePt(0, s1, u0), framePt(0, s1, u1), framePt(0, s0, u1)];
@@ -5253,18 +5216,12 @@ body.modal-open{overflow:hidden;}
     const f0 = FINISH_ZONE.f0;
     const tan0 = FINISH_ZONE.tan0;
     const n0x = -tan0.ty, n0y = tan0.tx;
-    const roadHalfW = (trackW * 0.5 + 1.2) / S;
     const halfW = (trackW * 1.9 + 10) / S;
     const postH = postHpx / S;
     const bh = (postHpx * 0.40) / S;
 
     function framePt(along, side, up) {
       return proj(f0.wx + tan0.tx * along + n0x * side, f0.wy + tan0.ty * along + n0y * side, f0.wz + up);
-    }
-    function samplePt(idx, along, side, up) {
-      const s = track3d[((idx % N) + N) % N];
-      const tn = FINISH_ZONE.tangentAt(idx);
-      return proj(s.wx + tn.tx * along + (-tn.ty) * side, s.wy + tn.ty * along + tn.tx * side, s.wz + up);
     }
 
     const now = performance.now();
@@ -5276,18 +5233,6 @@ body.modal-open{overflow:hidden;}
       const along = sp.alongPx / S;
       const foot = framePt(along, side, 0);
       parts.push({ d: foot.d + 0.05, draw: function () { drawSpectator(c, sp, foot, now, reduced); } });
-    });
-
-    const boardLen = (trackW * 4.6 + 14) / S;
-    const boardH = (trackW * 1.5 + 3.5) / S;
-    FINISH_BOARDS.forEach(function (bd, i) {
-      const st = FINISH_BOARD_STYLES[i % FINISH_BOARD_STYLES.length];
-      const sd = bd.side * (roadHalfW + 2.0 / S + boardH * 0.36);
-      const q1 = samplePt(bd.idx, -boardLen / 2, sd, 0);
-      const q2 = samplePt(bd.idx, boardLen / 2, sd, 0);
-      const q4 = samplePt(bd.idx, -boardLen / 2, sd, boardH);
-      const q3 = samplePt(bd.idx, boardLen / 2, sd, boardH);
-      parts.push({ d: (q1.d + q2.d) / 2 + 0.12, draw: function () { drawBarrierBoard(c, q1, q2, q3, q4, st); } });
     });
 
     const bannerCenter = framePt(0, 0, postH - bh * 0.38);
@@ -5696,7 +5641,7 @@ body.modal-open{overflow:hidden;}
       items.push({ d: top.d - 1.2, kind: 3, i: i, top: top, foot: foot, R: markerR });
     });
 
-    /* 피니쉬라인 연출(관문·광고판·관중) — 트랙과 함께 깊이 정렬 (막판 88%부터 페이드인) */
+    /* 피니쉬라인 연출(관문·관중) — 트랙과 함께 깊이 정렬 (막판 88%부터 페이드인) */
     const pFinish = proj(track3d[0].wx, track3d[0].wy, track3d[0].wz);
     items.push({ d: pFinish.d + 0.35, kind: 4, top: pFinish });
     items.sort(function (a, b) { return b.d - a.d; });
@@ -7215,7 +7160,7 @@ body.modal-open{overflow:hidden;}
     c.textAlign = 'right';
     c.fillStyle = '#8095AD';
     c.font = '700 21px ' + NUM;
-    c.fillText('RCS MYWHOOSH RACE BOARD · v2.4', W - PAD, fY + footerH * 0.52);
+    c.fillText('RCS MYWHOOSH RACE BOARD · v2.4.1', W - PAD, fY + footerH * 0.52);
   }
 
   function shareRace() {
