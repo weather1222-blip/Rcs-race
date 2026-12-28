@@ -2674,6 +2674,240 @@ button{font-family:inherit;}
   .pod-trophy-3d, .pod-trophy-front img, .pod-trophy-back img, .pod-trophy-wrap::before, .pod-trophy-wrap::after{animation:none;}
   .pod-trophy-wrap::after{opacity:.55;}
 }
+
+/* ═════════════════════════════════════════════════════════════════════════
+   v2.4 — 금속 오각 별(★) · 오늘의 타이틀 · 개인 선수 카드 · 공유 이미지 ·
+          업데이트 이력 · 3D 확대/축소 · 경기재생 컨트롤 밀착
+   ═════════════════════════════════════════════════════════════════════════ */
+.helmet-star-unit{position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; line-height:0;}
+.star-svg{display:block; flex:none; pointer-events:none;}
+.star-strip{position:absolute; left:50%; top:-8px; transform:translateX(-50%); display:flex; align-items:center; justify-content:center; z-index:2; pointer-events:none; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));}
+.star-strip .star-svg{margin:0 -1.5px;}
+.star-strip .star-svg:first-child{margin-left:0;}
+.star-strip .star-svg:last-child{margin-right:0;}
+.star-pack{display:inline-flex; align-items:center; gap:3px; flex-wrap:nowrap; max-width:100%;}
+.star-pack-chip{display:inline-flex; align-items:center; gap:1px; padding:1px 5px 1px 3px; border-radius:999px; border:1px solid rgba(255,255,255,.18); background:rgba(8,13,21,.62); font-family:var(--font-display); font-size:11.5px; font-weight:700; letter-spacing:.01em; line-height:1.3; white-space:nowrap; color:var(--ink-2);}
+.star-pack-chip.tier-gold{border-color:rgba(245,183,59,.6); color:#FFE7A6;}
+.star-pack-chip.tier-silver{border-color:rgba(203,213,225,.55); color:#EEF3FA;}
+.star-pack-chip.tier-bronze{border-color:rgba(217,119,6,.6); color:#FFD3A6;}
+.star-pack-chip .star-svg{margin-right:1px;}
+
+/* 회원 이름·헬멧 탭 → 개인 선수 카드 */
+.racer-tap{appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:100%; padding:2px 5px 2px 0; margin:0; border:0; border-radius:10px; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .16s ease;}
+.racer-tap:hover{background:rgba(125,165,210,.08);}
+.racer-tap:active{background:rgba(125,165,210,.15);}
+.racer-tap:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.cell-name > .racer-tap{width:100%;}
+.cell-name-txt{display:flex; flex-direction:column; gap:3px; min-width:0; overflow:hidden;}
+.racer-name-line{display:flex; align-items:baseline; min-width:0; font-size:18px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.racer-badges{display:flex; align-items:center; flex-wrap:wrap; gap:3px 5px; min-width:0;}
+
+/* 오늘의 타이틀 배지 */
+.title-badge{display:inline-flex; align-items:center; gap:4px; max-width:100%; padding:2px 8px 2px 7px; border-radius:999px; border:1px solid rgba(var(--tb-rgb, 245,183,59), .62); background:rgba(var(--tb-rgb, 245,183,59), .13); color:var(--tb, var(--gold-l)); font-size:12px; font-weight:800; letter-spacing:-.01em; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.title-badge::before{content:""; flex:none; width:5px; height:5px; border-radius:50%; background:var(--tb, var(--gold-l)); box-shadow:0 0 6px rgba(var(--tb-rgb, 245,183,59), .9);}
+.title-badge.tone-gold{--tb:#FFDC82; --tb-rgb:245,183,59;}
+.title-badge.tone-cyan{--tb:#7DD3FC; --tb-rgb:56,189,248;}
+.title-badge.tone-mint{--tb:#6EE7B7; --tb-rgb:52,211,153;}
+.title-badge.tone-rose{--tb:#FDA4AF; --tb-rgb:251,113,133;}
+.title-badge.tone-orange{--tb:#FDBA74; --tb-rgb:251,146,60;}
+.title-badge.tone-violet{--tb:#C4B5FD; --tb-rgb:167,139,250;}
+.title-badge.is-sm{font-size:11.5px; padding:2px 8px 2px 7px;}
+.title-badge.is-lg{font-size:15px; padding:5px 14px 5px 12px; gap:5px;}
+
+/* 겨울 시즌 누적 행 — 이름/헬멧 버튼 + 펼침 화살표 버튼 */
+.rider-toggle{cursor:pointer;}
+.sr-racer-tap{padding:2px 6px 2px 0; max-width:100%;}
+.sr-name-txt{display:flex; flex-direction:column; gap:3px; min-width:0; overflow:hidden;}
+.sr-name-line{display:flex; align-items:baseline; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+.sr-chev{appearance:none; -webkit-appearance:none; border:0; background:transparent; padding:0; cursor:pointer; border-radius:8px;}
+.sr-chev[aria-expanded="true"]{transform:rotate(180deg); color:var(--gold-l);}
+.sr-chev:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.round-log-r{display:inline-flex; align-items:center; gap:4px; flex-wrap:wrap;}
+.round-log-nyd{display:inline-block; padding:0 5px; border-radius:999px; border:1px solid rgba(245,183,59,.5); background:rgba(245,183,59,.12); color:var(--gold-l); font-size:10px; font-weight:800; line-height:1.55; white-space:nowrap;}
+
+/* 히어로 포디엄 이름 탭 */
+.pod-tap{appearance:none; -webkit-appearance:none; border:0; background:transparent; padding:2px 6px; border-radius:8px; cursor:pointer; font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; transition:background .16s ease;}
+.pod-tap:hover{background:rgba(125,165,210,.12);}
+.pod-tap:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+
+/* 회차별 기록 카드 상단 — 별 규칙 + 결과 이미지 저장 버튼 */
+.board-tools{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:9px 4px 0;}
+.star-rule{margin:0; display:flex; align-items:center; gap:5px; min-width:0; font-size:12.5px; font-weight:600; color:var(--gray); line-height:1.45;}
+.star-rule .star-svg{flex:none;}
+.share-open-btn{appearance:none; -webkit-appearance:none; flex:none; display:inline-flex; align-items:center; gap:6px; min-height:38px; padding:0 13px 0 10px; border-radius:999px; border:1px solid rgba(245,183,59,.62); background:linear-gradient(180deg, rgba(245,183,59,.24), rgba(245,183,59,.08)); color:var(--gold-l); font-size:13.5px; font-weight:800; white-space:nowrap; cursor:pointer; box-shadow:inset 0 1px 0 rgba(255,255,255,.14); transition:transform .12s ease, background .18s ease, border-color .18s ease; -webkit-tap-highlight-color:transparent;}
+.share-open-btn:hover{background:linear-gradient(180deg, rgba(245,183,59,.34), rgba(245,183,59,.13)); border-color:rgba(255,220,130,.85);}
+.share-open-btn:active{transform:scale(.97);}
+.share-open-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.share-open-btn svg{width:15px; height:15px; flex:none;}
+
+/* ── 모달 공통 ─────────────────────────────────────────────────────────── */
+body.modal-open{overflow:hidden;}
+.modal-backdrop{position:fixed; inset:0; z-index:300; display:flex; align-items:flex-start; justify-content:center; padding:18px 12px calc(24px + env(safe-area-inset-bottom)); background:rgba(4,8,14,.8); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); overflow-y:auto; -webkit-overflow-scrolling:touch; animation:modalFade .18s ease both;}
+.modal-backdrop[hidden]{display:none !important;}
+@keyframes modalFade{from{opacity:0;} to{opacity:1;}}
+.modal-card{position:relative; width:100%; max-width:540px; margin:auto; border-radius:24px; border:1px solid var(--line-strong); background:linear-gradient(168deg, #1A2637 0%, #0D151F 100%); box-shadow:0 30px 80px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06); animation:modalIn .24s cubic-bezier(.2,.8,.2,1) both; overflow:hidden;}
+@keyframes modalIn{from{opacity:0; transform:translateY(12px) scale(.985);} to{opacity:1; transform:none;}}
+.modal-card::before{content:""; position:absolute; left:24px; top:0; width:42%; height:2px; border-radius:2px; background:linear-gradient(90deg, var(--gold), rgba(245,183,59,0)); pointer-events:none;}
+.modal-close{position:absolute; top:10px; right:10px; z-index:6; appearance:none; -webkit-appearance:none; width:38px; height:38px; border-radius:50%; border:1px solid rgba(120,160,205,.42); background:rgba(9,14,22,.78); color:var(--ink-2); font-size:15px; font-weight:700; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent; transition:border-color .16s ease, color .16s ease;}
+.modal-close:hover{color:var(--gold-l); border-color:rgba(245,183,59,.65);}
+.modal-close:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.modal-head{padding:22px 22px 0; text-align:center;}
+.modal-eyebrow{margin:0 0 4px; font-family:var(--font-display); font-size:14px; font-weight:700; letter-spacing:.14em; color:var(--gold);}
+.modal-title{margin:0; font-size:22px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+.modal-sub{margin:6px 0 0; font-size:13.5px; font-weight:600; color:var(--gray); line-height:1.5;}
+
+/* ── 개인 선수 카드 ────────────────────────────────────────────────────── */
+.player-card{max-width:520px;}
+.pc-hero{position:relative; overflow:hidden; padding:26px 20px 18px; display:flex; flex-direction:column; align-items:center; text-align:center; border-bottom:1px solid rgba(94,128,170,.28); background:radial-gradient(120% 95% at 50% 0%, rgba(56,189,248,.20), rgba(12,19,30,0) 64%), linear-gradient(180deg, rgba(20,31,46,.92), rgba(10,16,26,.62));}
+.pc-hero.cat-gold{background:radial-gradient(120% 95% at 50% 0%, rgba(245,183,59,.28), rgba(12,19,30,0) 66%), linear-gradient(180deg, rgba(20,31,46,.92), rgba(10,16,26,.62));}
+.pc-hero.cat-mint{background:radial-gradient(120% 95% at 50% 0%, rgba(52,211,153,.24), rgba(12,19,30,0) 66%), linear-gradient(180deg, rgba(20,31,46,.92), rgba(10,16,26,.62));}
+.pc-hero.cat-rose{background:radial-gradient(120% 95% at 50% 0%, rgba(251,113,133,.24), rgba(12,19,30,0) 66%), linear-gradient(180deg, rgba(20,31,46,.92), rgba(10,16,26,.62));}
+.pc-helmet{position:relative; z-index:1; width:210px; max-width:60vw; display:flex; align-items:center; justify-content:center; padding:8px 0 4px;}
+.pc-helmet::before{content:""; position:absolute; left:50%; top:50%; width:270px; height:270px; max-width:80vw; max-height:80vw; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle, rgba(125,211,252,.34), rgba(125,211,252,.10) 46%, rgba(125,211,252,0) 68%); pointer-events:none;}
+.pc-helmet .helmet-img{position:relative; z-index:1; width:200px !important; height:auto !important; filter:drop-shadow(0 16px 26px rgba(0,0,0,.62));}
+.pc-id{display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:4px; position:relative; z-index:1;}
+.pc-name{margin:0; font-size:26px; font-weight:800; letter-spacing:-.01em; color:var(--ink); line-height:1.2;}
+.pc-team{font-family:var(--font-display); font-size:.8em; letter-spacing:.02em; color:var(--cyan-l);}
+.pc-cat{display:inline-flex; align-items:center; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; border:1px solid rgba(125,211,252,.5); background:rgba(56,189,248,.12); color:var(--cyan-l);}
+.pc-cat.cat-gold{border-color:rgba(245,183,59,.62); background:rgba(245,183,59,.15); color:var(--gold-l);}
+.pc-cat.cat-mint{border-color:rgba(52,211,153,.6); background:rgba(52,211,153,.14); color:#6EE7B7;}
+.pc-cat.cat-rose{border-color:rgba(251,113,133,.6); background:rgba(251,113,133,.14); color:#FDA4AF;}
+.pc-title-row{display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:7px; margin-top:9px; position:relative; z-index:1;}
+.pc-title-k{font-size:12px; font-weight:800; letter-spacing:.03em; color:var(--gray);}
+.pc-body{padding:15px 15px 20px; display:flex; flex-direction:column; gap:13px;}
+.pc-stars{padding:12px 13px 11px; border-radius:16px; border:1px solid rgba(94,128,170,.28); background:rgba(9,14,22,.5);}
+.pc-sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px;}
+.pc-sec-head h4{margin:0; font-size:14.5px; font-weight:800; color:var(--ink-2);}
+.pc-stars-total{font-size:13px; font-weight:700; color:var(--gray);}
+.pc-stars-total b{font-family:var(--font-display); font-size:20px; color:var(--gold-l);}
+.pc-star-row{display:flex; flex-wrap:wrap; align-items:center; gap:4px 3px; padding:2px 0 9px;}
+.pc-star{display:inline-flex; filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));}
+.pc-counts{display:flex; flex-wrap:wrap; gap:6px;}
+.pc-count{display:inline-flex; align-items:center; gap:3px; padding:2px 9px 2px 6px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); font-size:12.5px; font-weight:700; color:var(--ink-2);}
+.pc-count b{font-family:var(--font-display); font-size:17px; color:var(--ink);}
+.pc-count.tier-gold b{color:var(--gold-l);}
+.pc-count.tier-silver b{color:#EEF3FA;}
+.pc-count.tier-bronze b{color:#FFC08A;}
+.pc-star-rule{margin:8px 0 0; font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.45;}
+.pc-empty{margin:0 0 8px; font-size:13px; font-weight:600; color:var(--muted);}
+.pc-stats{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;}
+.pc-stat{display:flex; flex-direction:column; gap:3px; min-width:0; padding:11px 12px; border-radius:14px; border:1px solid rgba(94,128,170,.26); background:linear-gradient(180deg, rgba(31,45,64,.68), rgba(15,24,38,.78));}
+.pc-stat-k{font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.01em;}
+.pc-stat-v{display:flex; align-items:baseline; gap:4px; flex-wrap:wrap;}
+.pc-stat-v b{font-family:var(--font-display); font-size:27px; font-weight:700; line-height:1.05; color:var(--ink);}
+.pc-stat-v .pc-best{color:var(--cyan-l);}
+.pc-stat-v small{font-size:11.5px; font-weight:700; color:var(--gray);}
+.pc-stat-split{color:var(--muted); margin:0 1px;}
+.pc-stat-sub{font-size:11.5px; font-weight:600; color:var(--gray);}
+.pc-animal{display:flex; align-items:baseline; gap:4px; flex-wrap:wrap;}
+.pc-animal b{font-size:16px; font-weight:800; color:var(--ink);}
+.pc-animal small{font-size:11.5px; font-weight:700; color:var(--gray);}
+.pc-animal .animal-emoji{font-size:22px;}
+.pc-rounds h4{margin:0 0 7px; font-size:14.5px; font-weight:800; color:var(--ink-2);}
+.pc-round-list{list-style:none; margin:0; padding:0; display:grid; gap:5px;}
+.pc-round{display:grid; grid-template-columns:58px minmax(0,1fr); align-items:baseline; column-gap:8px; padding:7px 9px; border-radius:10px; border:1px solid rgba(94,128,170,.2); background:rgba(9,14,22,.42);}
+.pc-round.is-empty{opacity:.6;}
+.pc-round-r{font-size:12px; font-weight:800; color:var(--gold-l); white-space:nowrap; line-height:1.5;}
+.pc-round-r em{display:block; font-style:normal; font-size:9.5px; font-weight:800; color:var(--gold-l); white-space:nowrap;}
+.pc-round-main{display:flex; flex-wrap:wrap; align-items:baseline; gap:1px 6px; min-width:0;}
+.pc-round-main .star-svg{flex:none; align-self:center;}
+.pc-round-main b{font-family:var(--font-display); font-size:15px; color:var(--ink);}
+.pc-round-time{font-family:var(--font-display); font-size:17px; font-weight:700; letter-spacing:.02em; color:var(--ink);}
+.pc-round-sub{font-size:11.5px; font-weight:600; color:var(--gray);}
+.pc-round-empty{font-size:12.5px; font-weight:600; color:var(--muted);}
+
+/* ── 결과 이미지 저장 (공유) 모달 ─────────────────────────────────────── */
+.share-card{max-width:640px;}
+.share-tabs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; padding:14px 16px 0;}
+.share-tab{appearance:none; -webkit-appearance:none; display:flex; flex-direction:column; align-items:center; gap:1px; padding:8px 4px; border-radius:13px; border:1px solid var(--line); background:rgba(13,21,33,.72); color:var(--gray); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:border-color .16s ease, background .16s ease, color .16s ease;}
+.share-tab-name{font-size:13px; font-weight:800; white-space:nowrap;}
+.share-tab-dim{font-family:var(--font-display); font-size:12.5px; font-weight:600; letter-spacing:.02em; color:var(--muted); white-space:nowrap;}
+.share-tab.is-active{border-color:rgba(245,183,59,.72); background:linear-gradient(180deg, rgba(245,183,59,.24), rgba(245,183,59,.08)); color:var(--gold-l);}
+.share-tab.is-active .share-tab-dim{color:#FFE7A6;}
+.share-tab:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.share-preview-wrap{padding:12px 16px 0; display:flex; justify-content:center;}
+.share-canvas{display:block; width:auto; height:auto; max-width:100%; max-height:min(54vh, 560px); border-radius:14px; border:1px solid rgba(94,128,170,.42); box-shadow:0 16px 40px rgba(0,0,0,.5); background:#0B0F14;}
+.share-actions{display:flex; gap:8px; padding:12px 16px 0;}
+.share-download, .share-native{appearance:none; -webkit-appearance:none; flex:1; min-height:48px; border-radius:999px; font-size:15px; font-weight:800; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.share-download{border:0; background:linear-gradient(180deg, #FFDD88, #F5B73B 70%, #E0A127); color:#131820; box-shadow:0 6px 20px rgba(245,183,59,.28), inset 0 1px 0 rgba(255,255,255,.5);}
+.share-download:active{transform:scale(.98);}
+.share-download:focus-visible{outline:2px solid var(--cyan-l); outline-offset:3px;}
+.share-native{border:1px solid rgba(56,189,248,.55); background:rgba(56,189,248,.12); color:var(--cyan-l);}
+.share-native[hidden]{display:none;}
+.share-note{margin:9px 16px 18px; text-align:center; font-size:12px; font-weight:600; color:var(--muted); line-height:1.45;}
+
+/* ── 업데이트 이력 모달 + 귀퉁이 유리 버튼 ───────────────────────────── */
+.changelog-card{max-width:520px;}
+.cl-list{list-style:none; margin:0; padding:14px 18px 20px; display:grid; gap:9px;}
+.cl-item{position:relative; padding:11px 12px 11px 17px; border-radius:14px; border:1px solid rgba(94,128,170,.24); background:rgba(9,14,22,.45);}
+.cl-item::before{content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:2px; background:rgba(94,128,170,.5);}
+.cl-item.is-latest{border-color:rgba(245,183,59,.55); background:linear-gradient(180deg, rgba(54,45,22,.5), rgba(14,20,26,.72));}
+.cl-item.is-latest::before{background:linear-gradient(180deg, var(--gold-l), var(--gold));}
+.cl-head{display:flex; align-items:baseline; flex-wrap:wrap; gap:8px;}
+.cl-ver{font-family:var(--font-display); font-size:20px; font-weight:700; letter-spacing:.03em; line-height:1; color:var(--gold-l);}
+.cl-date{font-family:var(--font-display); font-size:14px; font-weight:600; letter-spacing:.03em; color:var(--gray);}
+.cl-now{padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; background:var(--gold); color:#1A1305;}
+.cl-desc{margin:5px 0 0; font-size:13.5px; font-weight:600; line-height:1.55; color:var(--ink-2);}
+.cl-desc code{font-family:var(--font-body); font-size:12.5px; font-weight:700; padding:0 4px; border-radius:5px; background:rgba(255,255,255,.07); color:var(--cyan-l);}
+.changelog-fab{position:fixed; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:80; appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; gap:4px; min-height:34px; padding:0 11px 0 9px; border-radius:999px; border:1px solid rgba(120,160,205,.45); background:rgba(11,19,30,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); color:var(--ink-2); font-size:12px; font-weight:800; letter-spacing:.01em; cursor:pointer; box-shadow:0 8px 22px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08); transition:border-color .16s ease, color .16s ease, transform .12s ease; -webkit-tap-highlight-color:transparent;}
+.changelog-fab:hover{border-color:rgba(245,183,59,.55); color:var(--gold-l);}
+.changelog-fab:active{transform:scale(.96);}
+.changelog-fab:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.changelog-fab svg{flex:none; color:var(--gold-l);}
+.changelog-fab-ver{font-family:var(--font-display); font-size:13.5px; font-weight:700; letter-spacing:.03em; color:var(--gold-l);}
+.changelog-fab-sep{color:var(--muted);}
+
+/* ── 경기재생 v2.4: 컨트롤을 3D 캔버스 바로 아래(같은 카드)로 · 줌 버튼 ── */
+.flyby-grid{grid-template-areas:"map" "riders" "live";}
+.replay-controls{margin-top:8px; padding:2px 2px 0;}
+.replay-controls .timeline-wrap{margin-top:5px;}
+.zoom-toggle{position:absolute; top:50px; right:9px; display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:rgba(8,13,21,.76); border:1px solid rgba(94,128,170,.42); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);}
+.zoom-btn{appearance:none; -webkit-appearance:none; border:0; width:32px; height:32px; border-radius:50%; background:transparent; color:var(--ink-2); font-family:var(--font-display); font-size:19px; font-weight:700; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent; transition:background .16s ease, color .16s ease;}
+.zoom-btn:hover{background:rgba(56,189,248,.18); color:var(--cyan-l);}
+.zoom-btn:active{transform:scale(.94); background:rgba(56,189,248,.28);}
+.zoom-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+
+@media (max-width:519px){
+  .replay-controls{padding-top:1px;}
+  .replay-controls .clock-value b{font-size:32px;}
+  .replay-controls .play-btn{min-height:46px; min-width:104px; padding:0 16px; font-size:16px;}
+  .replay-controls .speed-btn{min-height:40px; font-size:15.5px;}
+  .replay-controls .timeline{height:38px;}
+  .replay-controls .timeline-ends{margin-top:-7px;}
+  .map-hint{margin-top:8px; font-size:13px;}
+  .zoom-toggle{top:47px;}
+  .zoom-btn{width:30px; height:30px; font-size:18px;}
+}
+@media (max-width:779px){
+  /* 모바일 참여자 선택 — 컴팩트 가로 스크롤 칩 스트립 */
+  .riders-card{padding:10px 12px 9px;}
+  .riders-head{padding:0 2px;}
+  .riders-all{min-height:38px; margin-top:5px; padding:2px 9px; font-size:13.5px;}
+  .rider-picker{flex-direction:row; flex-wrap:nowrap; overflow-x:auto; gap:6px; margin-top:6px; padding:1px 1px 5px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .rider-picker::-webkit-scrollbar{display:none;}
+  .rp-row{flex:0 0 auto; padding:0 5px 0 0;}
+  .rp-toggle{min-height:38px; padding:3px 4px 3px 5px; gap:5px;}
+  .rp-avatar{width:30px; height:30px;}
+  .rp-name{font-size:13px;}
+  .rp-box{width:16px; height:16px;}
+  .rp-box::after{width:8px; height:5px;}
+}
+@media (min-width:780px){
+  .flyby-grid{grid-template-columns:184px minmax(0,1fr); grid-template-areas:"riders map" "live live";}
+  .rider-picker{gap:4px;}
+  .rp-toggle{min-height:40px; padding:2px 2px 2px 7px; gap:6px;}
+  .rp-avatar{width:34px; height:34px;}
+  .rp-name{font-size:14px;}
+  .replay-controls{padding:2px 4px 0;}
+  .pc-stats{grid-template-columns:repeat(4, minmax(0,1fr));}
+  .racer-name-line{font-size:20px;}
+  .sr-name{max-width:300px;}
+  .season-row.is-filtered .sr-name{max-width:340px;}
+}
+
+.round-log-item{grid-template-columns:64px minmax(0,1fr);}
+.riders-head{flex-wrap:wrap; row-gap:0;}
+@media (min-width:780px){.riders-count{font-size:13.5px;}}
 </style>
 </head>
 <body>
@@ -2791,6 +3025,13 @@ button{font-family:inherit;}
           <span class="pill-sample">예시 화면</span>
         </div>
         <p class="board-round" id="boardRound"></p>
+        <div class="board-tools">
+          <p class="star-rule"><span class="star-rule-ico" aria-hidden="true"></span>1회 완주마다 별 1개 · 전체 1~3위 금별 · 4~10위 은별 · 11위 이하 동별 · 이름·헬멧 탭 → 선수 카드</p>
+          <button type="button" class="share-open-btn" id="shareOpenBtn" aria-label="결과 이미지 저장 — 카톡·인스타·스트라바 비율 선택">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4m0 0L8.2 7.8M12 4l3.8 3.8M5 14v4.2c0 .99.81 1.8 1.8 1.8h10.4c.99 0 1.8-.81 1.8-1.8V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>결과 이미지 저장</span>
+          </button>
+        </div>
         <p class="board-legend">표시: 완주 시간 · 평균 파워 · W/kg · 전체 순위 · 훈련&nbsp;동물</p>
         <p class="board-filter-note" id="boardFilterNote" hidden></p>
 
@@ -2851,27 +3092,51 @@ button{font-family:inherit;}
           </div>
 
           <div class="map-wrap" id="mapWrap">
-            <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 리플레이 — 드래그로 시점을 회전할 수 있습니다"></canvas>
+            <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 리플레이 — 드래그로 시점을 회전하고 휠·핀치로 확대·축소할 수 있습니다"></canvas>
             <span class="map-meta">2 LAPS · 31.1km · ↑280m</span>
             <div class="view-toggle" role="group" aria-label="3D 카메라 시점">
               <button type="button" class="view-btn is-active" id="view3dBtn" aria-pressed="true">3D 기본</button>
               <button type="button" class="view-btn" id="viewTopBtn" aria-pressed="false">탑뷰</button>
             </div>
+            <div class="zoom-toggle" role="group" aria-label="3D 화면 확대·축소">
+              <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="화면 축소">−</button>
+              <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="화면 확대">＋</button>
+            </div>
             <span class="map-drag-hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6M17.7 3.4v3.2h-3.2M6.3 20.6v-3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              드래그로 각도 회전
+              드래그 회전 · 휠/핀치 확대
             </span>
             <p class="map-empty" id="mapEmpty" hidden>표시할 참여자를 선택해 주세요</p>
           </div>
 
+          <!-- 3D 캔버스 바로 아래에 밀착 — 재생 · 경과 시간 · 타임라인 · 배속 -->
+          <div class="replay-controls" id="replayControls">
+            <div class="control-top">
+              <div class="clock-box">
+                <span class="clock-label">경과 시간</span>
+                <div class="clock-value"><b id="flybyClock">00:00</b><small>/ 56:40</small></div>
+              </div>
+              <button type="button" id="playBtn" class="play-btn" aria-pressed="false" aria-label="리플레이 재생">
+                <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/></svg>
+                <span id="playLabel">재생</span>
+              </button>
+              <div class="speed-group" id="speedGroup" role="group" aria-label="재생 속도"></div>
+            </div>
+            <div class="timeline-wrap">
+              <input type="range" id="timeline" class="timeline" min="0" max="3400" step="1" value="0" aria-label="타임라인 — 원하는 경과 시간으로 이동">
+              <div class="timeline-ends"><span>00:00</span><span>56:40</span></div>
+            </div>
+          </div>
+
           <div class="map-legend" id="mapLegend" aria-label="라이더 색상 범례"></div>
-          <p class="map-hint">드래그로 시점을 돌리고, 재생을 누르면 52분 30초의 레이스가 선택한 배속으로 압축 재생됩니다. 타임라인을 움직여 원하는 순간으로 바로 이동할 수 있어요.</p>
+          <p class="map-hint">드래그로 시점을 돌리고, 마우스 휠·두 손가락 핀치(또는 −/＋ 버튼)로 확대·축소한 뒤 재생을 누르면 56분 40초의 레이스가 선택한 배속으로 압축 재생됩니다. 타임라인을 움직여 원하는 순간으로 바로 이동할 수 있어요.</p>
         </div>
 
         <div class="card riders-card" aria-labelledby="ridersTitle">
           <div class="riders-head">
             <h3 class="riders-title" id="ridersTitle">참여자 선택</h3>
-            <span id="ridersCount" class="riders-count" aria-live="polite">4/4명 표시</span>
+            <span id="ridersCount" class="riders-count" aria-live="polite">10/10명 표시</span>
           </div>
           <button type="button" id="allRidersBtn" class="riders-all" aria-pressed="true" aria-label="전체 참여자 표시 전환">
             <span class="riders-all-box" aria-hidden="true"></span>
@@ -2895,30 +3160,12 @@ button{font-family:inherit;}
               <span class="pill-sample small">예시</span>
             </div>
             <ol class="story-list">
-              <li><b>0:00 출발</b><span>초반 혼전 — 전OO가 앞서고 한OO가 추격</span></li>
-              <li><b>8.2 km</b><span>1바퀴 업힐(Corso Climb)에서 홍OO가 선두로 추월</span></li>
-              <li><b>23 → 26 km</b><span>2바퀴 혼전 — 한OO 선두 탈환 뒤 홍OO가 재역전</span></li>
-              <li class="is-final"><b>31.1 km</b><span>막판 스퍼트 — 홍OO 45:42, 네 명 모두 완주</span></li>
+              <li><b>0:00 출발</b><span>강OO·김OO 초반 어택 — 선두로 치고 나가</span></li>
+              <li><b>5.8 km</b><span>1바퀴 업힐(Corso Climb) 진입 — 홍OO·한OO가 선두 추월</span></li>
+              <li><b>9.6 km</b><span>홍OO·한OO·전OO·이OO 선두 4명 팩, 추격 3명과 후미 3명으로 갈려</span></li>
+              <li><b>23 → 26 km</b><span>2바퀴 업힐 — 전OO·이OO가 추격조와 격차를 벌려</span></li>
+              <li class="is-final"><b>31.1 km</b><span>막판 스퍼트 — 홍OO 45:42 우승, 열 명 모두 완주!</span></li>
             </ol>
-          </div>
-        </div>
-
-        <div class="card control-card">
-          <div class="control-top">
-            <div class="clock-box">
-              <span class="clock-label">경과 시간</span>
-              <div class="clock-value"><b id="flybyClock">00:00</b><small>/ 52:30</small></div>
-            </div>
-            <button type="button" id="playBtn" class="play-btn" aria-pressed="false" aria-label="리플레이 재생">
-              <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-              <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/></svg>
-              <span id="playLabel">재생</span>
-            </button>
-            <div class="speed-group" id="speedGroup" role="group" aria-label="재생 속도"></div>
-          </div>
-          <div class="timeline-wrap">
-            <input type="range" id="timeline" class="timeline" min="0" max="3150" step="1" value="0" aria-label="타임라인 — 원하는 경과 시간으로 이동">
-            <div class="timeline-ends"><span>00:00</span><span>52:30</span></div>
           </div>
         </div>
       </div>
@@ -2946,7 +3193,7 @@ button{font-family:inherit;}
         <p id="seasonMeta" class="season-meta"></p>
       </div>
 
-      <p class="season-hint">※ 회원 줄을 누르면 그 회원의 세부 기록이 펼쳐집니다.</p>
+      <p class="season-hint">※ 회원 이름·헬멧을 누르면 개인 선수 카드가 열리고, 줄의 다른 곳을 누르면 세부 기록이 펼쳐집니다.</p>
       <div id="seasonRiders" class="season-list" role="list" aria-label="회원별 겨울 시즌 누적 기록"></div>
       <p id="seasonScale" class="season-scale"></p>
       <p class="season-note">※ 실제 회차가 쌓이면 회원별 누적 기록과 그날 만난 훈련 동물이 자동으로 채워집니다.</p>
@@ -2957,6 +3204,86 @@ button{font-family:inherit;}
     <p><strong>평택 라이딩 크루즈(RCS)</strong> · <span class="accent">기록보다 완주!</span> 2027 새해 첫 라이딩 함께해요</p>
   </footer>
 </div>
+
+<!-- ══ 모달: 개인 선수 카드 · 공유 이미지 · 업데이트 이력 (v2.4) ══════════ -->
+<div class="modal-backdrop" id="playerModal" hidden>
+  <div class="modal-card player-card" role="dialog" aria-modal="true" aria-labelledby="playerCardName">
+    <button type="button" class="modal-close" data-close-modal aria-label="선수 카드 닫기">✕</button>
+    <div id="playerCardBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="shareModal" hidden>
+  <div class="modal-card share-card" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="공유 이미지 닫기">✕</button>
+    <div class="modal-head">
+      <p class="modal-eyebrow">RESULT IMAGE</p>
+      <h3 class="modal-title" id="shareModalTitle">결과 이미지 저장</h3>
+      <p class="modal-sub">올리고 싶은 곳에 맞는 비율을 고르면 이미지가 바로 만들어집니다.</p>
+    </div>
+    <div class="share-tabs" role="tablist" aria-label="공유 이미지 비율">
+      <button type="button" class="share-tab is-active" data-ratio="kakao" role="tab" aria-selected="true">
+        <span class="share-tab-name">카톡용</span><span class="share-tab-dim">1:1 · 1080×1080</span>
+      </button>
+      <button type="button" class="share-tab" data-ratio="insta" role="tab" aria-selected="false">
+        <span class="share-tab-name">인스타 스토리용</span><span class="share-tab-dim">9:16 · 1080×1920</span>
+      </button>
+      <button type="button" class="share-tab" data-ratio="strava" role="tab" aria-selected="false">
+        <span class="share-tab-name">스트라바용</span><span class="share-tab-dim">4:5 · 1080×1350</span>
+      </button>
+    </div>
+    <div class="share-preview-wrap">
+      <canvas id="shareCanvas" class="share-canvas" width="1080" height="1080" role="img" aria-label="공유 이미지 미리보기"></canvas>
+    </div>
+    <div class="share-actions">
+      <button type="button" class="share-download" id="shareDownloadBtn">PNG 다운로드</button>
+      <button type="button" class="share-native" id="shareNativeBtn" hidden>바로 공유</button>
+    </div>
+    <p class="share-note" id="shareNote">카톡용 · 1:1 · 1080×1080px — 외부 라이브러리 없이 이 기기에서 바로 그립니다</p>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="changelogModal" hidden>
+  <div class="modal-card changelog-card" role="dialog" aria-modal="true" aria-labelledby="changelogTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="업데이트 이력 닫기">✕</button>
+    <div class="modal-head">
+      <p class="modal-eyebrow">UPDATE HISTORY</p>
+      <h3 class="modal-title" id="changelogTitle">업데이트 이력</h3>
+      <p class="modal-sub">RCS 마이우쉬 레이스 보드가 함께 자라온 기록</p>
+    </div>
+    <ol class="cl-list">
+      <li class="cl-item is-latest">
+        <div class="cl-head"><span class="cl-ver">v2.4</span><span class="cl-date">2026-12-28</span><span class="cl-now">최신</span></div>
+        <p class="cl-desc">3종 SNS 공유 이미지(카톡·인스타·스트라바) · 헬멧 금속 오각 별 누적 · 개인 선수 카드 · 재미 타이틀 · 업데이트 이력 · 3D 확대/축소·핀치 줌 · 실제 Tour de Corse 코스 · 피니쉬 관문·관중 연출 · 예시 10명 확장</p>
+      </li>
+      <li class="cl-item">
+        <div class="cl-head"><span class="cl-ver">v2.3</span><span class="cl-date">2026-12-28</span></div>
+        <p class="cl-desc">초경량 3D 입체 통합 경기재생 (드래그 회전 · 고도 커튼 · 3D 기본/탑뷰) · 상단 <code>다음 레이스</code> 슬림화</p>
+      </li>
+      <li class="cl-item">
+        <div class="cl-head"><span class="cl-ver">v2.2</span><span class="cl-date">2026-12-28</span></div>
+        <p class="cl-desc">포디엄 금·은·동 트로피 360° 3D 회전 · 실사 헬멧 누끼 적용(노정림 MET Trenta 정정) · <code>단독</code> 버튼 제거 · Flyby 안내 상단 이동</p>
+      </li>
+      <li class="cl-item">
+        <div class="cl-head"><span class="cl-ver">v2.1</span><span class="cl-date">2026-12-28</span></div>
+        <p class="cl-desc">6각 눈꽃 결정 배경 · 성별/연령대 카테고리 필터(<code>오픈·마스터·그랜드마스터·우먼스</code>) · <code>경기재생</code> 명칭 개편</p>
+      </li>
+      <li class="cl-item">
+        <div class="cl-head"><span class="cl-ver">v2.0</span><span class="cl-date">2026-12-28</span></div>
+        <p class="cl-desc">겨울 시즌 누적 1줄 압축 아코디언 · 라이덕 동물 훈련 효과 14종 · GitHub Pages 웹 주소 배포</p>
+      </li>
+      <li class="cl-item">
+        <div class="cl-head"><span class="cl-ver">v1.0</span><span class="cl-date">2026-12-27</span></div>
+        <p class="cl-desc">RCS 마이우쉬 레이스 보드 첫 공개</p>
+      </li>
+    </ol>
+  </div>
+</div>
+
+<button type="button" class="changelog-fab" id="changelogFab" aria-label="업데이트 이력 보기 (v2.4)">
+  <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M12 7v5l3.2 1.9M21 12a9 9 0 1 1-2.64-6.36M21 3v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="changelog-fab-ver">v2.4</span><span class="changelog-fab-sep" aria-hidden="true">·</span><span>이력</span>
+</button>
 
 <script>
 (function () {
@@ -3250,7 +3577,9 @@ button{font-family:inherit;}
     return '<svg class="helmet-icon' + (spec.isDefault ? ' is-default' : '') + '" xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + h + '" viewBox="0 0 64 44" aria-hidden="true" focusable="false">' + inner + '</svg>';
   }
 
-  /* 회차별 기록 (예시) */
+  /* 회차별 기록 (예시 · 10명)
+     · rank: RCS 순위  · overall: 전체(해외 포함) 순위 — 별 등급은 전체 순위 기준
+       (1~3위 금별 · 4~10위 은별 · 11위 이하 동별) */
   const RACE_DATA = [
     {
       id: 1,
@@ -3260,10 +3589,16 @@ button{font-family:inherit;}
       distanceKm: 31.1,
       elevationM: 280,
       results: [
-        { rank: 1, name: '홍OO', team: '[RCS]', member: '홍순권', category: 'grandmaster', time: '45:42', powerW: 248, wkg: 4.0, overall: 14, animal: 'lion', animalNote: '막판 스퍼트로 선두 지켜' },
-        { rank: 2, name: '한OO', team: '[RCS]', member: '한남영', category: 'master', time: '47:18', powerW: 231, wkg: 3.8, overall: 22, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
-        { rank: 3, name: '전OO', team: '[RCS]', member: '전정민', category: 'open', time: '49:05', powerW: 215, wkg: 3.5, overall: 31, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
-        { rank: 4, name: '노OO', team: '[RCS]', member: '노정림', category: 'womens', time: '52:30', powerW: 190, wkg: 3.1, overall: 44, animal: 'cheetah', animalNote: '꾸준한 페이스 속 고강도 구간 돌파' }
+        { rank: 1, name: '홍OO', team: '[RCS]', member: '홍순권', category: 'master', time: '45:42', powerW: 248, wkg: 4.0, overall: 1, animal: 'lion', animalNote: '막판 스퍼트로 선두 지켜' },
+        { rank: 2, name: '한OO', team: '[RCS]', member: '한남영', category: 'master', time: '47:18', powerW: 231, wkg: 3.8, overall: 2, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
+        { rank: 3, name: '전OO', team: '[RCS]', member: '전정민', category: 'womens', time: '49:05', powerW: 215, wkg: 3.5, overall: 3, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
+        { rank: 4, name: '김OO', team: '[RCS]', member: '김OO', category: 'open', time: '51:30', powerW: 205, wkg: 3.3, overall: 6, animal: 'cow', animalNote: '차분하게 선두 추격조 합류' },
+        { rank: 5, name: '이OO', team: '[RCS]', member: '이OO', category: 'open', time: '52:05', powerW: 212, wkg: 3.6, overall: 8, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 치고 올라' },
+        { rank: 6, name: '노OO', team: '[RCS]', member: '노정림', category: 'womens', time: '52:30', powerW: 190, wkg: 3.1, overall: 9, animal: 'cheetah', animalNote: '꾸준한 페이스 속 고강도 구간 돌파' },
+        { rank: 7, name: '박OO', team: '[RCS]', member: '박OO', category: 'master', time: '53:40', powerW: 188, wkg: 3.0, overall: 11, animal: 'camel', animalNote: '펠로톤에서 길게 페이스 유지' },
+        { rank: 8, name: '조OO', team: '[RCS]', member: '조OO', category: 'grandmaster', time: '53:50', powerW: 182, wkg: 2.8, overall: 12, animal: 'cow', animalNote: '꾸준한 베이스 페이스로 완주' },
+        { rank: 9, name: '강OO', team: '[RCS]', member: '강OO', category: 'master', time: '55:20', powerW: 168, wkg: 2.7, overall: 14, animal: 'pig', animalNote: '초반 어택 뒤 막판 스퍼트 준비' },
+        { rank: 10, name: '정OO', team: '[RCS]', member: '정OO', category: 'grandmaster', time: '56:40', powerW: 150, wkg: 2.4, overall: 16, animal: 'turtle', animalNote: '회복 페이스로 꾸준히 완주' }
       ]
     },
     {
@@ -3277,9 +3612,10 @@ button{font-family:inherit;}
     }
   ];
 
-  /* 겨울 시즌 누적 미리보기 (예시)
+  /* 겨울 시즌 누적 미리보기 (예시 · 10명 × 6회차)
      · 회차가 끝날 때마다 riders[i].rounds[회차-1]에 그 회차 기록을 넣습니다 (참여하지 않은 회차는 null).
-     · 완주 횟수·누적 거리/고도·평균 파워/W/kg·최고 기록·만난 동물·상단 전체 요약은 이 기록에서 자동 계산됩니다. */
+     · rank: RCS 순위  · overall: 전체 순위 (별 등급 — 1~3위 금별 · 4~10위 은별 · 11위 이하 동별)
+     · 완주 횟수·누적 거리/고도·평균 파워/W/kg·최고 기록·만난 동물·금속 오각 별·타이틀은 이 기록에서 자동 계산됩니다. */
   const SEASON_DATA = {
     plannedRounds: 6,
     courseKm: 31.1,
@@ -3287,65 +3623,134 @@ button{font-family:inherit;}
     wkgMax: 5.0,
     riders: [
       {
-        name: '홍OO', team: '[RCS]', member: '홍순권', category: 'grandmaster',
+        name: '홍OO', team: '[RCS]', member: '홍순권', category: 'master',
         rounds: [
-          { time: '45:42', powerW: 248, wkg: 4.0, animal: 'lion', memo: '막판 스퍼트로 선두를 지켰어요' },
-          { time: '46:09', powerW: 252, wkg: 4.1, animal: 'lion', memo: '마지막 한 방, 스프린트로 다시 1위' },
-          { time: '46:35', powerW: 245, wkg: 3.9, animal: 'cheetah', memo: '초반 고강도 인터벌로 치고 나갔어요' },
-          { time: '46:31', powerW: 248, wkg: 4.0, animal: 'boar', memo: '업힐에서 스위트스팟 페이스 유지' },
-          { time: '46:55', powerW: 247, wkg: 4.0, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
+          { rank: 1, overall: 1, time: '45:42', powerW: 248, wkg: 4.0, animal: 'lion', memo: '막판 스퍼트로 선두를 지켰어요' },
+          { rank: 1, overall: 1, time: '46:09', powerW: 252, wkg: 4.1, animal: 'lion', memo: '마지막 한 방, 스프린트로 다시 1위' },
+          { rank: 2, overall: 2, time: '47:05', powerW: 250, wkg: 4.0, animal: 'cheetah', memo: '한OO의 상승세, 끝까지 접전을 펼쳤어요' },
+          { rank: 1, overall: 1, time: '46:31', powerW: 248, wkg: 4.0, animal: 'boar', memo: '업힐에서 스위트스팟 페이스 유지' },
+          { rank: 1, overall: 1, time: '46:55', powerW: 247, wkg: 4.0, animal: 'cow', memo: '꾸준한 베이스 페이스로 또 1위' },
           null
         ]
       },
       {
         name: '한OO', team: '[RCS]', member: '한남영', category: 'master',
         rounds: [
-          { time: '47:18', powerW: 231, wkg: 3.8, animal: 'boar', memo: '업힐에서 스위트스팟 페이스로 추월' },
-          { time: '46:50', powerW: 237, wkg: 3.8, animal: 'boar', memo: '업힐에서 같은 페이스로 다시 추월' },
-          { time: '46:44', powerW: 241, wkg: 3.9, animal: 'wolf', memo: '고강도 구간에서 격차를 좁혔어요' },
-          { time: '47:20', powerW: 229, wkg: 3.7, animal: 'boar', memo: '흔들린 날에도 스위트스팟 사수' },
-          { time: '46:58', powerW: 238, wkg: 3.9, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
-          { time: '47:06', powerW: 230, wkg: 3.7, animal: 'cow', memo: '페이스 지키며 6회 개근' }
+          { rank: 2, overall: 2, time: '47:18', powerW: 231, wkg: 3.8, animal: 'boar', memo: '업힐에서 스위트스팟 페이스로 추월' },
+          { rank: 2, overall: 4, time: '46:50', powerW: 235, wkg: 3.8, animal: 'boar', memo: '업힐에서 같은 페이스로 다시 추월' },
+          { rank: 1, overall: 1, time: '46:44', powerW: 241, wkg: 3.9, animal: 'wolf', memo: '고강도 구간에서 격차를 좁히고 첫 우승!' },
+          { rank: 2, overall: 2, time: '47:20', powerW: 239, wkg: 3.8, animal: 'boar', memo: '흔들린 날에도 스위트스팟 사수' },
+          { rank: 2, overall: 2, time: '46:58', powerW: 238, wkg: 3.8, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
+          { rank: 1, overall: 4, time: '46:38', powerW: 242, wkg: 3.9, animal: 'cow', memo: '페이스 지키며 6회 개근' }
         ]
       },
       {
-        name: '전OO', team: '[RCS]', member: '전정민', category: 'open',
+        name: '전OO', team: '[RCS]', member: '전정민', category: 'womens',
         rounds: [
-          { time: '49:05', powerW: 215, wkg: 3.5, animal: 'cheetah', memo: '초반 고강도 인터벌로 치고 나가' },
-          { time: '49:50', powerW: 216, wkg: 3.5, animal: 'cheetah', memo: '또 한 번 인터벌로 초반 선두를 잡았어요' },
+          { rank: 3, overall: 3, time: '49:05', powerW: 215, wkg: 3.5, animal: 'cheetah', memo: '초반 고강도 인터벌로 치고 나가' },
+          { rank: 3, overall: 5, time: '49:50', powerW: 216, wkg: 3.5, animal: 'boar', memo: '오늘은 스위트스팟 페이스로 시상대 유지' },
           null,
-          { time: '49:58', powerW: 216, wkg: 3.5, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
-          { time: '51:30', powerW: 216, wkg: 3.4, animal: 'turtle', memo: '천천히 낮은 강도로 회복 라이딩' },
+          { rank: 4, overall: 5, time: '49:58', powerW: 214, wkg: 3.4, animal: 'wolf', memo: '고강도 구간에서 힘을 냈어요' },
+          { rank: 3, overall: 4, time: '49:30', powerW: 216, wkg: 3.5, animal: 'turtle', memo: '회복 라이딩 뒤 다시 시상대!' },
           null
         ]
       },
       {
         name: '노OO', team: '[RCS]', member: '노정림', category: 'womens',
         rounds: [
-          { time: '52:30', powerW: 190, wkg: 3.1, animal: 'cheetah', memo: '꾸준한 페이스 속 고강도 구간을 돌파했어요' },
-          { time: '52:05', powerW: 192, wkg: 3.1, animal: 'cheetah', memo: '중반 고강도 인터벌로 잠시 치고 나갔어요' },
-          { time: '51:40', powerW: 195, wkg: 3.2, animal: 'cheetah', memo: '짧은 인터벌 한 세트 더, 페이스가 살짝 올라왔어요' },
-          { time: '53:10', powerW: 186, wkg: 3.0, animal: 'camel', memo: '길게 이어가는 저강도 지구력 라이딩' },
-          { time: '52:20', powerW: 192, wkg: 3.1, animal: 'cheetah', memo: '변함없이 꾸준하게, 짧은 스퍼트 섞어 완주' },
-          { time: '52:48', powerW: 193, wkg: 3.1, animal: 'turtle', memo: '천천히 회복 라이딩으로 마무리' }
+          { rank: 6, overall: 9, time: '52:30', powerW: 190, wkg: 3.1, animal: 'cheetah', memo: '꾸준한 페이스 속 고강도 구간을 돌파했어요' },
+          { rank: 6, overall: 10, time: '52:05', powerW: 192, wkg: 3.1, animal: 'cheetah', memo: '중반 고강도 인터벌로 잠시 치고 나갔어요' },
+          { rank: 5, overall: 6, time: '51:50', powerW: 195, wkg: 3.2, animal: 'cheetah', memo: '짧은 인터벌 한 세트 더, 페이스가 살짝 올라왔어요' },
+          { rank: 8, overall: 12, time: '53:10', powerW: 186, wkg: 3.0, animal: 'camel', memo: '길게 이어가는 저강도 지구력 라이딩' },
+          { rank: 7, overall: 11, time: '52:20', powerW: 192, wkg: 3.1, animal: 'cheetah', memo: '변함없이 꾸준하게, 짧은 스퍼트 섞어 완주' },
+          { rank: 6, overall: 10, time: '52:48', powerW: 193, wkg: 3.1, animal: 'turtle', memo: '천천히 회복 라이딩으로 마무리' }
+        ]
+      },
+      {
+        name: '김OO', team: '[RCS]', member: '김OO', category: 'open',
+        rounds: [
+          { rank: 4, overall: 6, time: '51:30', powerW: 205, wkg: 3.3, animal: 'cow', memo: '차분하게 선두 추격조 합류' },
+          { rank: 4, overall: 7, time: '50:40', powerW: 206, wkg: 3.3, animal: 'cow', memo: '지난주보다 조금 더 빠르게 완주' },
+          { rank: 3, overall: 3, time: '50:55', powerW: 210, wkg: 3.4, animal: 'boar', memo: '스위트스팟 페이스로 전체 3위! 포디엄 진입' },
+          { rank: 5, overall: 6, time: '50:25', powerW: 212, wkg: 3.4, animal: 'boar', memo: '꾸준히 성장해 선두권 유지' },
+          { rank: 5, overall: 7, time: '51:05', powerW: 213, wkg: 3.4, animal: 'pig', memo: '템포 페이스로 지구력 UP' },
+          { rank: 2, overall: 5, time: '49:50', powerW: 215, wkg: 3.4, animal: 'boar', memo: '시즌 최고 기록으로 마무리' }
+        ]
+      },
+      {
+        name: '박OO', team: '[RCS]', member: '박OO', category: 'master',
+        rounds: [
+          { rank: 7, overall: 11, time: '53:40', powerW: 188, wkg: 3.0, animal: 'camel', memo: '펠로톤에서 길게 페이스 유지' },
+          { rank: 7, overall: 12, time: '52:50', powerW: 189, wkg: 3.0, animal: 'cow', memo: '꾸준히 펠로톤에서 버텼어요' },
+          { rank: 6, overall: 8, time: '52:40', powerW: 190, wkg: 3.1, animal: 'cow', memo: '베이스 페이스로 한 자리 상승' },
+          { rank: 6, overall: 8, time: '51:45', powerW: 191, wkg: 3.1, animal: 'pig', memo: '템포 페이스로 펠로톤 선두까지' },
+          null,
+          { rank: 5, overall: 9, time: '51:40', powerW: 192, wkg: 3.1, animal: 'cow', memo: '돌아와서도 흔들림 없이 완주' }
+        ]
+      },
+      {
+        name: '조OO', team: '[RCS]', member: '조OO', category: 'grandmaster',
+        rounds: [
+          { rank: 8, overall: 12, time: '53:50', powerW: 182, wkg: 2.8, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
+          { rank: 8, overall: 13, time: '53:35', powerW: 183, wkg: 2.8, animal: 'cow', memo: '매번 같은 페이스, 오늘도 흔들림 없이' },
+          { rank: 7, overall: 9, time: '53:25', powerW: 184, wkg: 2.9, animal: 'pig', memo: '템포 페이스로 조금 더 빠르게' },
+          { rank: 9, overall: 14, time: '53:30', powerW: 184, wkg: 2.8, animal: 'cow', memo: '또 같은 페이스 — 시계처럼 완주' },
+          { rank: 8, overall: 15, time: '53:45', powerW: 185, wkg: 2.9, animal: 'cow', memo: '흔들림 없는 베이스 페이스' },
+          { rank: 7, overall: 11, time: '53:40', powerW: 185, wkg: 2.8, animal: 'cow', memo: '6회 모두 같은 페이스로 개근!' }
+        ]
+      },
+      {
+        name: '이OO', team: '[RCS]', member: '이OO', category: 'open',
+        rounds: [
+          { rank: 5, overall: 8, time: '52:05', powerW: 212, wkg: 3.6, animal: 'boar', memo: '업힐에서 스위트스팟 페이스로 치고 올라' },
+          { rank: 5, overall: 8, time: '51:20', powerW: 214, wkg: 3.6, animal: 'boar', memo: '업힐마다 페이스를 끌어올려요' },
+          { rank: 4, overall: 5, time: '51:30', powerW: 216, wkg: 3.6, animal: 'wolf', memo: '고강도 구간에서 선두 팩을 따라붙어' },
+          { rank: 3, overall: 3, time: '49:40', powerW: 218, wkg: 3.7, animal: 'wolf', memo: '업힐 챌린저! 전체 3위 포디엄' },
+          { rank: 4, overall: 5, time: '50:25', powerW: 213, wkg: 3.6, animal: 'boar', memo: '스위트스팟 페이스로 선두권 사수' },
+          { rank: 3, overall: 6, time: '50:10', powerW: 219, wkg: 3.7, animal: 'cheetah', memo: '마지막 업힐 스퍼트까지, 최고의 시즌' }
+        ]
+      },
+      {
+        name: '정OO', team: '[RCS]', member: '정OO', category: 'grandmaster',
+        rounds: [
+          { rank: 10, overall: 16, time: '56:40', powerW: 150, wkg: 2.4, animal: 'turtle', memo: '회복 페이스로 꾸준히 완주' },
+          { rank: 10, overall: 16, time: '55:30', powerW: 152, wkg: 2.4, animal: 'cow', memo: '베이스 페이스로 한 걸음씩' },
+          { rank: 9, overall: 13, time: '54:40', powerW: 154, wkg: 2.5, animal: 'cow', memo: '오늘도 안전하게 완주' },
+          { rank: 10, overall: 16, time: '54:30', powerW: 153, wkg: 2.4, animal: 'pig', memo: '템포 페이스에 살짝 도전' },
+          { rank: 9, overall: 15, time: '53:15', powerW: 156, wkg: 2.5, animal: 'cow', memo: '꾸준한 페이스로 완주' },
+          { rank: 8, overall: 13, time: '54:10', powerW: 155, wkg: 2.5, animal: 'pig', memo: '6회 개근! 끝까지 함께 달렸어요' }
+        ]
+      },
+      {
+        name: '강OO', team: '[RCS]', member: '강OO', category: 'master',
+        rounds: [
+          { rank: 9, overall: 14, time: '55:20', powerW: 168, wkg: 2.7, animal: 'pig', memo: '초반 어택 뒤 막판 스퍼트 준비' },
+          { rank: 9, overall: 14, time: '53:50', powerW: 176, wkg: 2.8, animal: 'cow', memo: '페이스가 조금씩 올라오고 있어요' },
+          { rank: 8, overall: 11, time: '53:35', powerW: 181, wkg: 2.9, animal: 'pig', memo: '템포 페이스로 한 자리 상승' },
+          { rank: 7, overall: 10, time: '52:15', powerW: 188, wkg: 3.0, animal: 'boar', memo: '스위트스팟 페이스로 은별 획득!' },
+          { rank: 6, overall: 9, time: '51:35', powerW: 194, wkg: 3.1, animal: 'cheetah', memo: '고강도 인터벌로 추격조 합류' },
+          { rank: 4, overall: 7, time: '50:35', powerW: 201, wkg: 3.2, animal: 'lion', memo: '막판 스퍼트! 시즌 최고 기록으로 마무리' }
         ]
       }
     ]
   };
 
-  /* 경기재생 예시 리플레이
+  /* 경기재생 예시 리플레이 (10명 · 1회차 2027.01.01 Tour de Corse)
      - splits: [주행 거리(km), 경과 시간(초)] — 실제 .fit/.gpx 파싱 데이터로 교체 가능
+     - 출발 직후 강OO·김OO 어택 → Corso Climb에서 홍OO·한OO·전OO·이OO 4인 팩,
+       추격 3명(김OO·노OO·강OO), 후미 3명(박OO·조OO·정OO)으로 갈리고 추월이 이어지는 전개
      - elevationProfile: 1바퀴 상대 고도(m) [거리(km), 고도] — 구배·추정 W/kg 계산용 */
   const FLYBY_DATA = {
     courseKm: 31.1,
     lapKm: 15.55,
-    climb: { name: 'Corso Climb', label: 'CORSO CLIMB', startKm: 5.8, endKm: 9.6 },
+    climb: { name: 'Corso Climb', label: 'CORSO CLIMB', startKm: 2.09, endKm: 3.6 },
     elevationProfile: [
-      [0, 12], [0.8, 14], [1.4, 18], [1.8, 22], [2.0, 26], [2.3, 36], [2.6, 46], [2.9, 54],
-      [3.2, 60], [3.6, 62], [4.1, 58], [4.7, 48], [5.2, 42], [5.6, 46], [6.0, 52], [6.4, 60],
-      [6.8, 68], [7.1, 70], [7.6, 64], [8.1, 56], [8.6, 52], [9.0, 56], [9.4, 62], [9.8, 66],
-      [10.3, 64], [10.8, 62], [11.2, 60], [11.8, 58], [12.3, 60], [12.8, 68], [13.2, 76],
-      [13.6, 82], [14.0, 78], [14.5, 68], [15.0, 52], [15.55, 12]
+      [0, 49.1], [0.1, 49.1], [0.2, 49.1], [0.3, 49.1], [0.4, 49.1], [0.5, 49.3], [0.6, 49.1], [0.7, 49.1], [0.8, 49.1], [0.9, 49.1], [1, 49.1], [1.1, 49.3], [1.2, 49.5], [1.4, 50.6], [1.4, 51.4], [1.6, 53], [1.7, 54.3], [1.8, 54.9], [1.9, 54.9], [2, 54.7], [2.1, 54.7], [2.2, 56.8], [2.3, 65.8], [2.4, 75.1], [2.5, 84.9],
+      [2.6, 91.8], [2.7, 99.7], [2.8, 102.1], [2.9, 104.9], [3, 107.2], [3.1, 110.2], [3.2, 114.3], [3.3, 118.8], [3.4, 125.5], [3.5, 135.3], [3.6, 140], [3.7, 132.7], [3.8, 121.3], [3.9, 107], [4, 94.8], [4.2, 84.1], [4.2, 73.3], [4.3, 63.5], [4.5, 52.6], [4.6, 49.9], [4.7, 39.3], [4.8, 24.9], [4.9, 13.3], [5, 7.3], [5.1, 14.1],
+      [5.2, 21.8], [5.3, 30.4], [5.4, 41], [5.5, 51.2], [5.6, 62.8], [5.7, 74.4], [5.8, 81.1], [5.9, 79.5], [6, 76.1], [6.1, 73.8], [6.2, 72.6], [6.3, 71.4], [6.4, 70.5], [6.5, 71.4], [6.6, 74.9], [6.7, 77.4], [6.8, 78.9], [7, 73.8], [7, 67.6], [7.2, 66.7], [7.3, 67.1], [7.4, 68.2], [7.5, 64.7], [7.6, 55.3], [7.7, 40.3],
+      [7.8, 27.9], [7.9, 14.6], [8, 2.9], [8.1, 2.9], [8.2, 2.9], [8.3, 2.9], [8.4, 2.9], [8.5, 2.9], [8.6, 2.9], [8.7, 2.1], [8.8, 0.8], [8.9, 0], [9, 0.2], [9.1, 2.5], [9.2, 8.5], [9.3, 14.6], [9.4, 21.8], [9.5, 26.2], [9.6, 29.3], [9.7, 30.4], [9.8, 30.8], [9.9, 31.6], [10.1, 33.2], [10.2, 33.2], [10.3, 33.2],
+      [10.4, 33.2], [10.5, 33.2], [10.6, 33.2], [10.7, 33.2], [10.8, 33.2], [10.9, 35.4], [11, 37.9], [11.1, 40.5], [11.2, 41.2], [11.3, 40.3], [11.4, 37.1], [11.5, 33.2], [11.6, 33.9], [11.7, 41], [11.8, 47], [11.9, 41.4], [12, 30.4], [12.1, 22.9], [12.2, 15], [12.3, 21.8], [12.4, 27], [12.5, 31], [12.7, 35.1], [12.8, 39.3], [12.8, 43.3],
+      [13, 46.6], [13.1, 52.1], [13.2, 56.6], [13.3, 61.3], [13.4, 64.7], [13.5, 66.4], [13.6, 68.2], [13.7, 70.3], [13.8, 73.6], [13.9, 73.8], [14, 71.6], [14.1, 69.9], [14.2, 67.4], [14.3, 66.7], [14.4, 68.4], [14.5, 69.1], [14.6, 69.1], [14.7, 68.8], [14.8, 69.3], [14.9, 68.2], [15, 67.8], [15.1, 62.2], [15.2, 58.7], [15.3, 52.1], [15.4, 49.1], [15.55, 49.1]
     ],
     speeds: [10, 30, 60, 120],
     defaultSpeed: 60,
@@ -3353,30 +3758,62 @@ button{font-family:inherit;}
       {
         id: 'hong', name: '홍OO', team: '[RCS]', member: '홍순권', initial: '홍', color: '#F5B73B',
         avgWkg: 4.0, finishSec: 2742, finishLabel: '45:42',
-        splits: [[0, 0], [2, 201], [4, 395], [5.8, 566], [7, 669], [8.2, 770], [9.6, 888], [12.5, 1137],
-          [15.55, 1407], [18.5, 1674], [21, 1893], [23, 2075], [24.6, 2217], [26, 2336], [28.5, 2540],
-          [30.2, 2677], [31.1, 2742]]
+        splits: [[0, 0], [2, 153], [4, 325], [5.8, 485], [9.6, 855], [12.5, 1106], [15.55, 1368],
+          [18.5, 1622], [21, 1849], [24, 2104], [26, 2295], [28.5, 2519], [31.1, 2742]]
       },
       {
-        id: 'kim', name: '한OO', team: '[RCS]', member: '한남영', initial: '한', color: '#38BDF8',
+        id: 'han', name: '한OO', team: '[RCS]', member: '한남영', initial: '한', color: '#38BDF8',
         avgWkg: 3.8, finishSec: 2838, finishLabel: '47:18',
-        splits: [[0, 0], [2, 192], [4, 379], [5.8, 544], [7, 662], [8.2, 778], [9.6, 913], [12.5, 1163],
-          [15.55, 1442], [18.5, 1701], [21, 1895], [23, 2063], [24.6, 2210], [26, 2342], [28.5, 2576],
-          [30.2, 2745], [31.1, 2838]]
+        splits: [[0, 0], [2, 173], [4, 352], [5.8, 514], [9.6, 896], [12.5, 1155], [15.55, 1427],
+          [18.5, 1687], [21, 1922], [24, 2187], [26, 2386], [28.5, 2623], [31.1, 2838]]
       },
       {
-        id: 'lee', name: '전OO', team: '[RCS]', member: '전정민', initial: '전', color: '#FB7185',
+        id: 'jeon', name: '전OO', team: '[RCS]', member: '전정민', initial: '전', color: '#FB7185',
         avgWkg: 3.5, finishSec: 2945, finishLabel: '49:05',
-        splits: [[0, 0], [2, 182], [4, 371], [5.8, 545], [7, 664], [8.2, 783], [9.6, 925], [12.5, 1196],
-          [15.55, 1482], [18.5, 1753], [21, 1983], [23, 2174], [24.6, 2329], [26, 2463], [28.5, 2700],
-          [30.2, 2861], [31.1, 2945]]
+        splits: [[0, 0], [2, 194], [4, 383], [5.8, 558], [9.6, 942], [12.5, 1205], [15.55, 1487],
+          [18.5, 1757], [21, 2001], [24, 2273], [26, 2481], [28.5, 2726], [31.1, 2945]]
       },
       {
-        id: 'noh', name: '노OO', team: '[RCS]', member: '노정림', initial: '노', color: '#34D399',
+        id: 'kim', name: '김OO', team: '[RCS]', member: '김OO', initial: '김', color: '#34D399',
+        avgWkg: 3.3, finishSec: 3090, finishLabel: '51:30',
+        splits: [[0, 0], [2, 119], [4, 323], [5.8, 539], [9.6, 1003], [12.5, 1287], [15.55, 1577],
+          [18.5, 1854], [21, 2103], [24, 2386], [26, 2601], [28.5, 2865], [31.1, 3090]]
+      },
+      {
+        id: 'lee', name: '이OO', team: '[RCS]', member: '이OO', initial: '이', color: '#A78BFA',
+        avgWkg: 3.6, finishSec: 3125, finishLabel: '52:05',
+        splits: [[0, 0], [2, 209], [4, 410], [5.8, 595], [9.6, 971], [12.5, 1258], [15.55, 1559],
+          [18.5, 1849], [21, 2110], [24, 2404], [26, 2623], [28.5, 2881], [31.1, 3125]]
+      },
+      {
+        id: 'noh', name: '노OO', team: '[RCS]', member: '노정림', initial: '노', color: '#F472B6',
         avgWkg: 3.1, finishSec: 3150, finishLabel: '52:30',
-        splits: [[0, 0], [2, 200], [4, 389], [5.8, 561], [7, 695], [8.2, 832], [9.6, 994], [12.5, 1291],
-          [15.55, 1600], [18.5, 1895], [21, 2143], [23, 2346], [24.6, 2508], [26, 2648], [28.5, 2896],
-          [30.2, 3063], [31.1, 3150]]
+        splits: [[0, 0], [2, 197], [4, 397], [5.8, 580], [9.6, 1014], [12.5, 1298], [15.55, 1597],
+          [18.5, 1884], [21, 2142], [24, 2438], [26, 2662], [28.5, 2926], [31.1, 3150]]
+      },
+      {
+        id: 'park', name: '박OO', team: '[RCS]', member: '박OO', initial: '박', color: '#22D3EE',
+        avgWkg: 3.0, finishSec: 3220, finishLabel: '53:40',
+        splits: [[0, 0], [2, 209], [4, 416], [5.8, 606], [9.6, 1051], [12.5, 1339], [15.55, 1643],
+          [18.5, 1936], [21, 2198], [24, 2500], [26, 2727], [28.5, 2995], [31.1, 3220]]
+      },
+      {
+        id: 'jo', name: '조OO', team: '[RCS]', member: '조OO', initial: '조', color: '#FB923C',
+        avgWkg: 2.8, finishSec: 3230, finishLabel: '53:50',
+        splits: [[0, 0], [2, 216], [4, 425], [5.8, 616], [9.6, 1062], [12.5, 1351], [15.55, 1656],
+          [18.5, 1948], [21, 2210], [24, 2512], [26, 2739], [28.5, 3007], [31.1, 3230]]
+      },
+      {
+        id: 'gang', name: '강OO', team: '[RCS]', member: '강OO', initial: '강', color: '#E879F9',
+        avgWkg: 2.7, finishSec: 3320, finishLabel: '55:20',
+        splits: [[0, 0], [2, 112], [4, 330], [5.8, 556], [9.6, 1059], [12.5, 1403], [15.55, 1728],
+          [18.5, 2025], [21, 2280], [24, 2552], [26, 2759], [28.5, 3020], [31.1, 3320]]
+      },
+      {
+        id: 'jung', name: '정OO', team: '[RCS]', member: '정OO', initial: '정', color: '#A3E635',
+        avgWkg: 2.4, finishSec: 3400, finishLabel: '56:40',
+        splits: [[0, 0], [2, 234], [4, 456], [5.8, 658], [9.6, 1131], [12.5, 1439], [15.55, 1760],
+          [18.5, 2067], [21, 2342], [24, 2660], [26, 2895], [28.5, 3175], [31.1, 3400]]
       }
     ]
   };
@@ -3567,9 +4004,172 @@ button{font-family:inherit;}
     return badge;
   }
 
-  function buildBoardRow(res, groupInfo) {
+  /* ════════════════════════════════════════════════════════════════════
+     금속 오각 별(★) · 오늘의 타이틀 배지 — 예시 데이터에서 자동 계산 (v2.4)
+     · 1회 완주마다 별 1개 — 전체 순위 1~3위 금별 · 4~10위 은별 · 11위 이하 동별
+     · 5개 이하는 헬멧 위에 나란히, 6개 이상은 [★×N] 배지로 압축
+     ════════════════════════════════════════════════════════════════════ */
+  const STAR_TIERS = {
+    gold:   { label: '금별', ko: '금' },
+    silver: { label: '은별', ko: '은' },
+    bronze: { label: '동별', ko: '동' }
+  };
+  const STAR_PATH = 'M12 1.75 L14.83 8.3 L21.92 9.05 L16.57 13.7 L18.2 20.7 L12 17.02 L5.8 20.7 L7.43 13.7 L2.08 9.05 L9.17 8.3 Z';
+  const STAR_PALETTE = {
+    gold:   { stops: [[0, '#FFF9DC'], [0.34, '#FFD75A'], [0.68, '#F0AE1D'], [1, '#9E6208']], edge: '#7E4E06', hi: '#FFFFFF' },
+    silver: { stops: [[0, '#FFFFFF'], [0.34, '#E8EFF8'], [0.68, '#AAB9CB'], [1, '#596676']], edge: '#45515F', hi: '#FFFFFF' },
+    bronze: { stops: [[0, '#FFE6C7'], [0.34, '#ECA05E'], [0.68, '#B8621F'], [1, '#6A320B']], edge: '#552709', hi: '#FFF6EA' }
+  };
+  let starSvgSeq = 0;
+
+  function starTierForRank(rank) {
+    const r = Number(rank);
+    if (!isFinite(r) || r <= 0) return 'bronze';
+    if (r <= 3) return 'gold';
+    if (r <= 10) return 'silver';
+    return 'bronze';
+  }
+  function emptyStars() { return { gold: 0, silver: 0, bronze: 0, total: 0, list: [] }; }
+  function addStar(stars, tier) { stars[tier] += 1; stars.total += 1; stars.list.push(tier); return stars; }
+
+  /* 입체 그라데이션 금속 오각 별 인라인 SVG (동그라미·이모지 아님!) */
+  function starSvg(tier, px, extraClass) {
+    const t = STAR_TIERS[tier] ? tier : 'gold';
+    const pal = STAR_PALETTE[t];
+    const size = Math.max(6, Number(px) || 14);
+    const id = 'starGrad' + (++starSvgSeq);
+    const stops = pal.stops.map(function (s) {
+      return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"/>';
+    }).join('');
+    return '<svg class="star-svg star-' + t + (extraClass ? ' ' + extraClass : '') + '" xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="' + id + '" x1="0.1" y1="0" x2="0.9" y2="1">' + stops + '</linearGradient></defs>' +
+      '<path d="' + STAR_PATH + '" fill="url(#' + id + ')" stroke="' + pal.edge + '" stroke-width="1.05" stroke-linejoin="round"/>' +
+      '<path d="M12 4 L13.75 7.95 L12 9.1 L10.25 7.95 Z" fill="' + pal.hi + '" opacity=".62"/>' +
+      '</svg>';
+  }
+
+  function starsAria(stars) {
+    const parts = [];
+    if (stars.gold) parts.push('금별 ' + stars.gold + '개');
+    if (stars.silver) parts.push('은별 ' + stars.silver + '개');
+    if (stars.bronze) parts.push('동별 ' + stars.bronze + '개');
+    return '완주 별 ' + stars.total + '개' + (parts.length ? ' — ' + parts.join(', ') : '');
+  }
+
+  /* 헬멧 위 별 스트립(5개 이하)이 붙은 헬멧 단위 */
+  function buildHelmetUnit(memberOrKey, size, stars) {
+    const unit = el('span', 'helmet-star-unit');
+    unit.appendChild(buildHelmetSpan(memberOrKey, size));
+    if (stars && stars.total > 0 && stars.total <= 5) {
+      const strip = el('span', 'star-strip');
+      strip.setAttribute('role', 'img');
+      strip.setAttribute('aria-label', starsAria(stars));
+      const px = size >= 44 ? 11 : 10;
+      stars.list.forEach(function (t) {
+        const holder = document.createElement('span');
+        holder.innerHTML = starSvg(t, px);
+        strip.appendChild(holder.firstChild);
+      });
+      unit.appendChild(strip);
+    }
+    return unit;
+  }
+
+  /* 6개 이상 — [금★]×N [은★]×N [동★]×N 압축 배지 */
+  function buildStarPack(stars, px) {
+    const pack = el('span', 'star-pack');
+    pack.setAttribute('role', 'img');
+    pack.setAttribute('aria-label', starsAria(stars));
+    ['gold', 'silver', 'bronze'].forEach(function (t) {
+      if (!stars[t]) return;
+      const chip = el('span', 'star-pack-chip tier-' + t);
+      const ico = document.createElement('span');
+      ico.innerHTML = starSvg(t, px || 11);
+      chip.appendChild(ico.firstChild);
+      chip.appendChild(document.createTextNode('×' + stars[t]));
+      chip.title = STAR_TIERS[t].label + ' ' + stars[t] + '개';
+      pack.appendChild(chip);
+    });
+    return pack;
+  }
+
+  /* 오늘의 타이틀 — 데이터에서 자동 산정 (부정·소외 표현 금지) */
+  function computeRiderTitle(st) {
+    if (!st) return null;
+    const planned = SEASON_DATA.plannedRounds;
+    const recs = [];
+    (st.rounds || []).forEach(function (rec, i) { if (rec) recs.push({ rec: rec, round: i + 1 }); });
+    if (!recs.length) return { text: '새해 첫 완주', tone: 'gold' };
+    const times = recs.map(function (x) { return timeToSec(x.rec.time); });
+    const spread = Math.max.apply(null, times) - Math.min.apply(null, times);
+    const gain = recs.length >= 2 ? recs[recs.length - 1].rec.powerW - recs[0].rec.powerW : 0;
+    const stars = st.stars || emptyStars();
+    const distinctAnimals = Object.keys(st.animals || {}).length;
+    if (st.finished === 1) return { text: '새해 첫 완주', tone: 'gold' };
+    if (st.finished >= 4 && spread <= 30) return { text: '꾸준한 페이스상', tone: 'cyan' };
+    if (gain >= 15) return { text: '상승세 +' + gain + 'W 성장', tone: 'mint' };
+    if (stars.gold >= 5) return { text: '트로피 수집가', tone: 'gold' };
+    if (stars.gold >= 2) return { text: '포디엄 스타', tone: 'gold' };
+    if (st.avgWkg >= 3.55) return { text: '업힐 챌린저', tone: 'orange' };
+    if (distinctAnimals >= 4) return { text: '동물 수집가', tone: 'violet' };
+    if (stars.silver >= 5) return { text: '추격의 달인', tone: 'cyan' };
+    if (stars.silver >= 4) return { text: '은별 수집가', tone: 'mint' };
+    if (st.finished >= planned) return { text: '개근 스탬프', tone: 'rose' };
+    if (stars.silver >= 2 && stars.bronze >= 2) return { text: '펠로톤 지킴이', tone: 'cyan' };
+    if (st.rounds && st.rounds[0]) return { text: '새해 첫 완주', tone: 'gold' };
+    return { text: '함께 완주!', tone: 'cyan' };
+  }
+
+  function buildTitleBadge(title, size) {
+    if (!title) return null;
+    const badge = el('span', 'title-badge tone-' + (title.tone || 'gold') + (size ? ' is-' + size : ''));
+    badge.appendChild(document.createTextNode(title.text));
+    return badge;
+  }
+
+  /* 회원 이름으로 시즌 통계 찾기 */
+  function seasonStatForMember(memberOrName) {
+    const key = String(memberOrName || '');
+    if (!key) return null;
+    const list = getSeasonStats();
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].member === key || list[i].name === key) return list[i];
+    }
+    return null;
+  }
+
+  /* 특정 회차(index)까지 누적된 별 — 회차 행에 표시 */
+  function starsUpToRound(memberOrName, roundIndexInclusive, fallbackRes) {
+    const out = emptyStars();
+    const key = String(memberOrName || '');
+    let rider = null;
+    for (let i = 0; i < SEASON_DATA.riders.length; i++) {
+      if (SEASON_DATA.riders[i].member === key || SEASON_DATA.riders[i].name === key) { rider = SEASON_DATA.riders[i]; break; }
+    }
+    if (rider) {
+      for (let r = 0; r <= roundIndexInclusive && r < rider.rounds.length; r++) {
+        const rec = rider.rounds[r];
+        if (rec) addStar(out, starTierForRank(rec.overall !== undefined ? rec.overall : rec.rank));
+      }
+    }
+    if (!out.total && fallbackRes) {
+      addStar(out, starTierForRank(fallbackRes.overall !== undefined ? fallbackRes.overall : fallbackRes.rank));
+    }
+    return out;
+  }
+
+  function titleForRaceResult(res, memberOrName) {
+    const st = seasonStatForMember(memberOrName);
+    if (st) return computeRiderTitle(st);
+    return { text: '새해 첫 완주', tone: 'gold' };
+  }
+
+  function buildBoardRow(res, groupInfo, raceIndex) {
     const shownRank = groupInfo ? groupInfo.rank : res.rank;
     const row = el('div', 'row' + (shownRank === 1 ? ' is-first' : ''));
+    const riderKey = res.member || res.name;
+    const stars = starsUpToRound(riderKey, raceIndex || 0, res);
+    const title = titleForRaceResult(res, riderKey);
 
     const rankCell = el('div', 'cell cell-rank');
     const badge = el('span', 'rank-badge' + (groupInfo ? ' is-cat' : ''));
@@ -3587,11 +4187,24 @@ button{font-family:inherit;}
     rankCell.appendChild(badge);
 
     const nameCell = el('div', 'cell cell-name');
-    nameCell.appendChild(buildHelmetSpan(res.member || res.name, 46));
+    const tap = el('button', 'racer-tap');
+    tap.type = 'button';
+    tap.setAttribute('aria-label', res.name + ' 개인 선수 카드 열기');
+    tap.appendChild(buildHelmetUnit(riderKey, 46, stars));
     const nameTxt = el('span', 'cell-name-txt');
-    nameTxt.appendChild(document.createTextNode(res.name + ' '));
-    nameTxt.appendChild(el('span', 'team', res.team));
-    nameCell.appendChild(nameTxt);
+    const nameLine = el('span', 'racer-name-line');
+    nameLine.appendChild(document.createTextNode(res.name + ' '));
+    nameLine.appendChild(el('span', 'team', res.team));
+    nameTxt.appendChild(nameLine);
+    if (title || stars.total > 5) {
+      const badges = el('span', 'racer-badges');
+      if (title) badges.appendChild(buildTitleBadge(title, 'sm'));
+      if (stars.total > 5) badges.appendChild(buildStarPack(stars, 11));
+      nameTxt.appendChild(badges);
+    }
+    tap.appendChild(nameTxt);
+    tap.addEventListener('click', function () { openPlayerCard(riderKey); });
+    nameCell.appendChild(tap);
 
     const timeCell = el('div', 'cell cell-time', res.time);
     const powerCell = el('div', 'cell cell-power', res.powerW + 'W');
@@ -3702,8 +4315,9 @@ button{font-family:inherit;}
       boardRows.appendChild(el('p', 'cat-empty', '아직 해당 카테고리 기록이 없어요' + (race.isExample ? ' (예시 화면)' : '')));
       return;
     }
+    const raceIndex = RACE_DATA.indexOf(race);
     filtered.forEach(function (res, i) {
-      boardRows.appendChild(buildBoardRow(res, cat.id === 'all' ? null : { label: cat.label, rank: i + 1 }));
+      boardRows.appendChild(buildBoardRow(res, cat.id === 'all' ? null : { label: cat.label, rank: i + 1 }, raceIndex < 0 ? 0 : raceIndex));
     });
   }
 
@@ -3727,11 +4341,12 @@ button{font-family:inherit;}
     return km.toFixed(1);
   }
 
-  /* 회원의 회차별 기록(rounds)에서 누적 지표를 계산 */
+  /* 회원의 회차별 기록(rounds)에서 누적 지표 · 금속 오각 별을 계산 */
   function buildSeasonStats(rider) {
     const rounds = rider.rounds || [];
     const animals = {};
-    let finished = 0, wkgSum = 0, powerSum = 0;
+    const stars = emptyStars();
+    let finished = 0, wkgSum = 0, powerSum = 0, bestWkg = 0;
     let best = null;
     rounds.forEach(function (rec, idx) {
       if (!rec) return;
@@ -3739,6 +4354,8 @@ button{font-family:inherit;}
       if (ANIMALS[rec.animal]) animals[rec.animal] = (animals[rec.animal] || 0) + 1;
       wkgSum += rec.wkg;
       powerSum += rec.powerW;
+      if (rec.wkg > bestWkg) bestWkg = rec.wkg;
+      addStar(stars, starTierForRank(rec.overall !== undefined ? rec.overall : rec.rank));
       const sec = timeToSec(rec.time);
       if (best === null || sec < best.sec) {
         best = { sec: sec, time: rec.time, round: idx + 1, powerW: rec.powerW };
@@ -3754,9 +4371,11 @@ button{font-family:inherit;}
       elevationM: finished * SEASON_DATA.courseElevM,
       avgWkg: finished ? wkgSum / finished : 0,
       avgPowerW: finished ? Math.round(powerSum / finished) : 0,
+      bestWkg: bestWkg,
       animals: animals, animalKeys: animalKeys,
       topAnimal: animalKeys.length ? animalKeys[0] : null,
-      best: best
+      best: best,
+      stars: stars
     };
   }
 
@@ -3835,7 +4454,7 @@ button{font-family:inherit;}
     if (seasonOpen.index < 0) return;
     const ref = seasonRows[seasonOpen.index];
     if (ref) {
-      ref.btn.setAttribute('aria-expanded', 'false');
+      if (ref.chev) ref.chev.setAttribute('aria-expanded', 'false');
       ref.panel.hidden = true;
       ref.row.classList.remove('is-open');
     }
@@ -3844,14 +4463,13 @@ button{font-family:inherit;}
 
   function buildSeasonRow(st, idx, groupInfo) {
     const planned = SEASON_DATA.plannedRounds;
+    const title = computeRiderTitle(st);
     const row = el('article', 'card season-row' + (groupInfo ? ' is-filtered' : ''));
     row.setAttribute('role', 'listitem');
 
-    const btn = el('button', 'rider-toggle');
-    btn.type = 'button';
-    btn.id = 'seasonToggle-' + idx;
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-controls', 'seasonPanel-' + idx);
+    /* 행 머리 — 이름·헬멧 버튼은 선수 카드, 나머지(또는 화살표)는 상세 펼치기 */
+    const head = el('div', 'rider-toggle');
+    head.id = 'seasonToggle-' + idx;
 
     const rank = el('span', 'sr-rank' + (groupInfo ? ' is-cat' : ''));
     if (groupInfo) {
@@ -3864,16 +4482,29 @@ button{font-family:inherit;}
       rank.appendChild(el('b', null, String(st.seasonRank)));
       rank.appendChild(el('small', null, '위'));
     }
-    btn.appendChild(rank);
+    head.appendChild(rank);
 
     const name = el('span', 'sr-name');
-    name.appendChild(buildHelmetSpan(st.member || st.name, 40));
+    const tap = el('button', 'racer-tap sr-racer-tap');
+    tap.type = 'button';
+    tap.setAttribute('aria-label', st.name + ' 개인 선수 카드 열기');
+    tap.appendChild(buildHelmetUnit(st.member || st.name, 40, st.stars));
     const nameTxt = el('span', 'sr-name-txt');
-    nameTxt.appendChild(document.createTextNode(st.name + ' '));
-    nameTxt.appendChild(el('span', 'team', st.team));
-    if (groupInfo) nameTxt.appendChild(el('span', 'sr-allrank', '전체 ' + st.seasonRank + '위'));
-    name.appendChild(nameTxt);
-    btn.appendChild(name);
+    const nameLine = el('span', 'sr-name-line');
+    nameLine.appendChild(document.createTextNode(st.name + ' '));
+    nameLine.appendChild(el('span', 'team', st.team));
+    if (groupInfo) nameLine.appendChild(el('span', 'sr-allrank', '전체 ' + st.seasonRank + '위'));
+    nameTxt.appendChild(nameLine);
+    if (title || st.stars.total > 5) {
+      const badges = el('span', 'racer-badges');
+      if (title) badges.appendChild(buildTitleBadge(title, 'sm'));
+      if (st.stars.total > 5) badges.appendChild(buildStarPack(st.stars, 11));
+      nameTxt.appendChild(badges);
+    }
+    tap.appendChild(nameTxt);
+    tap.addEventListener('click', function (ev) { ev.stopPropagation(); openPlayerCard(st.member || st.name); });
+    name.appendChild(tap);
+    head.appendChild(name);
 
     if (st.topAnimal && ANIMALS[st.topAnimal]) {
       const topA = ANIMALS[st.topAnimal];
@@ -3883,7 +4514,7 @@ button{font-family:inherit;}
       animal.appendChild(emo);
       animal.appendChild(el('span', 'sr-animal-txt', topA.name));
       animal.title = '대표 동물 · ' + topA.name + ' ' + topA.full;
-      btn.appendChild(animal);
+      head.appendChild(animal);
     }
 
     const stats = el('span', 'sr-stats');
@@ -3902,19 +4533,23 @@ button{font-family:inherit;}
     wkgStat.appendChild(el('b', null, st.avgWkg.toFixed(1)));
     wkgStat.appendChild(el('i', null, 'W/kg'));
     stats.appendChild(wkgStat);
-    btn.appendChild(stats);
+    head.appendChild(stats);
 
-    const chev = el('span', 'sr-chev', '▾');
-    chev.setAttribute('aria-hidden', 'true');
-    btn.appendChild(chev);
+    const chev = el('button', 'sr-chev sr-expand');
+    chev.type = 'button';
+    chev.setAttribute('aria-expanded', 'false');
+    chev.setAttribute('aria-controls', 'seasonPanel-' + idx);
+    chev.setAttribute('aria-label', st.name + ' 상세 기록 펼치기');
+    chev.textContent = '▾';
+    head.appendChild(chev);
 
-    row.appendChild(btn);
+    row.appendChild(head);
 
     /* 상세 패널 — 처음에는 모두 접힘 */
     const panel = el('div', 'rider-panel');
     panel.id = 'seasonPanel-' + idx;
     panel.setAttribute('role', 'region');
-    panel.setAttribute('aria-labelledby', btn.id);
+    panel.setAttribute('aria-labelledby', head.id);
     panel.hidden = true;
 
     const grid = el('div', 'detail-grid');
@@ -3984,14 +4619,23 @@ button{font-family:inherit;}
       panel.appendChild(sec);
     }
 
-    /* 회차별 참여 요약 */
+    /* 회차별 참여 요약 — 회차마다 획득한 금속 오각 별 함께 표시 */
     const logSec = el('div', 'detail-section');
     logSec.appendChild(el('h4', 'detail-sec-title', '회차별 참여 요약'));
     const log = el('ol', 'round-log');
     for (let i = 0; i < planned; i++) {
       const rec = st.rounds[i];
       const item = el('li', 'round-log-item' + (rec ? '' : ' is-empty'));
-      item.appendChild(el('span', 'round-log-r', (i + 1) + '회차'));
+      const rLabel = el('span', 'round-log-r');
+      rLabel.appendChild(document.createTextNode((i + 1) + '회차'));
+      if (rec) {
+        const tier = starTierForRank(rec.overall !== undefined ? rec.overall : rec.rank);
+        const ico = document.createElement('span');
+        ico.innerHTML = starSvg(tier, 13);
+        rLabel.appendChild(ico.firstChild);
+        if (i === 0) rLabel.appendChild(el('em', 'round-log-nyd', '새해 첫 완주'));
+      }
+      item.appendChild(rLabel);
       const main = el('span', 'round-log-main');
       if (rec) {
         const val = el('span', 'round-log-val');
@@ -4020,18 +4664,20 @@ button{font-family:inherit;}
 
     row.appendChild(panel);
 
-    btn.addEventListener('click', function () {
-      const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+    function togglePanel() {
+      const wasOpen = panel.hidden === false;
       closeOpenSeasonRow();
       if (!wasOpen) {
-        btn.setAttribute('aria-expanded', 'true');
         panel.hidden = false;
         row.classList.add('is-open');
+        chev.setAttribute('aria-expanded', 'true');
         seasonOpen.index = idx;
       }
-    });
+    }
+    head.addEventListener('click', togglePanel);
+    chev.addEventListener('click', function (ev) { ev.stopPropagation(); togglePanel(); });
 
-    return { row: row, btn: btn, panel: panel };
+    return { row: row, btn: head, chev: chev, panel: panel };
   }
 
   function renderSeason() {
@@ -4069,44 +4715,185 @@ button{font-family:inherit;}
      ════════════════════════════════════════════════════════════════════ */
 
   /* 코스 루프 — 닫힌 Catmull-Rom 곡선을 촘촘히 샘플링해 호 길이(거리) 기준으로 이동 */
-  const TRACK_CTRL = [
-    [120, 440], [200, 470], [300, 480], [400, 475], [500, 470], [600, 480], [690, 450],
-    [742, 385], [742, 310], [700, 250], [630, 198], [525, 122], [430, 102],
-    [358, 128], [318, 180], [255, 205], [185, 210], [125, 255], [85, 320], [68, 392]
+  const REAL_ROUTE = [
+    [375.8, 463.4, 49.1],
+    [387, 474.6, 49.1],
+    [391.8, 487.4, 49.1],
+    [396.6, 501.8, 49.1],
+    [409.4, 502.6, 49.1],
+    [416.6, 487.4, 49.3],
+    [421.4, 474.6, 49.1],
+    [434.2, 461.8, 49.1],
+    [444.6, 451.4, 49.1],
+    [444.6, 439.4, 49.1],
+    [435, 429.8, 49.1],
+    [426.2, 417, 49.3],
+    [425.4, 401.8, 49.5],
+    [432.6, 384.2, 50.6],
+    [443.8, 372.2, 51.4],
+    [458.2, 363.4, 53],
+    [471.8, 358.6, 54.3],
+    [487.8, 357.8, 54.9],
+    [503.8, 358.6, 54.9],
+    [520.6, 359.4, 54.7],
+    [535.8, 357, 54.7],
+    [551, 348.2, 56.8],
+    [569.4, 345.8, 65.8],
+    [585.4, 348.2, 75.1],
+    [602.2, 350.6, 84.9],
+    [611, 344.2, 91.8],
+    [593.4, 335.4, 99.7],
+    [580.6, 329, 102.1],
+    [586.2, 317.8, 104.9],
+    [602.2, 320.2, 107.2],
+    [622.2, 323.4, 110.2],
+    [637.4, 323.4, 114.3],
+    [634.2, 312.2, 118.8],
+    [620.6, 309.8, 125.5],
+    [607, 299.4, 135.3],
+    [613.4, 288.2, 140],
+    [623, 297, 132.7],
+    [638.2, 295.4, 121.3],
+    [649.4, 284.2, 107],
+    [639.8, 272.2, 94.8],
+    [623.8, 267.4, 84.1],
+    [607, 270.6, 73.3],
+    [590.2, 273, 63.5],
+    [573.4, 272.2, 52.6],
+    [574.2, 259.4, 49.9],
+    [587, 246.6, 39.3],
+    [594.2, 229.8, 24.9],
+    [596.6, 212.2, 13.3],
+    [595.8, 195.4, 7.3],
+    [590.2, 178.6, 14.1],
+    [585.4, 164.2, 21.8],
+    [577.4, 149, 30.4],
+    [571, 135.4, 41],
+    [568.6, 120.2, 51.2],
+    [563.8, 105, 62.8],
+    [553.4, 93.8, 74.4],
+    [536.6, 93, 81.1],
+    [523, 101.8, 79.5],
+    [512.6, 113, 76.1],
+    [495.8, 120.2, 73.8],
+    [483, 124.2, 72.6],
+    [467.8, 131.4, 71.4],
+    [458.2, 142.6, 70.5],
+    [446.2, 154.6, 71.4],
+    [430.2, 153.8, 74.9],
+    [428.6, 138.6, 77.4],
+    [432.6, 122.6, 78.9],
+    [417.4, 121.8, 73.8],
+    [402.2, 133.8, 67.6],
+    [399, 147.4, 66.7],
+    [387, 156.2, 67.1],
+    [374.2, 146.6, 68.2],
+    [357.4, 146.6, 64.7],
+    [352.6, 159.4, 55.3],
+    [359.8, 175.4, 40.3],
+    [367, 187.4, 27.9],
+    [375.8, 201.8, 14.6],
+    [375.8, 216.2, 2.9],
+    [363.8, 229.8, 2.9],
+    [355, 239.4, 2.9],
+    [343.8, 253.8, 2.9],
+    [334.2, 264.2, 2.9],
+    [319.8, 265, 2.9],
+    [306.2, 259.4, 2.9],
+    [292.6, 250.6, 2.1],
+    [290.2, 235.4, 0.8],
+    [294.2, 218.6, 0],
+    [297.4, 202.6, 0.2],
+    [299.8, 189, 2.5],
+    [295.8, 173, 8.5],
+    [284.6, 163.4, 14.6],
+    [270.2, 155.4, 21.8],
+    [256.6, 150.6, 26.2],
+    [241.4, 147.4, 29.3],
+    [227.8, 143.4, 30.4],
+    [232.6, 130.6, 30.8],
+    [244.6, 118.6, 31.6],
+    [243, 101, 33.2],
+    [233.4, 91.4, 33.2],
+    [223.8, 81, 33.2],
+    [205.4, 79.4, 33.2],
+    [191.8, 81.8, 33.2],
+    [179, 89, 33.2],
+    [173.4, 105.8, 33.2],
+    [175.8, 121.8, 33.2],
+    [183, 138.6, 35.4],
+    [192.6, 152.2, 37.9],
+    [202.2, 166.6, 40.5],
+    [209.4, 183.4, 41.2],
+    [215, 197.8, 40.3],
+    [217.4, 213.8, 37.1],
+    [215.8, 229.8, 33.2],
+    [210.2, 245, 33.9],
+    [201.4, 257.8, 41],
+    [188.6, 270.6, 47],
+    [175, 276.2, 41.4],
+    [160.6, 269, 30.4],
+    [167, 254.6, 22.9],
+    [182.2, 248.2, 15],
+    [189.4, 259.4, 21.8],
+    [182.2, 277.8, 27],
+    [174.2, 290.6, 31],
+    [170.2, 305, 35.1],
+    [175, 318.6, 39.3],
+    [184.6, 332.2, 43.3],
+    [194.2, 344.2, 46.6],
+    [199.8, 361, 52.1],
+    [207, 376.2, 56.6],
+    [221.4, 391.4, 61.3],
+    [232.6, 403.4, 64.7],
+    [239.8, 411.4, 66.4],
+    [222.2, 417, 68.2],
+    [204.6, 418.6, 70.3],
+    [199.8, 433.8, 73.6],
+    [216.6, 435.4, 73.8],
+    [234.2, 431.4, 71.6],
+    [247, 425, 69.9],
+    [255, 410.6, 67.4],
+    [264.6, 398.6, 66.7],
+    [279, 389.8, 68.4],
+    [292.6, 389, 69.1],
+    [301.4, 403.4, 69.1],
+    [310.2, 415.4, 68.8],
+    [323.8, 406.6, 69.3],
+    [337.4, 399.4, 68.2],
+    [353.4, 399.4, 67.8],
+    [360.6, 412.2, 62.2],
+    [351, 424.2, 58.7],
+    [353.4, 440.2, 52.1],
+    [367, 455.4, 49.1]
   ];
-  const TRACK_SUB = 24;
 
+  /* ── 실제 Tour de Corse 1바퀴 폐곡선 — mywhooshinfo.com 실측 150포인트
+     (work/rcs/mywhoosh_tour_de_corse_real.json 원본: [map_x, map_y, chart_y]
+      → 캔버스 좌표 [x, y] 로 균일 정규화, 고도는 [x, y, elevM] 으로 환산) ── */
   const Track = (function () {
-    const pts = [];
-    const n = TRACK_CTRL.length;
-    for (let i = 0; i < n; i++) {
-      const p0 = TRACK_CTRL[(i - 1 + n) % n];
-      const p1 = TRACK_CTRL[i];
-      const p2 = TRACK_CTRL[(i + 1) % n];
-      const p3 = TRACK_CTRL[(i + 2) % n];
-      for (let k = 0; k < TRACK_SUB; k++) {
-        const t = k / TRACK_SUB, t2 = t * t, t3 = t2 * t;
-        const x = 0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3);
-        const y = 0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
-        pts.push([x, y]);
-      }
-    }
+    const pts = REAL_ROUTE.map(function (p) { return [p[0], p[1]]; });
+    const n = pts.length;
     const cum = [0];
-    for (let i = 1; i < pts.length; i++) {
+    for (let i = 1; i < n; i++) {
       cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     }
-    const total = cum[cum.length - 1] + Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]);
+    const total = cum[cum.length - 1] + Math.hypot(pts[0][0] - pts[n - 1][0], pts[0][1] - pts[n - 1][1]);
 
     function wrap(f) { return ((f % 1) + 1) % 1; }
 
     function pointAt(f) {
       const L = Math.min(wrap(f) * total, total - 1e-6);
-      let i = 0;
-      while (i < cum.length - 1 && cum[i + 1] <= L) i++;
+      let lo = 0, hi = n - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (cum[mid] <= L) lo = mid; else hi = mid - 1;
+      }
+      const i = lo;
       const a = pts[i];
-      const b = pts[(i + 1) % pts.length];
+      const b = pts[(i + 1) % n];
       const segStart = cum[i];
-      const segEnd = i < cum.length - 1 ? cum[i + 1] : total;
+      const segEnd = i < n - 1 ? cum[i + 1] : total;
       const t = segEnd > segStart ? (L - segStart) / (segEnd - segStart) : 0;
       return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     }
@@ -4221,11 +5008,12 @@ button{font-family:inherit;}
   let replayDrawQueued = 0;
 
   /* ── 3D 코스 지오메트리: 평면 (wx, wy) + 고도 wz ─────────────────── */
-  const R3D = { N: 240, lapKm: FLYBY_DATA.lapKm, elevMin: 12, zScale: 2.35, cx: 405, cy: 291 };
+  const R3D = { N: 240, lapKm: FLYBY_DATA.lapKm, elevMin: 0, zScale: 1.17, cx: 405, cy: 291 };
   const REPLAY_DEFAULT = { yaw: -0.52, pitch: 0.62 };
   const REPLAY_TOP = { yaw: 0, pitch: 1.50 };
   const PITCH_MIN = 0.20, PITCH_MAX = 1.53;
-  const replayView = { yaw: REPLAY_DEFAULT.yaw, pitch: REPLAY_DEFAULT.pitch };
+  const ZOOM_MIN = 0.65, ZOOM_MAX = 2.4, ZOOM_DEFAULT = 1.0;
+  const replayView = { yaw: REPLAY_DEFAULT.yaw, pitch: REPLAY_DEFAULT.pitch, zoom: ZOOM_DEFAULT };
 
   const track3d = [];
   (function buildTrack3d() {
@@ -4262,6 +5050,324 @@ button{font-family:inherit;}
     helmetImages[k] = img;
   });
 
+  /* ── 피니쉬라인 연출 (v2.4 추가) ──────────────────────────────────────
+     · 진행률(선두 주행 거리) 88% ~ 93.5%에서만 부드럽게 페이드인 —
+       2바퀴째 결승선 직전부터 통과 시점까지, 평소 주행 화면은 깔끔하게 유지
+     · 피니쉬 관문(아치) · 도로변 광고판 · 환호하는 관중 · 선두 완주 콘페티
+     · 외부 라이브러리 0 — 전부 canvas 3D 원근 투영, reduced-motion 시 정지 */
+  let finishGantryH = 0;
+  let confettiFired = false;
+  let flybyLastT = 0;
+  const finishConfetti = { active: false, start: 0, parts: [], anchor: { x: 0, y: 0 } };
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  const FINISH_ZONE = (function () {
+    const N = track3d.length;
+    function tangentAt(idx) {
+      const a = track3d[(idx - 1 + N) % N], b = track3d[(idx + 1) % N];
+      const tx = b.wx - a.wx, ty = b.wy - a.wy;
+      const len = Math.hypot(tx, ty) || 1;
+      return { tx: tx / len, ty: ty / len };
+    }
+    return { N: N, f0: track3d[0], tan0: tangentAt(0), tangentAt: tangentAt };
+  })();
+
+  const FINISH_SPECTATORS = (function () {
+    const arr = [];
+    const cols = ['#7DD3FC', '#F5B73B', '#FB7185', '#34D399', '#A78BFA', '#F4F8FD'];
+    for (let i = 0; i < 20; i++) {
+      const side = i % 2 === 0 ? 1 : -1;
+      const lane = Math.floor(i / 2) % 3;
+      arr.push({
+        side: side,
+        alongPx: ((i * 61) % 96) - 48,
+        extraPx: lane * 6 + (i % 3) * 2 + 2,
+        col: cols[i % cols.length],
+        ph: i * 1.37,
+        hp: 6.4 + (i % 3) * 1.6
+      });
+    }
+    return arr;
+  })();
+
+  const FINISH_BOARDS = [
+    { idx: 238, side: -1 }, { idx: 238, side: 1 },
+    { idx: 236, side: -1 }, { idx: 236, side: 1 },
+    { idx: 234, side: -1 }, { idx: 234, side: 1 },
+    { idx: 232, side: -1 }, { idx: 232, side: 1 },
+    { idx: 2, side: -1 }, { idx: 2, side: 1 },
+    { idx: 4, side: -1 }, { idx: 4, side: 1 },
+    { idx: 6, side: -1 }, { idx: 6, side: 1 },
+    { idx: 8, side: -1 }, { idx: 8, side: 1 }
+  ];
+  const FINISH_BOARD_STYLES = [
+    { label: 'RCS', bg: '#0F1B2B', fg: '#FFDC82', bd: 'rgba(245,183,59,.85)', accent: '#F5B73B' },
+    { label: 'Tour de Corse', bg: '#0C2230', fg: '#7DD3FC', bd: 'rgba(56,189,248,.8)', accent: '#38BDF8' },
+    { label: 'MyWhoosh', bg: '#F1F5FA', fg: '#0B0F14', bd: 'rgba(148,163,184,.9)', accent: '#38BDF8' }
+  ];
+
+  function drawSpectator(c, sp, foot, now, reduced) {
+    const f = foot.f || 1;
+    const h = sp.hp * f;
+    const x = foot.x, y = foot.y;
+    const bodyW = Math.max(2.2, h * 0.36);
+    const bodyH = h * 0.6;
+    const headR = Math.max(1.2, h * 0.19);
+    c.fillStyle = 'rgba(0,0,0,.35)';
+    c.beginPath(); c.ellipse(x, y, bodyW * 0.95, bodyW * 0.36, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = sp.col;
+    rrPath(c, x - bodyW / 2, y - bodyH, bodyW, bodyH, bodyW * 0.42);
+    c.fill();
+    c.fillStyle = '#F4F8FD';
+    c.beginPath(); c.arc(x, y - bodyH - headR * 0.8, headR, 0, Math.PI * 2); c.fill();
+    const wav = reduced ? 0.3 : Math.sin(now * 0.007 + sp.ph);
+    const armLen = h * 0.42;
+    const shY = y - bodyH * 0.84;
+    c.strokeStyle = sp.col;
+    c.lineWidth = Math.max(1, h * 0.16);
+    c.lineCap = 'round';
+    for (let s = -1; s <= 1; s += 2) {
+      const ang = -Math.PI / 2 + s * (0.62 + 0.36 * wav);
+      c.beginPath();
+      c.moveTo(x + s * bodyW * 0.3, shY);
+      c.lineTo(x + s * bodyW * 0.3 + Math.cos(ang) * armLen, shY + Math.sin(ang) * armLen);
+      c.stroke();
+    }
+  }
+
+  function drawBarrierBoard(c, q1, q2, q3, q4, st) {
+    c.beginPath();
+    c.moveTo(q1.x, q1.y); c.lineTo(q2.x, q2.y); c.lineTo(q3.x, q3.y); c.lineTo(q4.x, q4.y);
+    c.closePath();
+    c.fillStyle = st.bg;
+    c.fill();
+    /* 아핀 변환 — 광고판 평면에 글자까지 투영 */
+    c.save();
+    const ax = (q2.x - q1.x) / 100, ay = (q2.y - q1.y) / 100;
+    const bx = (q4.x - q1.x) / 32, by = (q4.y - q1.y) / 32;
+    if (Math.abs(ax * by - ay * bx) > 1e-4) {
+      c.transform(ax, ay, bx, by, q1.x, q1.y);
+      c.fillStyle = st.bg; c.fillRect(0, 0, 100, 32);
+      c.fillStyle = st.accent; c.fillRect(0, 0, 100, 4);
+      c.strokeStyle = st.bd; c.lineWidth = 2.6; c.strokeRect(1.3, 1.3, 97.4, 29.4);
+      c.fillStyle = st.fg;
+      c.font = '800 ' + (st.label.length > 8 ? 15 : 19) + 'px "Barlow Condensed", Pretendard, sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(st.label, 50, 19);
+    }
+    c.restore();
+    c.beginPath();
+    c.moveTo(q1.x, q1.y); c.lineTo(q2.x, q2.y); c.lineTo(q3.x, q3.y); c.lineTo(q4.x, q4.y);
+    c.closePath();
+    c.strokeStyle = st.bd;
+    c.lineWidth = 1;
+    c.stroke();
+  }
+
+  function drawFinishGantry(c, framePt, halfW, postH, bh, trackW) {
+    const postW = Math.max(2.6, trackW * 0.36);
+    for (let s = -1; s <= 1; s += 2) {
+      const base = framePt(0, s * halfW, 0);
+      const top = framePt(0, s * halfW, postH);
+      c.lineCap = 'round';
+      c.strokeStyle = 'rgba(5,10,16,.92)';
+      c.lineWidth = postW + 2.6;
+      c.beginPath(); c.moveTo(base.x, base.y); c.lineTo(top.x, top.y); c.stroke();
+      c.strokeStyle = '#9DB3CC';
+      c.lineWidth = postW;
+      c.beginPath(); c.moveTo(base.x, base.y); c.lineTo(top.x, top.y); c.stroke();
+      c.fillStyle = '#FFD24D';
+      c.beginPath(); c.arc(top.x, top.y, postW * 0.72, 0, Math.PI * 2); c.fill();
+      const mid = framePt(0, s * halfW, postH * 0.48);
+      c.fillStyle = 'rgba(56,189,248,.85)';
+      c.fillRect(mid.x - postW * 0.65, mid.y - postW * 0.4, postW * 1.3, postW * 0.8);
+    }
+    function quad(s0, s1, u0, u1) {
+      return [framePt(0, s0, u0), framePt(0, s1, u0), framePt(0, s1, u1), framePt(0, s0, u1)];
+    }
+    function fillQuad(q, fill) {
+      c.beginPath();
+      c.moveTo(q[0].x, q[0].y); c.lineTo(q[1].x, q[1].y); c.lineTo(q[2].x, q[2].y); c.lineTo(q[3].x, q[3].y);
+      c.closePath();
+      c.fillStyle = fill;
+      c.fill();
+    }
+    const u0 = postH - bh, u1 = postH;
+    fillQuad(quad(-halfW, halfW, u0, u1), 'rgba(8,13,21,.94)');
+    /* 체커 띠 (배너 아래 1줄) */
+    const cols = 10;
+    const chkH = bh * 0.34;
+    for (let i = 0; i < cols; i++) {
+      const sa = -halfW + (2 * halfW) * (i / cols);
+      const sb = -halfW + (2 * halfW) * ((i + 1) / cols);
+      fillQuad(quad(sa, sb, u0, u0 + chkH), i % 2 === 0 ? '#F4F8FD' : '#0B0F14');
+    }
+    const qo = quad(-halfW, halfW, u0, u1);
+    c.beginPath();
+    c.moveTo(qo[0].x, qo[0].y); c.lineTo(qo[1].x, qo[1].y); c.lineTo(qo[2].x, qo[2].y); c.lineTo(qo[3].x, qo[3].y);
+    c.closePath();
+    c.strokeStyle = 'rgba(245,183,59,.92)';
+    c.lineWidth = 1.7;
+    c.stroke();
+    /* FINISH 텍스트 */
+    const upMid = u0 + (bh - chkH) * 0.52;
+    const cPt = framePt(0, 0, upMid);
+    const cL = framePt(0, -halfW, upMid);
+    const cR = framePt(0, halfW, upMid);
+    const spanPx = Math.hypot(cR.x - cL.x, cR.y - cL.y);
+    const fs = Math.max(7, Math.min(18, spanPx * 0.21));
+    c.save();
+    c.font = '800 ' + fs.toFixed(1) + 'px "Barlow Condensed", Pretendard, sans-serif';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.lineJoin = 'round';
+    c.lineWidth = Math.max(2, fs * 0.28);
+    c.strokeStyle = 'rgba(8,13,21,.9)';
+    c.strokeText('FINISH', cPt.x, cPt.y + 0.5);
+    c.fillStyle = '#FFE9A8';
+    c.fillText('FINISH', cPt.x, cPt.y + 0.5);
+    c.restore();
+  }
+
+  function drawFinishZone(c, cam, trackW, t) {
+    const proj = cam.proj;
+    const S = cam.S;
+    /* 진행률(선두 주행 거리 기준) 88% ~ 93.5%에서 부드럽게 페이드인 */
+    let maxD = 0;
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      if (!flybyState.visible[i]) return;
+      const d = riderDistance(r, t || 0);
+      if (d > maxD) maxD = d;
+    });
+    const prog = FLYBY_DATA.courseKm ? maxD / FLYBY_DATA.courseKm : 0;
+    const alpha = Math.max(0, Math.min(1, (prog - 0.88) / 0.055));
+    const postHpx = Math.max(40, trackW * 4.0 + 12);
+    finishGantryH = postHpx * alpha;
+    if (alpha <= 0.002) return;
+
+    const N = FINISH_ZONE.N;
+    const f0 = FINISH_ZONE.f0;
+    const tan0 = FINISH_ZONE.tan0;
+    const n0x = -tan0.ty, n0y = tan0.tx;
+    const roadHalfW = (trackW * 0.5 + 1.2) / S;
+    const halfW = (trackW * 1.9 + 10) / S;
+    const postH = postHpx / S;
+    const bh = (postHpx * 0.40) / S;
+
+    function framePt(along, side, up) {
+      return proj(f0.wx + tan0.tx * along + n0x * side, f0.wy + tan0.ty * along + n0y * side, f0.wz + up);
+    }
+    function samplePt(idx, along, side, up) {
+      const s = track3d[((idx % N) + N) % N];
+      const tn = FINISH_ZONE.tangentAt(idx);
+      return proj(s.wx + tn.tx * along + (-tn.ty) * side, s.wy + tn.ty * along + tn.tx * side, s.wz + up);
+    }
+
+    const now = performance.now();
+    const reduced = prefersReducedMotion();
+    const parts = [];
+
+    FINISH_SPECTATORS.forEach(function (sp) {
+      const side = sp.side * (halfW + (sp.extraPx + 2) / S);
+      const along = sp.alongPx / S;
+      const foot = framePt(along, side, 0);
+      parts.push({ d: foot.d + 0.05, draw: function () { drawSpectator(c, sp, foot, now, reduced); } });
+    });
+
+    const boardLen = (trackW * 4.6 + 14) / S;
+    const boardH = (trackW * 1.5 + 3.5) / S;
+    FINISH_BOARDS.forEach(function (bd, i) {
+      const st = FINISH_BOARD_STYLES[i % FINISH_BOARD_STYLES.length];
+      const sd = bd.side * (roadHalfW + 2.0 / S + boardH * 0.36);
+      const q1 = samplePt(bd.idx, -boardLen / 2, sd, 0);
+      const q2 = samplePt(bd.idx, boardLen / 2, sd, 0);
+      const q4 = samplePt(bd.idx, -boardLen / 2, sd, boardH);
+      const q3 = samplePt(bd.idx, boardLen / 2, sd, boardH);
+      parts.push({ d: (q1.d + q2.d) / 2 + 0.12, draw: function () { drawBarrierBoard(c, q1, q2, q3, q4, st); } });
+    });
+
+    const bannerCenter = framePt(0, 0, postH - bh * 0.38);
+    finishConfetti.anchor = { x: bannerCenter.x, y: bannerCenter.y };
+    parts.push({ d: bannerCenter.d + 0.3, draw: function () { drawFinishGantry(c, framePt, halfW, postH, bh, trackW); } });
+
+    parts.sort(function (a, b) { return b.d - a.d; });
+    c.save();
+    c.globalAlpha = alpha;
+    for (let i = 0; i < parts.length; i++) parts[i].draw();
+    c.restore();
+  }
+
+  /* 선두 완주 순간 — 골드·시안 콘페티 팡! (reduced-motion 이면 생략) */
+  function spawnConfetti() {
+    if (prefersReducedMotion()) return;
+    const a = finishConfetti.anchor;
+    const ax = (a && (a.x || a.y)) ? a.x : replayW / 2;
+    const ay = (a && (a.x || a.y)) ? a.y : replayH * 0.42;
+    const cols = ['#F5B73B', '#FFDC82', '#38BDF8', '#7DD3FC', '#F4F8FD', '#FB7185'];
+    finishConfetti.active = true;
+    finishConfetti.start = performance.now();
+    finishConfetti.parts = [];
+    for (let i = 0; i < 72; i++) {
+      const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.2;
+      const sp = 110 + Math.random() * 340;
+      finishConfetti.parts.push({
+        x: ax + (Math.random() - 0.5) * 46,
+        y: ay + (Math.random() - 0.5) * 14,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - 70,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 10,
+        w: 5 + Math.random() * 5,
+        h: 3 + Math.random() * 3,
+        col: cols[i % cols.length],
+        shape: i % 4 === 0 ? 'star' : 'rect',
+        maxLife: 1.6 + Math.random() * 1.1
+      });
+    }
+    requestReplayDraw();
+  }
+
+  function drawFinishConfetti(c) {
+    if (!finishConfetti.active) return;
+    const t = (performance.now() - finishConfetti.start) / 1000;
+    const DUR = 3.0;
+    if (t > DUR) { finishConfetti.active = false; return; }
+    c.save();
+    const e = (1 - Math.exp(-1.8 * t)) / 1.8;
+    for (let i = 0; i < finishConfetti.parts.length; i++) {
+      const p = finishConfetti.parts[i];
+      const a = Math.max(0, Math.min(1, (p.maxLife - t) / 0.55));
+      if (a <= 0) continue;
+      const px = p.x + p.vx * e + Math.sin(t * 5 + i * 1.7) * 9;
+      const py = p.y + p.vy * e + 0.5 * 360 * t * t;
+      c.save();
+      c.globalAlpha = a;
+      c.translate(px, py);
+      c.rotate(p.rot + p.vr * t);
+      c.fillStyle = p.col;
+      if (p.shape === 'star') {
+        c.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const ang = -Math.PI / 2 + k * Math.PI / 5;
+          const rr = k % 2 === 0 ? p.w * 0.62 : p.w * 0.28;
+          const xx = Math.cos(ang) * rr, yy = Math.sin(ang) * rr;
+          if (k === 0) c.moveTo(xx, yy); else c.lineTo(xx, yy);
+        }
+        c.closePath();
+        c.fill();
+      } else {
+        c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (0.55 + 0.45 * Math.abs(Math.cos(t * 7 + i))));
+      }
+      c.restore();
+    }
+    c.restore();
+    if (finishConfetti.active) requestReplayDraw();
+  }
+
   function resizeReplayCanvas() {
     if (!replayCanvas) return false;
     const rect = replayCanvas.getBoundingClientRect();
@@ -4294,7 +5400,8 @@ button{font-family:inherit;}
     const padTop = small ? 42 : 10;
     const padBottom = small ? 30 : 6;
     const availH = Math.max(60, replayH - padTop - padBottom);
-    const S = Math.min(replayW / 800, availH / (small ? 500 : 540)) * 1.02;
+    const zoomK = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, replayView.zoom || 1));
+    const S = Math.min(replayW / 800, availH / (small ? 500 : 540)) * 1.02 * zoomK;
     const D = 2400 + 7000 * Math.pow(1 - cp, 2);
     const ox = replayW / 2;
     const oy = padTop + availH * 0.55;
@@ -4362,7 +5469,8 @@ button{font-family:inherit;}
     const reserved = [
       { x: 0, y: 0, w: 170, h: 44 },                 /* 좌상단 메타 칩 */
       { x: W - 168, y: 0, w: 168, h: 52 },           /* 우상단 시점 토글 */
-      { x: 0, y: H - 48, w: Math.min(190, W * 0.55), h: 48 } /* 좌하단 드래그 힌트 */
+      { x: W - 84, y: 44, w: 84, h: 56 },            /* 우상단 −/＋ 줌 버튼 */
+      { x: 0, y: H - 48, w: Math.min(220, W * 0.62), h: 48 } /* 좌하단 드래그·줌 힌트 */
     ];
     const fs = W < 520 ? 0.88 : 1;
     const topSafe = W < 520 ? 54 : 18;
@@ -4400,8 +5508,8 @@ button{font-family:inherit;}
       }
     }
     c.restore();
-    const startLblX = clampX(ps0.x, 52, 6);
-    const startLblY = Math.max(topSafe, Math.min(H - 12, ps0.y - 30));
+    const startLblX = Math.min(clampX(ps0.x, 52, 6), Math.max(52, W - 130));
+    const startLblY = Math.max(topSafe, Math.min(H - 12, ps0.y - 30 - (finishGantryH || 0)));
     const startFont = '700 ' + Math.round(13 * fs) + 'px "Barlow Condensed", Pretendard, sans-serif';
     c.strokeStyle = 'rgba(217,229,243,.45)';
     c.lineWidth = 1;
@@ -4412,7 +5520,7 @@ button{font-family:inherit;}
     /* CORSO CLIMB — 업힐 중간점 위 플로팅 라벨 */
     const cm = track3d[climbMidIdx];
     const pc = proj(cm.wx, cm.wy, cm.wz);
-    const climbLblX = clampX(pc.x - 6, 56, 6);
+    const climbLblX = Math.min(clampX(pc.x - 6, 56, 6), Math.max(56, W - 130));
     const climbLblY = Math.max(topSafe, Math.min(H - 16, pc.y - 50));
     const climbFont = '700 ' + Math.round(16 * fs) + 'px "Barlow Condensed", Pretendard, sans-serif';
     c.strokeStyle = 'rgba(255,220,130,.55)';
@@ -4449,35 +5557,39 @@ button{font-family:inherit;}
     c.fillText(pkTxt, pp.x + 10, pkY);
     reserveBox(pkTxt, pp.x + 10, pkY, peakFont, 3, Math.round(16 * fs), 'left');
 
-    /* 라이더 이름 라벨 — 서로 겹치지 않게 자리 찾기 */
+    /* 라이더 이름 라벨 — 선두 3명은 풀 라벨, 나머지는 미니 칩으로 겹침 방지 */
     const font = '800 ' + Math.round(12 * fs) + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
     const h = Math.round(20 * fs), padL = Math.round(17 * fs), padR = Math.round(9 * fs);
+    const miniFont = '700 ' + Math.round(10 * fs) + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+    const miniH = Math.round(15 * fs), miniPadL = Math.round(11 * fs), miniPadR = Math.round(5 * fs);
     const placed = reserved.slice();
     markers.forEach(function (m) {
-      c.font = font;
+      const emphasize = (m.rank || 99) <= 3;
+      c.font = emphasize ? font : miniFont;
       const tw = c.measureText(m.name).width;
-      const bw = padL + tw + padR;
+      const bw = emphasize ? (padL + tw + padR) : (miniPadL + tw + miniPadR);
+      const bh = emphasize ? h : miniH;
       const r = m.r;
       const cands = [
-        { x: m.x + r * 0.7, y: m.y - r - h * 0.68, ax: m.x + r * 0.5, ay: m.y - r * 0.62 },
-        { x: m.x - r * 0.7 - bw, y: m.y - r - h * 0.68, ax: m.x - r * 0.5, ay: m.y - r * 0.62 },
-        { x: m.x + r * 1.15, y: m.y - h / 2, ax: m.x + r * 0.86, ay: m.y },
-        { x: m.x - r * 1.15 - bw, y: m.y - h / 2, ax: m.x - r * 0.86, ay: m.y },
-        { x: m.x - bw / 2, y: m.y + r + 6, ax: m.x, ay: m.y + r * 0.9 },
-        { x: m.x - bw / 2, y: m.y - r - h - 4, ax: m.x, ay: m.y - r * 0.9 },
-        { x: m.x - bw / 2, y: m.y - r - h * 2 - 8, ax: m.x, ay: m.y - r * 0.9 }
+        { x: m.x + r * 0.7, y: m.y - r - bh * 0.68, ax: m.x + r * 0.5, ay: m.y - r * 0.62 },
+        { x: m.x - r * 0.7 - bw, y: m.y - r - bh * 0.68, ax: m.x - r * 0.5, ay: m.y - r * 0.62 },
+        { x: m.x + r * 1.15, y: m.y - bh / 2, ax: m.x + r * 0.86, ay: m.y },
+        { x: m.x - r * 1.15 - bw, y: m.y - bh / 2, ax: m.x - r * 0.86, ay: m.y },
+        { x: m.x - bw / 2, y: m.y + r + 5, ax: m.x, ay: m.y + r * 0.9 },
+        { x: m.x - bw / 2, y: m.y - r - bh - 3, ax: m.x, ay: m.y - r * 0.9 },
+        { x: m.x - bw / 2, y: m.y - r - bh * 2 - 6, ax: m.x, ay: m.y - r * 0.9 }
       ];
       let best = null;
       let bestScore = Infinity;
       for (let k = 0; k < cands.length; k++) {
         const cd = cands[k];
-        const cx = Math.max(4, Math.min(W - bw - 4, cd.x));
-        const cy = Math.max(4, Math.min(H - h - 4, cd.y));
+        const cx = Math.max(3, Math.min(W - bw - 3, cd.x));
+        const cy = Math.max(3, Math.min(H - bh - 3, cd.y));
         let score = k * 0.01;
         for (let q = 0; q < placed.length; q++) {
           const p = placed[q];
           const ox = Math.min(cx + bw, p.x + p.w) - Math.max(cx, p.x);
-          const oy = Math.min(cy + h, p.y + p.h) - Math.max(cy, p.y);
+          const oy = Math.min(cy + bh, p.y + p.h) - Math.max(cy, p.y);
           if (ox > 0 && oy > 0) score += ox * oy;
         }
         if (score < bestScore) {
@@ -4486,28 +5598,31 @@ button{font-family:inherit;}
         }
         if (score === 0) break;
       }
-      placed.push({ x: best.x, y: best.y, w: bw, h: h });
+      if (!emphasize && bestScore > bw * bh * 0.24) return; /* 미니 칩은 자리가 없으면 이름표만 생략 */
+      placed.push({ x: best.x, y: best.y, w: bw, h: bh });
       const ex = Math.max(best.x + 8, Math.min(best.x + bw - 8, m.x));
-      const ey = Math.max(best.y, Math.min(best.y + h, m.y));
-      c.strokeStyle = 'rgba(8,13,21,.7)';
-      c.lineWidth = 3;
-      c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
-      c.strokeStyle = m.color;
-      c.lineWidth = 1.2;
-      c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
-      rrPath(c, best.x, best.y, bw, h, 10);
-      c.fillStyle = 'rgba(8,13,21,.86)';
+      const ey = Math.max(best.y, Math.min(best.y + bh, m.y));
+      if (emphasize) {
+        c.strokeStyle = 'rgba(8,13,21,.7)';
+        c.lineWidth = 3;
+        c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
+        c.strokeStyle = m.color;
+        c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
+      }
+      rrPath(c, best.x, best.y, bw, bh, emphasize ? 10 : 8);
+      c.fillStyle = emphasize ? 'rgba(8,13,21,.86)' : 'rgba(8,13,21,.7)';
       c.fill();
       c.strokeStyle = m.color;
-      c.lineWidth = 1.4;
+      c.lineWidth = emphasize ? 1.4 : 1.1;
       c.stroke();
       c.fillStyle = m.color;
-      c.beginPath(); c.arc(best.x + 10.5, best.y + h / 2, 3.2, 0, Math.PI * 2); c.fill();
-      c.fillStyle = '#F4F8FD';
-      c.font = font;
+      c.beginPath(); c.arc(best.x + (emphasize ? 10.5 : 7), best.y + bh / 2, emphasize ? 3.2 : 2.1, 0, Math.PI * 2); c.fill();
+      c.fillStyle = emphasize ? '#F4F8FD' : m.color;
+      c.font = emphasize ? font : miniFont;
       c.textAlign = 'left';
       c.textBaseline = 'middle';
-      c.fillText(m.name, best.x + padL - 2, best.y + h / 2 + 0.5);
+      c.fillText(m.name, best.x + (emphasize ? padL - 2 : miniPadL - 2), best.y + bh / 2 + 0.5);
     });
   }
 
@@ -4556,7 +5671,19 @@ button{font-family:inherit;}
     }
 
     const markerScreens = [];
-    const markerR = Math.max(14, Math.min(21, replayW / 42));
+    const markerR = Math.max(11, Math.min(18, replayW / 46));
+    /* 현재 순위 — 선두 3명 라벨 강조, 나머지는 미니 칩 */
+    const rankList = [];
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      if (!flybyState.visible[i]) return;
+      rankList.push({ i: i, d: riderDistance(r, t) });
+    });
+    rankList.sort(function (a, b) {
+      if (Math.abs(b.d - a.d) > 1e-6) return b.d - a.d;
+      return FLYBY_DATA.riders[a.i].finishSec - FLYBY_DATA.riders[b.i].finishSec;
+    });
+    const rankByIdx = {};
+    rankList.forEach(function (v, k) { rankByIdx[v.i] = k + 1; });
     FLYBY_DATA.riders.forEach(function (r, i) {
       if (!flybyState.visible[i]) return;
       const d = riderDistance(r, t);
@@ -4569,6 +5696,9 @@ button{font-family:inherit;}
       items.push({ d: top.d - 1.2, kind: 3, i: i, top: top, foot: foot, R: markerR });
     });
 
+    /* 피니쉬라인 연출(관문·광고판·관중) — 트랙과 함께 깊이 정렬 (막판 88%부터 페이드인) */
+    const pFinish = proj(track3d[0].wx, track3d[0].wy, track3d[0].wz);
+    items.push({ d: pFinish.d + 0.35, kind: 4, top: pFinish });
     items.sort(function (a, b) { return b.d - a.d; });
 
     const leader = flybyState.leaderIdx;
@@ -4665,11 +5795,14 @@ button{font-family:inherit;}
           const hw = rad * 1.78, hh = hw * HELMET_IMG_RATIO;
           c.drawImage(img, top.x - hw / 2, top.y - hh / 2, hw, hh);
         }
-        markerScreens.push({ x: top.x, y: top.y, r: rad, name: r.name, color: r.color });
+        markerScreens.push({ x: top.x, y: top.y, r: rad, name: r.name, color: r.color, rank: rankByIdx[it.i] || 99 });
+      } else if (it.kind === 4) {
+        drawFinishZone(c, cam, trackW, t);
       }
     }
 
     drawReplayOverlays(cam, c, markerScreens, trackW);
+    drawFinishConfetti(c);
   }
 
   /* 정적 DOM: 범례 */
@@ -4843,6 +5976,18 @@ button{font-family:inherit;}
     /* 참여자 패널에서 켜 둔 라이더만 3D 트랙·순위에 반영 */
     const infos = allInfos.filter(function (info) { return !!flybyState.visible[info.i]; });
 
+    /* 선두가 피니쉬를 통과하는 순간 — 콘페티 팡! (reduced-motion 이면 spawnConfetti가 생략) */
+    if (infos.length) {
+      let firstFinish = Infinity;
+      infos.forEach(function (info) { if (info.r.finishSec < firstFinish) firstFinish = info.r.finishSec; });
+      if (t < firstFinish - 3) confettiFired = false;
+      if (!confettiFired && flybyLastT < firstFinish && t >= firstFinish) {
+        confettiFired = true;
+        spawnConfetti();
+      }
+    }
+    flybyLastT = t;
+
     /* 순위: 현재 거리 내림차순, 같으면 완주 시간이 빠른 순 */
     const order = infos.slice().sort(function (a, b) {
       if (Math.abs(b.d - a.d) > 1e-6) return b.d - a.d;
@@ -4970,15 +6115,17 @@ button{font-family:inherit;}
   function animateReplayView(target) {
     if (replayViewTween) cancelAnimationFrame(replayViewTween);
     replayViewTween = 0;
+    const targetZoom = ZOOM_DEFAULT; /* 시점 초기화 시 확대 배율도 1.0으로 복귀 */
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) {
       replayView.yaw = target.yaw;
       replayView.pitch = target.pitch;
+      replayView.zoom = targetZoom;
       syncViewButtons();
       drawReplay3D();
       return;
     }
-    const from = { yaw: replayView.yaw, pitch: replayView.pitch };
+    const from = { yaw: replayView.yaw, pitch: replayView.pitch, zoom: replayView.zoom || 1 };
     let dyaw = target.yaw - from.yaw;
     while (dyaw > Math.PI) dyaw -= Math.PI * 2;
     while (dyaw < -Math.PI) dyaw += Math.PI * 2;
@@ -4989,6 +6136,7 @@ button{font-family:inherit;}
       const e = 1 - Math.pow(1 - k, 3);
       replayView.yaw = from.yaw + dyaw * e;
       replayView.pitch = from.pitch + (target.pitch - from.pitch) * e;
+      replayView.zoom = from.zoom + (targetZoom - from.zoom) * e;
       drawReplay3D();
       if (k < 1) {
         replayViewTween = requestAnimationFrame(step);
@@ -4996,6 +6144,7 @@ button{font-family:inherit;}
         replayViewTween = 0;
         replayView.yaw = target.yaw;
         replayView.pitch = target.pitch;
+        replayView.zoom = targetZoom;
         syncViewButtons();
         drawReplay3D();
       }
@@ -5004,19 +6153,58 @@ button{font-family:inherit;}
   }
 
   let replayDrag = null;
+
+  /* 확대/축소 — 마우스 휠 · 두 손가락 핀치 · −/＋ 버튼 (0.65× ~ 2.4×) */
+  function setReplayZoom(z) {
+    replayView.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
+    drawReplay3D();
+  }
+
   function initReplayControls() {
     if (view3dBtn) view3dBtn.addEventListener('click', function () { animateReplayView(REPLAY_DEFAULT); });
     if (viewTopBtn) viewTopBtn.addEventListener('click', function () { animateReplayView(REPLAY_TOP); });
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    if (zoomInBtn) zoomInBtn.addEventListener('click', function () { setReplayZoom((replayView.zoom || 1) * 1.28); });
+    if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { setReplayZoom((replayView.zoom || 1) / 1.28); });
     if (!replayCanvas) return;
+
+    const activePointers = new Map();
+    let replayPinch = null;
+    function pointerDistance() {
+      const pts = Array.from(activePointers.values());
+      if (pts.length < 2) return 0;
+      return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+
     replayCanvas.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (replayViewTween) { cancelAnimationFrame(replayViewTween); replayViewTween = 0; }
-      replayDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: replayView.yaw, pitch: replayView.pitch };
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       try { replayCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      if (activePointers.size === 2) {
+        /* 두 손가락 핀치 시작 — 단일 손가락 회전이 튀지 않게 잠시 멈춤 */
+        replayDrag = null;
+        replayCanvas.classList.remove('is-dragging');
+        replayPinch = { startDist: Math.max(1, pointerDistance()), baseZoom: replayView.zoom || 1 };
+        e.preventDefault();
+        return;
+      }
+      if (activePointers.size > 2) return;
+      replayDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: replayView.yaw, pitch: replayView.pitch };
       replayCanvas.classList.add('is-dragging');
       e.preventDefault();
     });
+
     replayCanvas.addEventListener('pointermove', function (e) {
+      if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size >= 2 && replayPinch) {
+        const dist = Math.max(1, pointerDistance());
+        replayView.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, replayPinch.baseZoom * (dist / replayPinch.startDist)));
+        drawReplay3D();
+        e.preventDefault();
+        return;
+      }
       if (!replayDrag || e.pointerId !== replayDrag.id) return;
       const dx = e.clientX - replayDrag.x;
       const dy = e.clientY - replayDrag.y;
@@ -5025,7 +6213,10 @@ button{font-family:inherit;}
       syncViewButtons();
       drawReplay3D();
     });
+
     function endDrag(e) {
+      if (e && e.pointerId !== undefined) activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) replayPinch = null;
       if (!replayDrag) return;
       if (e && e.pointerId !== undefined && e.pointerId !== replayDrag.id) return;
       replayDrag = null;
@@ -5034,6 +6225,16 @@ button{font-family:inherit;}
     replayCanvas.addEventListener('pointerup', endDrag);
     replayCanvas.addEventListener('pointercancel', endDrag);
     replayCanvas.addEventListener('lostpointercapture', endDrag);
+
+    /* 데스크톱 마우스 휠 줌 — 스크롤 대신 캔버스 확대/축소 */
+    replayCanvas.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      if (replayViewTween) { cancelAnimationFrame(replayViewTween); replayViewTween = 0; }
+      const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      const factor = Math.exp(-d * 0.0016);
+      replayView.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, (replayView.zoom || 1) * factor));
+      drawReplay3D();
+    }, { passive: false });
   }
 
   window.addEventListener('resize', function () {
@@ -5118,11 +6319,14 @@ button{font-family:inherit;}
       tw.innerHTML = renderTrophyImg(rank);
       col.appendChild(tw);
       const info = el('div', 'pod-info');
-      const nameRow = el('div', 'pod-name-row');
+      const nameRow = el('button', 'pod-name-row pod-tap');
+      nameRow.type = 'button';
+      nameRow.setAttribute('aria-label', res.name + ' 개인 선수 카드 열기');
       const medal = el('span', 'pod-medal pod-medal-' + rank, String(rank));
       medal.setAttribute('aria-hidden', 'true');
       nameRow.appendChild(medal);
       nameRow.appendChild(el('strong', 'pod-name', res.name));
+      nameRow.addEventListener('click', function () { openPlayerCard(res.member || res.name); });
       info.appendChild(nameRow);
       info.appendChild(el('span', 'pod-time', res.time));
       info.appendChild(el('span', 'pod-power', res.powerW + 'W · ' + res.wkg.toFixed(1) + ' W/kg'));
@@ -5511,6 +6715,627 @@ button{font-family:inherit;}
   }
 
   /* ════════════════════════════════════════════════════════════════════
+     v2.4 모달 — 개인 선수 카드 · 3비율 공유 이미지(canvas) · 업데이트 이력
+     ════════════════════════════════════════════════════════════════════ */
+  const modalBackdrops = Array.prototype.slice.call(document.querySelectorAll('.modal-backdrop'));
+  let modalLastFocus = null;
+
+  function openModal(id) {
+    modalBackdrops.forEach(function (m) { if (m.id !== id) m.hidden = true; });
+    const elm = document.getElementById(id);
+    if (!elm) return;
+    modalLastFocus = document.activeElement;
+    elm.hidden = false;
+    document.body.classList.add('modal-open');
+    const closeBtn = elm.querySelector('.modal-close');
+    if (closeBtn && closeBtn.focus) { try { closeBtn.focus({ preventScroll: true }); } catch (err) {} }
+  }
+  function closeModal(id) {
+    if (id) {
+      const elm = document.getElementById(id);
+      if (elm) elm.hidden = true;
+    } else {
+      modalBackdrops.forEach(function (m) { m.hidden = true; });
+    }
+    const anyOpen = modalBackdrops.some(function (m) { return !m.hidden; });
+    if (!anyOpen) {
+      document.body.classList.remove('modal-open');
+      if (modalLastFocus && modalLastFocus.focus) { try { modalLastFocus.focus({ preventScroll: true }); } catch (err) {} }
+      modalLastFocus = null;
+    }
+  }
+  function initModals() {
+    modalBackdrops.forEach(function (m) {
+      m.addEventListener('click', function (e) { if (e.target === m) closeModal(m.id); });
+      Array.prototype.forEach.call(m.querySelectorAll('[data-close-modal]'), function (btn) {
+        btn.addEventListener('click', function () { closeModal(m.id); });
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' && e.key !== 'Esc') return;
+      const open = modalBackdrops.filter(function (m) { return !m.hidden; });
+      if (open.length) { e.preventDefault(); closeModal(open[open.length - 1].id); }
+    });
+  }
+
+  /* ── 개인 선수 카드 ─────────────────────────────────────────────────── */
+  const CATEGORY_TONES = { open: 'cyan', master: 'mint', grandmaster: 'gold', womens: 'rose' };
+
+  function playerProfileFor(memberOrName) {
+    const key = String(memberOrName || '');
+    const st = seasonStatForMember(key);
+    if (st) return { stat: st, title: computeRiderTitle(st) };
+    /* 시즌 데이터에 없는 회원이면 회차별 기록에서 임시 프로필 만들기 */
+    const rounds = [];
+    const animals = {};
+    const stars = emptyStars();
+    let finished = 0, wkgSum = 0, powerSum = 0, bestWkg = 0, distKm = 0, elevM = 0, best = null;
+    let displayName = key, team = '[RCS]', category = 'open';
+    RACE_DATA.forEach(function (race, ri) {
+      if (!race || race.status !== 'done') return;
+      (race.results || []).forEach(function (res) {
+        if ((res.member || res.name) !== key) return;
+        displayName = res.name; team = res.team || team; category = res.category || category;
+        finished += 1; wkgSum += res.wkg; powerSum += res.powerW;
+        if (res.wkg > bestWkg) bestWkg = res.wkg;
+        distKm += race.distanceKm || 0; elevM += race.elevationM || 0;
+        if (res.animal && ANIMALS[res.animal]) animals[res.animal] = (animals[res.animal] || 0) + 1;
+        addStar(stars, starTierForRank(res.overall !== undefined ? res.overall : res.rank));
+        const sec = timeToSec(res.time);
+        if (!best || sec < best.sec) best = { sec: sec, time: res.time, round: ri + 1, powerW: res.powerW };
+        rounds[ri] = { rank: res.rank, overall: res.overall, time: res.time, powerW: res.powerW, wkg: res.wkg, animal: res.animal };
+      });
+    });
+    if (!finished) return null;
+    const animalKeys = Object.keys(animals).sort(function (a, b) { return animals[b] - animals[a]; });
+    const fake = {
+      name: displayName, team: team, member: key, category: category, rounds: rounds,
+      finished: finished, distanceKm: distKm, elevationM: elevM,
+      avgWkg: wkgSum / finished, avgPowerW: Math.round(powerSum / finished), bestWkg: bestWkg,
+      animals: animals, animalKeys: animalKeys, topAnimal: animalKeys.length ? animalKeys[0] : null,
+      best: best, stars: stars, seasonRank: null
+    };
+    return { stat: fake, title: computeRiderTitle(fake) };
+  }
+
+  function buildPlayerCardHtml(profile) {
+    const st = profile.stat;
+    const title = profile.title;
+    const cat = categoryById(st.category);
+    const catTone = CATEGORY_TONES[st.category] || 'cyan';
+    const stars = st.stars || emptyStars();
+    const topA = st.topAnimal ? ANIMALS[st.topAnimal] : null;
+    const topCount = topA ? (st.animals[st.topAnimal] || 0) : 0;
+    const planned = SEASON_DATA.plannedRounds;
+
+    const starItems = stars.list.map(function (t) {
+      return '<span class="pc-star">' + starSvg(t, 34) + '</span>';
+    }).join('');
+    const counts = ['gold', 'silver', 'bronze'].map(function (t) {
+      return '<span class="pc-count tier-' + t + '">' + starSvg(t, 15) + '<b>' + stars[t] + '</b></span>';
+    }).join('');
+
+    let roundItems = '';
+    for (let i = 0; i < Math.max(planned, st.rounds.length); i++) {
+      const rec = st.rounds[i];
+      if (rec) {
+        const tier = starTierForRank(rec.overall !== undefined ? rec.overall : rec.rank);
+        const a = ANIMALS[rec.animal];
+        roundItems += '<li class="pc-round is-done">' +
+          '<span class="pc-round-r">' + (i + 1) + '회차' + (i === 0 ? '<em>새해 첫 완주</em>' : '') + '</span>' +
+          '<span class="pc-round-main">' + starSvg(tier, 14) + '<b>' + rec.rank + '위</b>' +
+          '<span class="pc-round-time">' + rec.time + '</span>' +
+          '<span class="pc-round-sub">' + rec.powerW + 'W · ' + rec.wkg.toFixed(1) + ' W/kg' + (a ? ' · ' + a.emoji + ' ' + a.name : '') + '</span></span>' +
+          '</li>';
+      } else {
+        roundItems += '<li class="pc-round is-empty"><span class="pc-round-r">' + (i + 1) + '회차</span><span class="pc-round-main"><span class="pc-round-empty">아직 기록 없음</span></span></li>';
+      }
+    }
+
+    const titleBadge = title ? buildTitleBadge(title, 'lg') : null;
+    return (
+      '<div class="pc-hero cat-' + catTone + '">' +
+        '<div class="pc-helmet">' + renderHelmetImg(st.member || st.name, 200) + '</div>' +
+        '<div class="pc-id">' +
+          '<h3 class="pc-name" id="playerCardName">' + st.name + ' <span class="pc-team">' + (st.team || '[RCS]') + '</span></h3>' +
+          '<span class="pc-cat cat-' + catTone + '">' + cat.label + ' · ' + (cat.desc || '') + '</span>' +
+        '</div>' +
+        (titleBadge ? '<div class="pc-title-row"><span class="pc-title-k">오늘의 타이틀</span>' + titleBadge.outerHTML + '</div>' : '') +
+      '</div>' +
+      '<div class="pc-body">' +
+        '<section class="pc-stars" aria-label="획득한 별">' +
+          '<div class="pc-sec-head"><h4>모은 별</h4><span class="pc-stars-total">총 <b>' + stars.total + '</b>개</span></div>' +
+          (stars.total ? '<div class="pc-star-row">' + starItems + '</div>' : '<p class="pc-empty">아직 모은 별이 없어요</p>') +
+          '<div class="pc-counts">' + counts + '</div>' +
+          '<p class="pc-star-rule">1회 완주마다 별 1개 — 전체 1~3위 금별 · 4~10위 은별 · 11위 이하 동별</p>' +
+        '</section>' +
+        '<div class="pc-stats">' +
+          '<div class="pc-stat"><span class="pc-stat-k">누적 완주</span><span class="pc-stat-v"><b>' + st.finished + '</b><small>회 / ' + planned + '회</small></span></div>' +
+          '<div class="pc-stat"><span class="pc-stat-k">누적 거리</span><span class="pc-stat-v"><b>' + fmtKm(st.distanceKm) + '</b><small>km</small></span><span class="pc-stat-sub">누적 고도 ' + fmtNum(st.elevationM) + 'm</span></div>' +
+          '<div class="pc-stat"><span class="pc-stat-k">평균 · 최고 W/kg</span><span class="pc-stat-v"><b>' + st.avgWkg.toFixed(1) + '</b><small>평균</small><span class="pc-stat-split">/</span><b class="pc-best">' + (st.bestWkg || 0).toFixed(1) + '</b><small>최고</small></span></div>' +
+          '<div class="pc-stat"><span class="pc-stat-k">자주 나온 훈련 동물</span>' +
+            (topA ? '<span class="pc-animal"><span class="animal-emoji">' + topA.emoji + '</span><b>' + topA.name + '</b><small>×' + topCount + ' · ' + topA.label + '</small></span>'
+                  : '<span class="pc-stat-v"><small>기록 없음</small></span>') +
+          '</div>' +
+        '</div>' +
+        '<section class="pc-rounds" aria-label="회차별 참여와 순위"><h4>회차별 참여 · 순위</h4><ol class="pc-round-list">' + roundItems + '</ol></section>' +
+      '</div>'
+    );
+  }
+
+  function openPlayerCard(memberOrName) {
+    const profile = playerProfileFor(memberOrName);
+    const body = document.getElementById('playerCardBody');
+    if (!body || !profile) return;
+    body.innerHTML = buildPlayerCardHtml(profile);
+    openModal('playerModal');
+  }
+
+  /* ── 3비율 공유 이미지 — 순수 HTML5 canvas (외부 라이브러리 0) ────────── */
+  const SHARE_FORMATS = {
+    kakao:  { key: 'kakao',  name: '카톡용',          ratio: '1:1',  w: 1080, h: 1080, file: 'RCS_마이우쉬_1회차_결과_카톡용_1080x1080.png' },
+    insta:  { key: 'insta',  name: '인스타 스토리용', ratio: '9:16', w: 1080, h: 1920, file: 'RCS_마이우쉬_1회차_결과_인스타스토리_1080x1920.png' },
+    strava: { key: 'strava', name: '스트라바용',      ratio: '4:5',  w: 1080, h: 1350, file: 'RCS_마이우쉬_1회차_결과_스트라바_1080x1350.png' }
+  };
+  const TITLE_TONES = {
+    gold:   { rgb: '245,183,59',  text: '#FFDC82' },
+    cyan:   { rgb: '56,189,248',  text: '#7DD3FC' },
+    mint:   { rgb: '52,211,153',  text: '#6EE7B7' },
+    rose:   { rgb: '251,113,133', text: '#FDA4AF' },
+    orange: { rgb: '251,146,60',  text: '#FDBA74' },
+    violet: { rgb: '167,139,250', text: '#C4B5FD' }
+  };
+  const shareState = { format: 'kakao', blob: null, blobFormat: null, seq: 0 };
+  const shareImgCache = {};
+
+  function loadShareImage(src) {
+    if (!src) return Promise.resolve(null);
+    const cached = shareImgCache[src];
+    if (cached) {
+      if (cached.complete && cached.naturalWidth) return Promise.resolve(cached);
+      return new Promise(function (res) {
+        cached.addEventListener('load', function () { res(cached); });
+        cached.addEventListener('error', function () { res(null); });
+      });
+    }
+    return new Promise(function (res) {
+      const img = new Image();
+      img.onload = function () { shareImgCache[src] = img; res(img); };
+      img.onerror = function () { res(null); };
+      img.src = src;
+    });
+  }
+
+  function canvasRoundRect(c, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rad, y);
+    c.arcTo(x + w, y, x + w, y + h, rad);
+    c.arcTo(x + w, y + h, x, y + h, rad);
+    c.arcTo(x, y + h, x, y, rad);
+    c.arcTo(x, y, x + w, y, rad);
+    c.closePath();
+  }
+  function canvasStar(c, cx, cy, R, tier) {
+    const pal = STAR_PALETTE[tier] || STAR_PALETTE.gold;
+    const grad = c.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    pal.stops.forEach(function (s) { grad.addColorStop(s[0], s[1]); });
+    const r = R * 0.45;
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const ang = -Math.PI / 2 + i * Math.PI / 5;
+      const rr = (i % 2 === 0) ? R : r;
+      const px = cx + Math.cos(ang) * rr, py = cy + Math.sin(ang) * rr;
+      if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+    }
+    c.closePath();
+    c.fillStyle = grad;
+    c.fill();
+    c.lineWidth = Math.max(1.2, R * 0.14);
+    c.lineJoin = 'round';
+    c.strokeStyle = pal.edge;
+    c.stroke();
+    c.save();
+    c.globalAlpha = 0.6;
+    c.beginPath();
+    c.moveTo(cx, cy - R * 0.72);
+    c.lineTo(cx + R * 0.2, cy - R * 0.22);
+    c.lineTo(cx, cy - R * 0.04);
+    c.lineTo(cx - R * 0.2, cy - R * 0.22);
+    c.closePath();
+    c.fillStyle = '#FFFFFF';
+    c.fill();
+    c.restore();
+  }
+  function canvasFitText(c, text, maxW) {
+    if (c.measureText(text).width <= maxW) return text;
+    let t = text;
+    while (t.length > 1 && c.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t + '…';
+  }
+
+  function paintShareImage(c, W, H, fmtKey, race, logoImg, helmImgs) {
+    const KR = 'Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+    const NUM = '"Barlow Condensed", Pretendard, "Noto Sans KR", sans-serif';
+    const EMO = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+    const PAD = 54;
+    const results = (race.results || []).slice().sort(function (a, b) { return a.rank - b.rank; });
+    const n = results.length;
+    const raceIdx = Math.max(0, RACE_DATA.indexOf(race));
+
+    /* 배경 — 다크 카본 */
+    const bg = c.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#0B0F14');
+    bg.addColorStop(0.5, '#111C2A');
+    bg.addColorStop(1, '#0B0F14');
+    c.fillStyle = bg;
+    c.fillRect(0, 0, W, H);
+    let rg = c.createRadialGradient(W * 0.9, 0, 0, W * 0.9, 0, W * 0.8);
+    rg.addColorStop(0, 'rgba(245,183,59,.24)');
+    rg.addColorStop(1, 'rgba(245,183,59,0)');
+    c.fillStyle = rg; c.fillRect(0, 0, W, H);
+    rg = c.createRadialGradient(W * 0.06, H * 0.9, 0, W * 0.06, H * 0.9, W * 0.75);
+    rg.addColorStop(0, 'rgba(56,189,248,.16)');
+    rg.addColorStop(1, 'rgba(56,189,248,0)');
+    c.fillStyle = rg; c.fillRect(0, 0, W, H);
+    c.save();
+    c.strokeStyle = 'rgba(255,255,255,.026)';
+    c.lineWidth = 2;
+    for (let x = -H; x < W + H; x += 18) {
+      c.beginPath(); c.moveTo(x, 0); c.lineTo(x + H, H); c.stroke();
+      c.beginPath(); c.moveTo(x, H); c.lineTo(x + H, 0); c.stroke();
+    }
+    c.restore();
+
+    /* 헤더 */
+    const headerH = 200 + (H - 1080) * 0.04;
+    let hx = PAD;
+    if (logoImg && logoImg.naturalWidth) {
+      const lh = 82;
+      const lw = lh * (logoImg.naturalWidth / logoImg.naturalHeight);
+      c.drawImage(logoImg, PAD, 34, lw, lh);
+      hx = PAD + lw + 22;
+    }
+    c.textAlign = 'left';
+    c.textBaseline = 'top';
+    c.fillStyle = '#F5B73B';
+    c.font = '700 27px ' + NUM;
+    c.fillText('RCS RECORD BOARD · 2027 새해 첫 완주', hx, 36);
+    c.fillStyle = '#F4F8FD';
+    c.font = '800 45px ' + KR;
+    c.fillText(canvasFitText(c, race.label || 'RCS 마이우쉬 레이스', W - PAD - hx), hx, 70);
+    c.fillStyle = '#7DD3FC';
+    c.font = '700 26px ' + NUM;
+    c.fillText('2 LAPS · 31.1km · ↑280m', hx, 128);
+    const metaW = c.measureText('2 LAPS · 31.1km · ↑280m').width;
+    c.fillStyle = '#A8BBD1';
+    c.font = '700 22px ' + KR;
+    c.fillText('  ·  완주 ' + n + '명', hx + metaW, 131);
+    const hl = c.createLinearGradient(PAD, 0, W - PAD, 0);
+    hl.addColorStop(0, 'rgba(245,183,59,.8)');
+    hl.addColorStop(0.55, 'rgba(245,183,59,.18)');
+    hl.addColorStop(1, 'rgba(245,183,59,0)');
+    c.fillStyle = hl;
+    c.fillRect(PAD, 44 + headerH - 28, W - PAD * 2, 2);
+
+    /* 행 영역 계산 */
+    const footerH = 92 + (H - 1080) * 0.02;
+    const areaTop = 44 + headerH;
+    const areaBottom = H - footerH;
+    const gap = n > 1 ? Math.max(5, Math.min(12, Math.round((areaBottom - areaTop) / n * 0.08))) : 0;
+    let rh = n ? (areaBottom - areaTop - gap * (n - 1)) / n : 0;
+    if (rh > 122) rh = 122;
+    const totalH = n * rh + gap * Math.max(0, n - 1);
+    const startY = areaTop + Math.max(0, (areaBottom - areaTop - totalH) / 2);
+
+    results.forEach(function (res, i) {
+      const y = startY + i * (rh + gap);
+      const boxX = PAD, boxW = W - PAD * 2, boxH = rh;
+      const cy = y + boxH / 2;
+      const isFirst = res.rank === 1;
+      canvasRoundRect(c, boxX, y, boxW, boxH, Math.min(16, boxH * 0.22));
+      const rbg = c.createLinearGradient(0, y, 0, y + boxH);
+      if (isFirst) {
+        rbg.addColorStop(0, 'rgba(72,58,26,.9)');
+        rbg.addColorStop(1, 'rgba(22,26,28,.94)');
+      } else {
+        rbg.addColorStop(0, 'rgba(31,45,64,.84)');
+        rbg.addColorStop(1, 'rgba(15,24,38,.9)');
+      }
+      c.fillStyle = rbg;
+      c.fill();
+      c.lineWidth = isFirst ? 2 : 1.2;
+      c.strokeStyle = isFirst ? 'rgba(245,183,59,.66)' : 'rgba(94,128,170,.34)';
+      c.stroke();
+
+      /* 순위 배지 */
+      const rankSize = Math.min(boxH * 0.66, 58);
+      const rankX = boxX + 18, rankY = cy - rankSize / 2;
+      canvasRoundRect(c, rankX, rankY, rankSize, rankSize, rankSize * 0.28);
+      if (isFirst) {
+        const g1 = c.createLinearGradient(0, rankY, 0, rankY + rankSize);
+        g1.addColorStop(0, '#FFE7A1');
+        g1.addColorStop(1, '#E2A126');
+        c.fillStyle = g1;
+      } else {
+        c.fillStyle = 'rgba(255,255,255,.06)';
+      }
+      c.fill();
+      if (!isFirst) { c.lineWidth = 1.3; c.strokeStyle = 'rgba(141,163,189,.4)'; c.stroke(); }
+      c.fillStyle = isFirst ? '#1A1305' : '#F4F8FD';
+      c.font = '700 ' + Math.round(rankSize * 0.6) + 'px ' + NUM;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(String(res.rank), rankX + rankSize / 2, rankY + rankSize / 2 + 1);
+
+      /* 헬멧 + 별 */
+      const riderKey = res.member || res.name;
+      const stars = starsUpToRound(riderKey, raceIdx, res);
+      const helmKey = helmetImgKeyFor(riderKey);
+      const helmImg = helmImgs ? helmImgs[helmKey] : null;
+      const helmH = Math.min(boxH * 0.58, 62);
+      const helmW = helmH / HELMET_IMG_RATIO;
+      const hx0 = rankX + rankSize + 16;
+      if (stars.total <= 5) {
+        const starR = Math.min(9.5, boxH * 0.15);
+        const starD = starR * 2;
+        const stackH = starD + 4 + helmH;
+        const sTop = cy - stackH / 2;
+        stars.list.forEach(function (t, k) {
+          const sx = hx0 + helmW / 2 + (k - (stars.total - 1) / 2) * (starD - 1.5);
+          canvasStar(c, sx, sTop + starR, starR, t);
+        });
+        if (helmImg) c.drawImage(helmImg, hx0, sTop + starD + 4, helmW, helmH);
+      } else {
+        if (helmImg) c.drawImage(helmImg, hx0, cy - helmH / 2, helmW, helmH);
+      }
+
+      /* 이름 + 타이틀 (+ 6개 이상 압축 별 배지) */
+      const rightEdge = W - PAD - 22;
+      const animalColW = 128;
+      const perfColW = 206;
+      const animalX = rightEdge - animalColW;
+      const perfX = animalX - perfColW;
+      const nameX = hx0 + helmW + 16;
+      const nameMaxW = Math.max(80, perfX - 14 - nameX);
+      const title = titleForRaceResult(res, riderKey);
+      const nameFs = Math.round(Math.min(31, Math.max(21, boxH * 0.40)));
+      const badgeFs = Math.round(Math.min(19, Math.max(13, boxH * 0.27)));
+      const badgeH = Math.round(badgeFs * 1.65);
+      const textTop = cy - (nameFs * 1.1 + 4 + badgeH) / 2;
+      c.textAlign = 'left';
+      c.textBaseline = 'top';
+      c.font = '800 ' + nameFs + 'px ' + KR;
+      c.fillStyle = isFirst ? '#FFF6DC' : '#F4F8FD';
+      const nameTxt = canvasFitText(c, res.name, nameMaxW * 0.45);
+      c.fillText(nameTxt, nameX, textTop);
+      const nw = c.measureText(nameTxt).width;
+      c.fillStyle = '#7DD3FC';
+      c.font = '700 ' + Math.round(nameFs * 0.62) + 'px ' + NUM;
+      c.fillText(res.team || '[RCS]', nameX + nw + 8, textTop + nameFs * 0.34);
+
+      let bx = nameX;
+      const by = textTop + nameFs * 1.1 + 4;
+      if (title) {
+        const tone = TITLE_TONES[title.tone] || TITLE_TONES.gold;
+        c.font = '800 ' + badgeFs + 'px ' + KR;
+        const tt = canvasFitText(c, title.text, nameMaxW - 10);
+        const tw = c.measureText(tt).width;
+        const pw = tw + 18 + Math.round(badgeFs * 0.85);
+        canvasRoundRect(c, bx, by, pw, badgeH, badgeH / 2);
+        c.fillStyle = 'rgba(' + tone.rgb + ',.14)';
+        c.fill();
+        c.lineWidth = 1.4;
+        c.strokeStyle = 'rgba(' + tone.rgb + ',.68)';
+        c.stroke();
+        c.beginPath();
+        c.arc(bx + 11 + badgeFs * 0.25, by + badgeH / 2, Math.max(2.4, badgeFs * 0.17), 0, Math.PI * 2);
+        c.fillStyle = tone.text;
+        c.fill();
+        c.fillStyle = tone.text;
+        c.textBaseline = 'middle';
+        c.fillText(tt, bx + 8 + badgeFs * 0.85, by + badgeH / 2 + 1);
+        c.textBaseline = 'top';
+        bx += pw + 8;
+      }
+      if (stars.total > 5) {
+        ['gold', 'silver', 'bronze'].forEach(function (t) {
+          if (!stars[t]) return;
+          if (bx > nameX + nameMaxW - 30) return;
+          const sr = Math.min(9, badgeH * 0.38);
+          const label = '×' + stars[t];
+          c.font = '700 ' + Math.round(badgeH * 0.66) + 'px ' + NUM;
+          const cw = c.measureText(label).width + sr * 2 + 14;
+          canvasRoundRect(c, bx, by + 1, cw, badgeH - 2, (badgeH - 2) / 2);
+          c.fillStyle = 'rgba(8,13,21,.66)';
+          c.fill();
+          c.lineWidth = 1.2;
+          c.strokeStyle = t === 'gold' ? 'rgba(245,183,59,.65)' : (t === 'silver' ? 'rgba(203,213,225,.6)' : 'rgba(217,119,6,.65)');
+          c.stroke();
+          canvasStar(c, bx + 4 + sr, by + badgeH / 2, sr, t);
+          c.fillStyle = t === 'gold' ? '#FFE7A6' : (t === 'silver' ? '#EEF3FA' : '#FFD3A6');
+          c.textBaseline = 'middle';
+          c.fillText(label, bx + 4 + sr * 2, by + badgeH / 2 + 1);
+          c.textBaseline = 'top';
+          bx += cw + 5;
+        });
+      }
+
+      /* 기록 (시간 · 파워 · W/kg) */
+      const timeFs = Math.round(Math.min(39, Math.max(24, boxH * 0.50)));
+      const perfFs = Math.round(Math.min(21, Math.max(14, boxH * 0.25)));
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      c.font = '700 ' + timeFs + 'px ' + NUM;
+      c.fillStyle = isFirst ? '#FFDC82' : '#F4F8FD';
+      c.fillText(res.time, perfX, cy - perfFs * 0.55);
+      c.font = '600 ' + perfFs + 'px ' + NUM;
+      c.fillStyle = '#7DD3FC';
+      c.fillText(res.powerW + 'W', perfX, cy + perfFs * 0.72);
+      const pw2 = c.measureText(res.powerW + 'W').width;
+      c.fillStyle = '#A8BBD1';
+      c.font = '600 ' + Math.round(perfFs * 0.95) + 'px ' + NUM;
+      c.fillText(' · ' + res.wkg.toFixed(1) + ' W/kg', perfX + pw2, cy + perfFs * 0.72);
+
+      /* 훈련 동물 배지 */
+      const a = ANIMALS[res.animal];
+      if (a) {
+        const emFs = Math.round(Math.min(27, Math.max(18, boxH * 0.34)));
+        const anFs = Math.round(Math.min(21, Math.max(14, boxH * 0.27)));
+        c.textAlign = 'left';
+        c.textBaseline = 'middle';
+        c.font = emFs + 'px ' + EMO;
+        c.fillText(a.emoji, animalX, cy - perfFs * 0.35);
+        c.font = '800 ' + anFs + 'px ' + KR;
+        c.fillStyle = '#D9E5F3';
+        c.fillText(a.name, animalX + emFs + 5, cy - perfFs * 0.35);
+        c.font = '700 ' + Math.round(Math.min(15, Math.max(11, boxH * 0.19))) + 'px ' + KR;
+        c.fillStyle = '#8095AD';
+        c.fillText(a.label, animalX, cy + perfFs * 0.75);
+      }
+    });
+
+    /* 푸터 */
+    const fY = H - footerH;
+    const fl = c.createLinearGradient(PAD, 0, W - PAD, 0);
+    fl.addColorStop(0, 'rgba(245,183,59,.75)');
+    fl.addColorStop(0.5, 'rgba(94,128,170,.38)');
+    fl.addColorStop(1, 'rgba(56,189,248,.55)');
+    c.fillStyle = fl;
+    c.fillRect(PAD, fY, W - PAD * 2, 2);
+    c.textBaseline = 'middle';
+    c.textAlign = 'left';
+    c.fillStyle = '#FFDC82';
+    c.font = '800 30px ' + KR;
+    c.fillText('기록보다 완주!', PAD, fY + footerH * 0.52);
+    const w1 = c.measureText('기록보다 완주!').width;
+    c.fillStyle = '#D9E5F3';
+    c.font = '700 24px ' + KR;
+    c.fillText(' · 평택 라이딩 크루즈', PAD + w1, fY + footerH * 0.52);
+    c.textAlign = 'right';
+    c.fillStyle = '#8095AD';
+    c.font = '700 21px ' + NUM;
+    c.fillText('RCS MYWHOOSH RACE BOARD · v2.4', W - PAD, fY + footerH * 0.52);
+  }
+
+  function shareRace() {
+    const cur = RACE_DATA[roundState.index];
+    if (cur && cur.status === 'done' && cur.results && cur.results.length) return cur;
+    for (let i = 0; i < RACE_DATA.length; i++) {
+      if (RACE_DATA[i].status === 'done' && RACE_DATA[i].results && RACE_DATA[i].results.length) return RACE_DATA[i];
+    }
+    return RACE_DATA[0];
+  }
+
+  async function renderShareFormat(formatKey) {
+    const fmt = SHARE_FORMATS[formatKey] || SHARE_FORMATS.kakao;
+    shareState.format = fmt.key;
+    const canvas = document.getElementById('shareCanvas');
+    if (!canvas) return;
+    const seq = ++shareState.seq;
+    const logoEl = document.querySelector('.logo');
+    const logoPromise = logoEl ? loadShareImage(logoEl.currentSrc || logoEl.src) : Promise.resolve(null);
+    const helmKeys = ['hong', 'han', 'jeon', 'noh', 'default'];
+    const helmImgs = {};
+    await Promise.all([logoPromise].concat(helmKeys.map(function (k) {
+      return loadShareImage(HELMET_IMG_DATA[k]).then(function (im) { helmImgs[k] = im; });
+    }))).then(function (arr) {
+      helmImgs.__logo = arr[0];
+    });
+    if (seq !== shareState.seq) return;
+    canvas.width = fmt.w;
+    canvas.height = fmt.h;
+    const c = canvas.getContext('2d');
+    paintShareImage(c, fmt.w, fmt.h, fmt.key, shareRace(), helmImgs.__logo, helmImgs);
+    shareState.blob = null;
+    shareState.blobFormat = null;
+    if (canvas.toBlob) {
+      canvas.toBlob(function (blob) {
+        if (seq !== shareState.seq) return;
+        shareState.blob = blob;
+        shareState.blobFormat = fmt.key;
+      }, 'image/png');
+    }
+  }
+
+  function updateShareTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll('.share-tab'), function (tb) {
+      const on = tb.getAttribute('data-ratio') === shareState.format;
+      tb.classList.toggle('is-active', on);
+      tb.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const note = document.getElementById('shareNote');
+    const fmt = SHARE_FORMATS[shareState.format];
+    if (note) note.textContent = fmt.name + ' · ' + fmt.ratio + ' · ' + fmt.w + '×' + fmt.h + 'px — 외부 라이브러리 없이 이 기기에서 바로 그립니다';
+  }
+
+  function getShareBlob() {
+    return new Promise(function (resolve) {
+      if (shareState.blob && shareState.blobFormat === shareState.format) { resolve(shareState.blob); return; }
+      const canvas = document.getElementById('shareCanvas');
+      if (!canvas || !canvas.toBlob) { resolve(null); return; }
+      canvas.toBlob(function (b) {
+        shareState.blob = b;
+        shareState.blobFormat = shareState.format;
+        resolve(b);
+      }, 'image/png');
+    });
+  }
+  function triggerShareDownload(blob) {
+    const fmt = SHARE_FORMATS[shareState.format];
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fmt.file;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1500);
+  }
+
+  function initShareModal() {
+    const openBtn = document.getElementById('shareOpenBtn');
+    const tabs = Array.prototype.slice.call(document.querySelectorAll('.share-tab'));
+    const dl = document.getElementById('shareDownloadBtn');
+    const nativeBtn = document.getElementById('shareNativeBtn');
+    if (openBtn) openBtn.addEventListener('click', function () {
+      openModal('shareModal');
+      updateShareTabs();
+      renderShareFormat(shareState.format);
+    });
+    tabs.forEach(function (tb) {
+      tb.addEventListener('click', function () {
+        const key = tb.getAttribute('data-ratio');
+        if (!SHARE_FORMATS[key]) return;
+        shareState.format = key;
+        updateShareTabs();
+        renderShareFormat(key);
+      });
+    });
+    if (dl) dl.addEventListener('click', function () {
+      getShareBlob().then(function (blob) { if (blob) triggerShareDownload(blob); });
+    });
+    if (nativeBtn) {
+      const canNative = !!(navigator.share && navigator.canShare);
+      nativeBtn.hidden = !canNative;
+      if (canNative) {
+        nativeBtn.addEventListener('click', function () {
+          getShareBlob().then(function (blob) {
+            if (!blob) return;
+            const fmt = SHARE_FORMATS[shareState.format];
+            const file = new File([blob], fmt.file, { type: 'image/png' });
+            if (navigator.canShare && !navigator.canShare({ files: [file] })) { triggerShareDownload(blob); return; }
+            return navigator.share({ files: [file], title: 'RCS 마이우쉬 레이스 결과', text: 'RCS 마이우쉬 레이스 보드 · 기록보다 완주!' }).catch(function () {});
+          });
+        });
+      }
+    }
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
      초기화
      ════════════════════════════════════════════════════════════════════ */
   buildCatBar(recordCatBar, 'records', function () {
@@ -5532,6 +7357,14 @@ button{font-family:inherit;}
   resizeReplayCanvas();
   syncViewButtons();
   renderFlyby();
+
+  /* v2.4 모달 · 공유 이미지 · 업데이트 이력 */
+  initModals();
+  initShareModal();
+  const starRuleIco = document.querySelector('.star-rule-ico');
+  if (starRuleIco) starRuleIco.innerHTML = starSvg('gold', 14);
+  const changelogFab = document.getElementById('changelogFab');
+  if (changelogFab) changelogFab.addEventListener('click', function () { openModal('changelogModal'); });
 })();
 </script>
 </body>
