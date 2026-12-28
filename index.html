@@ -73,6 +73,17 @@ body::before{
 button{font-family:inherit;}
 ::selection{background:rgba(245,183,59,.35); color:#fff;}
 
+/* ── 눈 내리는 배경 캔버스 — 콘텐츠(.page) 뒤, 바탕 위에 은은하게 ────── */
+#snowCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  display:block;
+  pointer-events:none;
+}
+
 .page{
   position:relative;
   z-index:1;
@@ -230,6 +241,187 @@ button{font-family:inherit;}
 }
 .hero-lead strong{color:var(--gold-l); font-weight:800;}
 
+/* ── 히어로: 직전 대회 포디엄 쇼케이스 ─────────────────────────────────── */
+.podium-card{
+  padding:11px 12px 12px;
+  min-width:0;
+  background:linear-gradient(165deg, rgba(35,44,52,.94), rgba(12,19,30,.96));
+  border-color:rgba(245,183,59,.32);
+  box-shadow:0 18px 40px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.pod-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.pod-label{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:1px 6px;
+  min-width:0;
+  line-height:1.3;
+}
+.pod-label-en{
+  font-family:var(--font-display);
+  font-size:13.5px;
+  font-weight:700;
+  letter-spacing:.09em;
+  color:var(--gold-l);
+  white-space:nowrap;
+}
+.pod-label-dot{color:var(--gold); font-weight:700; margin-right:4px;}
+.pod-label-kr{
+  font-size:12px;
+  font-weight:700;
+  color:var(--gray);
+  white-space:nowrap;
+}
+.pod-stage{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
+  align-items:end;
+  gap:6px;
+  margin-top:8px;
+}
+.pod-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  min-width:0;
+  text-align:center;
+}
+.pod-trophy{
+  display:block;
+  width:44px;
+  height:auto;
+  margin:0 auto 1px;
+  filter:drop-shadow(0 3px 10px rgba(245,183,59,.45));
+  animation:podTrophyGlow 3.4s ease-in-out infinite;
+}
+@keyframes podTrophyGlow{
+  0%,100%{filter:drop-shadow(0 3px 10px rgba(245,183,59,.38));}
+  50%{filter:drop-shadow(0 3px 16px rgba(255,220,130,.72));}
+}
+.pod-info{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
+  margin-bottom:4px;
+  min-width:0;
+  width:100%;
+}
+.pod-name-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:0;
+  max-width:100%;
+}
+.pod-medal{
+  flex:none;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-display);
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1;
+  color:#171006;
+  box-shadow:0 1px 4px rgba(0,0,0,.4);
+}
+.pod-medal-1{background:linear-gradient(180deg,#FFE9A8,#F5B73B 70%,#C98A17);}
+.pod-medal-2{background:linear-gradient(180deg,#F8FAFC,#CBD5E1 70%,#8C99AA);}
+.pod-medal-3{background:linear-gradient(180deg,#F6C592,#D97706 75%,#8A4B0B);}
+.pod-name{
+  min-width:0;
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:.01em;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pod-1 .pod-name{font-size:17.5px; color:#FFF6DC;}
+.pod-time{
+  font-family:var(--font-display);
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.03em;
+  line-height:1.05;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.pod-1 .pod-time{font-size:25px; color:var(--gold-l); text-shadow:0 0 16px rgba(245,183,59,.35);}
+.pod-2 .pod-time{color:#E2E8F0;}
+.pod-3 .pod-time{color:#F0C08E;}
+.pod-power{
+  max-width:100%;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.01em;
+  color:var(--gray);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.pod-step{
+  position:relative;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border-radius:10px 10px 5px 5px;
+  overflow:hidden;
+  min-width:0;
+}
+.pod-step-1{
+  height:78px;
+  background:linear-gradient(180deg,#FFF0BE 0%,#FFD35C 22%,#F5B73B 55%,#C98A17 100%);
+  border:1px solid #FFE9AE;
+  box-shadow:0 0 22px rgba(245,183,59,.42), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -8px 12px rgba(120,72,0,.28);
+}
+.pod-step-2{
+  height:56px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#E2E8F0 24%,#B7C3D2 60%,#7C8A9C 100%);
+  border:1px solid #E6ECF3;
+  box-shadow:0 0 12px rgba(203,213,225,.2), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -6px 10px rgba(50,62,78,.25);
+}
+.pod-step-3{
+  height:44px;
+  background:linear-gradient(180deg,#FAD3A7 0%,#E9A35E 26%,#C9752A 64%,#8A4B0B 100%);
+  border:1px solid #F2C28F;
+  box-shadow:0 0 12px rgba(217,119,6,.18), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -6px 10px rgba(80,40,0,.28);
+}
+.pod-step-num{
+  font-family:var(--font-display);
+  font-weight:700;
+  line-height:.9;
+  color:rgba(20,13,4,.82);
+  text-shadow:0 1px 0 rgba(255,255,255,.28);
+}
+.pod-step-1 .pod-step-num{font-size:46px;}
+.pod-step-2 .pod-step-num{font-size:32px;}
+.pod-step-3 .pod-step-num{font-size:25px;}
+.pod-step-label{
+  font-family:var(--font-display);
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.16em;
+  color:rgba(26,16,4,.62);
+  margin-top:-1px;
+}
+
 /* ── 다음 레이스 카드 ─────────────────────────────────────────────────── */
 .race-card{padding:18px 16px 14px;}
 .race-head{
@@ -264,49 +456,65 @@ button{font-family:inherit;}
 .race-title .event{color:var(--cyan-l);}
 .facts{
   display:grid;
-  grid-template-columns:1fr;
-  gap:8px;
-  margin:0 0 14px;
+  grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr) minmax(0,1.3fr);
+  gap:0;
+  margin:0 0 10px;
+  border-radius:12px;
+  border:1px solid rgba(94,128,170,.26);
+  background:linear-gradient(180deg, rgba(24,37,54,.62), rgba(14,23,36,.68));
+  overflow:hidden;
 }
 .fact{
   display:flex;
   flex-direction:column;
-  gap:2px;
+  justify-content:center;
+  gap:1px;
   min-width:0;
-  padding:12px 14px;
-  border-radius:14px;
-  background:linear-gradient(180deg, rgba(33,48,69,.62), rgba(15,25,38,.7));
-  border:1px solid rgba(94,128,170,.26);
+  padding:7px 6px;
+  border-left:1px solid rgba(94,128,170,.2);
+  line-height:1.25;
 }
+.fact:first-child{border-left:0;}
 .fact-k{
   display:flex;
   align-items:center;
-  gap:7px;
-  font-size:13.5px;
+  gap:5px;
+  font-size:11px;
   font-weight:700;
   color:var(--gray);
-  letter-spacing:.04em;
+  letter-spacing:.02em;
+  white-space:nowrap;
 }
 .fact-k::before{
   content:"";
   flex:none;
-  width:3px;
-  height:13px;
+  width:2.5px;
+  height:10px;
   border-radius:2px;
   background:var(--gold);
 }
 .fact-v{
-  font-size:19px;
+  font-size:12.5px;
   font-weight:800;
   color:var(--ink);
-  letter-spacing:-.01em;
-  line-height:1.35;
+  letter-spacing:-.02em;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  line-height:1.3;
+}
+.fact-v small{
+  font-size:.92em;
+  font-weight:700;
+  color:var(--cyan-l);
 }
 .fact-s{
-  font-size:14.5px;
+  font-size:12px;
   font-weight:600;
   color:var(--cyan-l);
-  line-height:1.4;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
 /* ── 고도 프로필 ──────────────────────────────────────────────────────── */
@@ -368,6 +576,96 @@ button{font-family:inherit;}
 }
 .profile-km span:nth-child(2){text-align:center;}
 .profile-km span:last-child{text-align:right;}
+
+/* 고도 프로필 위 라이더 마커 */
+.prof-rider{filter:drop-shadow(0 2px 3px rgba(0,0,0,.55));}
+.prof-rider-halo{opacity:.16;}
+.prof-rider.is-leader .prof-rider-halo{animation:profHaloPulse 1.9s ease-in-out infinite;}
+@keyframes profHaloPulse{
+  0%,100%{opacity:.12;}
+  50%{opacity:.4;}
+}
+.prof-rider-label{font-family:var(--font-body); font-weight:800; fill:#0A1018; pointer-events:none;}
+
+/* 고도 프로필 리플레이 컨트롤 바 */
+.prof-controls{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"play slider speed" "clock clock clock";
+  align-items:center;
+  gap:4px 8px;
+  margin-top:6px;
+  padding-top:9px;
+  border-top:1px solid rgba(94,128,170,.18);
+}
+.prof-play-btn{
+  grid-area:play;
+  appearance:none;
+  border:0;
+  min-height:44px;
+  padding:0 14px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  background:linear-gradient(180deg, #FFDD88, #F5B73B 70%, #E0A127);
+  color:#131820;
+  font-size:14.5px;
+  font-weight:800;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 4px 14px rgba(245,183,59,.24), inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .12s ease, background .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.prof-play-btn:active{transform:scale(.97);}
+.prof-play-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.prof-play-btn .ico{width:16px; height:16px; display:block; flex:none;}
+.prof-play-btn .ico-pause{display:none;}
+.prof-play-btn.is-playing{
+  background:linear-gradient(180deg, #8ADAFB, #38BDF8 70%, #1FA3DD);
+  color:#0A121A;
+  box-shadow:0 4px 14px rgba(56,189,248,.22), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.prof-play-btn.is-playing .ico-play{display:none;}
+.prof-play-btn.is-playing .ico-pause{display:block;}
+.prof-slider-wrap{grid-area:slider; min-width:0;}
+.prof-timeline{height:44px;}
+.prof-speed-btn{
+  grid-area:speed;
+  appearance:none;
+  min-height:44px;
+  min-width:46px;
+  padding:0 10px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:rgba(13,21,33,.72);
+  color:var(--cyan-l);
+  font-family:var(--font-display);
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.02em;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .2s, color .2s, border-color .2s, transform .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.prof-speed-btn:active{transform:scale(.97);}
+.prof-speed-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.prof-clock{
+  grid-area:clock;
+  font-family:var(--font-display);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--gold-l);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  text-align:center;
+}
+.prof-clock b{font-weight:700;}
+.prof-clock small{font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.02em;}
 
 /* ── 탭 ────────────────────────────────────────────────────────────────── */
 .tabs{
@@ -898,10 +1196,11 @@ button{font-family:inherit;}
 .flyby-grid{
   display:grid;
   grid-template-columns:minmax(0,1fr);
-  grid-template-areas:"map" "control" "live";
+  grid-template-areas:"map" "riders" "control" "live";
   gap:10px;
 }
 .map-card{grid-area:map; padding:16px 14px 14px;}
+.riders-card{grid-area:riders; padding:14px 12px 12px; min-width:0; display:flex; flex-direction:column;}
 .live-card{grid-area:live; padding:16px 14px 14px; display:flex; flex-direction:column;}
 .control-card{grid-area:control; padding:14px 16px 10px;}
 .map-wrap{
@@ -916,6 +1215,24 @@ button{font-family:inherit;}
   display:block;
   width:100%;
   height:auto;
+}
+.map-empty{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  margin:0;
+  max-width:calc(100% - 24px);
+  padding:8px 14px;
+  border-radius:999px;
+  border:1px solid rgba(94,128,170,.42);
+  background:rgba(8,13,21,.84);
+  color:var(--ink-2);
+  font-size:13.5px;
+  font-weight:700;
+  text-align:center;
+  pointer-events:none;
+  white-space:nowrap;
 }
 .map-meta{
   position:absolute;
@@ -1011,7 +1328,9 @@ button{font-family:inherit;}
   font-size:13.5px;
   font-weight:700;
   color:var(--ink-2);
+  transition:opacity .2s ease;
 }
+.legend-item.is-off{opacity:.32;}
 .legend-dot{
   flex:none;
   width:11px;
@@ -1032,6 +1351,173 @@ button{font-family:inherit;}
   font-size:13.5px;
   line-height:1.5;
   color:var(--gray);
+}
+
+/* ── 플라이바이 참여자 선택 패널 (스트라바 Flyby 스타일) ───────────────── */
+.riders-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:0 2px;
+}
+.riders-title{
+  margin:0;
+  font-size:15.5px;
+  font-weight:800;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.riders-count{
+  font-family:var(--font-display);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--cyan-l);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.riders-all{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  min-height:44px;
+  margin-top:8px;
+  padding:4px 10px;
+  border-radius:12px;
+  border:1px solid rgba(94,128,170,.3);
+  background:rgba(12,19,30,.6);
+  color:var(--ink-2);
+  font-size:14.5px;
+  font-weight:800;
+  cursor:pointer;
+  text-align:left;
+  transition:background .18s ease, border-color .18s ease, color .18s ease;
+}
+.riders-all:hover{background:rgba(125,165,210,.08);}
+.riders-all:active{background:rgba(125,165,210,.13);}
+.riders-all:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.riders-all-box, .rp-box{
+  flex:none;
+  width:18px;
+  height:18px;
+  border-radius:5px;
+  border:1.5px solid rgba(141,163,189,.55);
+  background:rgba(8,13,20,.55);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .15s ease, border-color .15s ease;
+}
+.riders-all-box::after, .rp-box::after{
+  content:"";
+  width:10px;
+  height:6px;
+  border-left:2px solid #06121C;
+  border-bottom:2px solid #06121C;
+  transform:rotate(-45deg) translate(1px, -1px);
+  opacity:0;
+  transition:opacity .12s ease;
+}
+.riders-all[aria-pressed="true"] .riders-all-box{background:var(--gold); border-color:var(--gold);}
+.riders-all[aria-pressed="true"] .riders-all-box::after{opacity:1;}
+.rider-picker{
+  list-style:none;
+  margin:8px 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.rp-row{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  padding:0 4px 0 0;
+  border-radius:12px;
+  border:1px solid rgba(94,128,170,.24);
+  background:rgba(12,19,30,.5);
+  transition:border-color .18s ease, background .18s ease;
+}
+.rp-row.is-on{
+  border-color:rgba(125,165,210,.42);
+  background:linear-gradient(180deg, rgba(31,45,64,.62), rgba(15,24,38,.72));
+}
+.rp-toggle{
+  position:relative;
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 2px 4px 9px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.rp-check{
+  position:absolute;
+  opacity:0;
+  width:1px;
+  height:1px;
+  margin:0;
+  pointer-events:none;
+}
+.rp-check:checked + .rp-box{background:var(--rc, var(--cyan)); border-color:var(--rc, var(--cyan));}
+.rp-check:checked + .rp-box::after{opacity:1;}
+.rp-check:focus-visible + .rp-box{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.rp-avatar{
+  flex:none;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:800;
+  line-height:1;
+  color:#0A1018;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.18);
+  transition:filter .18s ease, opacity .18s ease;
+}
+.rp-name{
+  min-width:0;
+  font-size:15.5px;
+  font-weight:800;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  transition:color .18s ease;
+}
+.rp-row:not(.is-on) .rp-avatar{filter:grayscale(.75); opacity:.45;}
+.rp-row:not(.is-on) .rp-name{color:var(--muted);}
+.rp-solo{
+  flex:none;
+  min-height:44px;
+  min-width:48px;
+  padding:0 10px;
+  border-radius:10px;
+  border:1px solid rgba(94,128,170,.34);
+  background:rgba(56,189,248,.07);
+  color:var(--cyan-l);
+  font-size:13.5px;
+  font-weight:800;
+  letter-spacing:.02em;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background .18s ease, color .18s ease, border-color .18s ease, transform .1s ease;
+}
+.rp-solo:hover{background:rgba(56,189,248,.16);}
+.rp-solo:active{transform:translateY(1px);}
+.rp-solo:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.rp-solo[aria-pressed="true"]{
+  background:linear-gradient(180deg, #8ADAFB, #38BDF8 70%, #1FA3DD);
+  color:#06121C;
+  border-color:transparent;
 }
 
 .live-head{
@@ -1077,6 +1563,17 @@ button{font-family:inherit;}
 .live-row.is-leader{
   border-color:rgba(245,183,59,.42);
   background:linear-gradient(180deg, rgba(54,48,30,.5), rgba(18,24,28,.78));
+}
+.live-row.is-hidden{display:none;}
+.live-empty{
+  margin:0;
+  padding:12px 10px;
+  border-radius:14px;
+  border:1px dashed rgba(94,128,170,.35);
+  text-align:center;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--gray);
 }
 .live-rank{
   flex:none;
@@ -1948,20 +2445,63 @@ button{font-family:inherit;}
 
 /* ── 넓은 화면 ────────────────────────────────────────────────────────── */
 @media (min-width:640px){
-  .facts{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px;}
+  .fact{padding:8px 12px;}
+  .fact-k{font-size:12px;}
+  .fact-v{font-size:15px;}
   .animal-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
+  .prof-controls{
+    grid-template-columns:auto minmax(0,1fr) auto auto;
+    grid-template-areas:"play slider clock speed";
+    gap:10px;
+  }
+  .prof-clock{text-align:right;}
 }
-@media (min-width:720px){
+@media (min-width:1000px){
   .control-top{
     grid-template-columns:auto auto 1fr;
     grid-template-areas:"clock play speed";
     gap:16px;
   }
   .speed-group{justify-self:end; width:100%; max-width:360px;}
-  .speed-btn{flex:0 0 76px;}
+  .speed-btn{flex:1 1 0; min-width:0; padding:0 4px;}
+}
+@media (max-width:380px){
+  .fact{padding:7px 5px;}
+  .fact-v{font-size:11.5px;}
 }
 @media (min-width:780px){
   .page{padding:28px 28px calc(36px + env(safe-area-inset-bottom));}
+  .hero{
+    grid-template-columns:minmax(0,1fr) minmax(330px, 400px);
+    grid-template-areas:
+      "logo badge"
+      "copy podium";
+    column-gap:26px;
+    row-gap:12px;
+    align-items:start;
+  }
+  .hero-top{display:contents;}
+  .logo{grid-area:logo;}
+  .example-badge{grid-area:badge; justify-self:end;}
+  .hero-copy{grid-area:copy;}
+  .podium-card{grid-area:podium; align-self:start; padding:14px 16px 16px;}
+  .pod-label-en{font-size:15px;}
+  .pod-label-kr{font-size:13px;}
+  .pod-trophy{width:56px;}
+  .pod-stage{gap:8px; margin-top:10px;}
+  .pod-name{font-size:18px;}
+  .pod-1 .pod-name{font-size:21px;}
+  .pod-time{font-size:25px;}
+  .pod-1 .pod-time{font-size:31px;}
+  .pod-power{font-size:12.5px;}
+  .pod-medal{width:20px; height:20px; font-size:14px;}
+  .pod-step-1{height:96px;}
+  .pod-step-2{height:66px;}
+  .pod-step-3{height:50px;}
+  .pod-step-1 .pod-step-num{font-size:54px;}
+  .pod-step-2 .pod-step-num{font-size:38px;}
+  .pod-step-3 .pod-step-num{font-size:29px;}
+  .pod-step-label{font-size:10.5px;}
   .hero{padding:10px 6px 24px;}
   .logo{width:124px;}
   .hero-lead{font-size:18px;}
@@ -2006,29 +2546,36 @@ button{font-family:inherit;}
   .cell-overall b{font-size:22px;}
   .rank-badge{font-size:26px; min-width:52px;}
 }
-@media (min-width:900px){
+@media (min-width:780px){
   .flyby-grid{
-    grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
-    grid-template-areas:"map live" "control control";
-    align-items:stretch;
+    grid-template-columns:224px minmax(0,1fr);
+    grid-template-areas:"riders map" "riders control" "live live";
+    align-items:start;
     gap:12px;
   }
   .map-card{padding:18px 18px 16px;}
   .live-card{padding:18px 16px 16px;}
   .control-card{padding:16px 22px 12px;}
+  .riders-card{padding:14px 12px 12px;}
+}
+@media (min-width:900px){
   .season-intro{padding:18px 20px 16px;}
   .board-round{font-size:16px;}
 }
 @media (prefers-reduced-motion:reduce){
+  #snowCanvas{display:none;}
   .tab-panel{animation:none;}
   .animal-guide-body{animation:none;}
   .animal-guide-chev{transition:none;}
   .rider-pulse{animation:none; opacity:.16;}
   .rider-marker.is-leader .marker-pulse{animation:none; opacity:.55;}
+  .pod-trophy{animation:none;}
+  .prof-rider.is-leader .prof-rider-halo{animation:none; opacity:.22;}
 }
 </style>
 </head>
 <body>
+<canvas id="snowCanvas" aria-hidden="true"></canvas>
 <div class="page">
 
   <!-- ── 히어로 ─────────────────────────────────────────────────────── -->
@@ -2048,6 +2595,18 @@ button{font-family:inherit;}
       </h1>
       <p class="hero-lead">전 세계가 함께 달려도 기록은 우리끼리 · <strong>기록보다 완주!</strong></p>
     </div>
+
+    <!-- 직전 대회 포디엄 (최신 완료 회차 상위 3명 자동 반영) -->
+    <section class="card podium-card" id="podiumCard" aria-label="직전 대회 포디엄 (예시)">
+      <div class="pod-head">
+        <span class="pod-label">
+          <span class="pod-label-en"><span aria-hidden="true">🏆</span> LAST RACE PODIUM</span>
+          <span class="pod-label-kr"><span class="pod-label-dot" aria-hidden="true">·</span> 직전 대회 포디엄</span>
+        </span>
+        <span class="pill-sample small" id="podSample">예시</span>
+      </div>
+      <div class="pod-stage" id="podiumStage" role="list" aria-label="직전 대회 상위 3명 시상대"></div>
+    </section>
   </header>
 
   <main>
@@ -2062,24 +2621,20 @@ button{font-family:inherit;}
             <span class="event">MyWhoosh Road Race</span>
           </h2>
         </div>
-        <span class="pill">2바퀴 · 31.1km · ↑280m</span>
       </div>
 
-      <div class="facts">
+      <div class="facts" aria-label="레이스 요약">
         <div class="fact">
-          <span class="fact-k">코스</span>
-          <strong class="fact-v">France · Tour de Corse</strong>
-          <span class="fact-s">31.1km / ↑280m · 2바퀴</span>
+          <span class="fact-k">코스 · France</span>
+          <strong class="fact-v">Tour de Corse</strong>
         </div>
         <div class="fact">
           <span class="fact-k">예상 시간</span>
           <strong class="fact-v">약 45~55분</strong>
-          <span class="fact-s">완주자 전원 기록 반영</span>
         </div>
         <div class="fact">
           <span class="fact-k">참가 조건</span>
-          <strong class="fact-v">무료 회원 OK</strong>
-          <span class="fact-s">각자 자택 로라 · 초보자 환영</span>
+          <strong class="fact-v">무료 OK · 자택 로라</strong>
         </div>
       </div>
 
@@ -2110,16 +2665,25 @@ button{font-family:inherit;}
           <path fill="url(#profFill)" d="M6.0 144.0 L11.6 143.2 L18.2 142.0 L24.7 140.4 L31.3 137.9 L37.9 134.5 L44.4 130.4 L51.0 124.3 L57.6 113.8 L64.1 98.8 L70.7 83.1 L77.2 69.2 L83.8 58.5 L90.4 52.3 L96.9 50.6 L103.5 52.9 L110.0 57.8 L116.6 65.0 L123.2 72.8 L129.7 79.5 L136.3 83.7 L142.8 82.5 L149.4 77.2 L156.0 69.8 L162.5 60.9 L169.1 51.2 L175.7 42.2 L182.2 36.7 L188.8 37.2 L195.3 42.3 L201.9 49.2 L208.5 56.4 L215.0 62.2 L221.6 65.2 L228.1 64.0 L234.7 58.9 L241.3 52.3 L247.8 46.4 L254.4 43.1 L260.9 43.3 L267.5 45.1 L274.1 47.1 L280.6 49.3 L287.2 51.5 L293.8 53.5 L300.3 55.0 L306.9 55.3 L313.4 53.4 L320.0 48.9 L326.6 41.7 L333.1 32.9 L339.7 23.8 L346.2 16.4 L352.8 14.1 L359.4 18.2 L365.9 26.4 L372.5 37.3 L379.0 51.7 L385.6 72.8 L392.2 104.5 L398.7 133.2 L404.4 143.2 L410.9 142.0 L417.5 140.4 L424.0 137.9 L430.6 134.5 L437.2 130.4 L443.7 124.3 L450.3 113.8 L456.8 98.8 L463.4 83.1 L470.0 69.2 L476.5 58.5 L483.1 52.3 L489.7 50.6 L496.2 52.9 L502.8 57.8 L509.3 65.0 L515.9 72.8 L522.5 79.5 L529.0 83.7 L535.6 82.5 L542.1 77.2 L548.7 69.8 L555.3 60.9 L561.8 51.2 L568.4 42.2 L574.9 36.7 L581.5 37.2 L588.1 42.3 L594.6 49.2 L601.2 56.4 L607.8 62.2 L614.3 65.2 L620.9 64.0 L627.4 58.9 L634.0 52.3 L640.6 46.4 L647.1 43.1 L653.7 43.3 L660.2 45.1 L666.8 47.1 L673.4 49.3 L679.9 51.5 L686.5 53.5 L693.0 55.0 L699.6 55.3 L706.2 53.4 L712.7 48.9 L719.3 41.7 L725.9 32.9 L732.4 23.8 L739.0 16.4 L745.5 14.1 L752.1 18.2 L758.7 26.4 L765.2 37.3 L771.8 51.7 L778.3 72.8 L784.9 104.5 L791.5 133.2 L794 144 L6 144 Z"/>
           <line x1="6" y1="144" x2="794" y2="144" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
           <line x1="400" y1="26" x2="400" y2="144" stroke="rgba(255,255,255,.25)" stroke-width="1.2" stroke-dasharray="3 7"/>
-          <path fill="none" stroke="url(#profLine)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#profGlow)" d="M6.0 144.0 L11.6 143.2 L18.2 142.0 L24.7 140.4 L31.3 137.9 L37.9 134.5 L44.4 130.4 L51.0 124.3 L57.6 113.8 L64.1 98.8 L70.7 83.1 L77.2 69.2 L83.8 58.5 L90.4 52.3 L96.9 50.6 L103.5 52.9 L110.0 57.8 L116.6 65.0 L123.2 72.8 L129.7 79.5 L136.3 83.7 L142.8 82.5 L149.4 77.2 L156.0 69.8 L162.5 60.9 L169.1 51.2 L175.7 42.2 L182.2 36.7 L188.8 37.2 L195.3 42.3 L201.9 49.2 L208.5 56.4 L215.0 62.2 L221.6 65.2 L228.1 64.0 L234.7 58.9 L241.3 52.3 L247.8 46.4 L254.4 43.1 L260.9 43.3 L267.5 45.1 L274.1 47.1 L280.6 49.3 L287.2 51.5 L293.8 53.5 L300.3 55.0 L306.9 55.3 L313.4 53.4 L320.0 48.9 L326.6 41.7 L333.1 32.9 L339.7 23.8 L346.2 16.4 L352.8 14.1 L359.4 18.2 L365.9 26.4 L372.5 37.3 L379.0 51.7 L385.6 72.8 L392.2 104.5 L398.7 133.2 L404.4 143.2 L410.9 142.0 L417.5 140.4 L424.0 137.9 L430.6 134.5 L437.2 130.4 L443.7 124.3 L450.3 113.8 L456.8 98.8 L463.4 83.1 L470.0 69.2 L476.5 58.5 L483.1 52.3 L489.7 50.6 L496.2 52.9 L502.8 57.8 L509.3 65.0 L515.9 72.8 L522.5 79.5 L529.0 83.7 L535.6 82.5 L542.1 77.2 L548.7 69.8 L555.3 60.9 L561.8 51.2 L568.4 42.2 L574.9 36.7 L581.5 37.2 L588.1 42.3 L594.6 49.2 L601.2 56.4 L607.8 62.2 L614.3 65.2 L620.9 64.0 L627.4 58.9 L634.0 52.3 L640.6 46.4 L647.1 43.1 L653.7 43.3 L660.2 45.1 L666.8 47.1 L673.4 49.3 L679.9 51.5 L686.5 53.5 L693.0 55.0 L699.6 55.3 L706.2 53.4 L712.7 48.9 L719.3 41.7 L725.9 32.9 L732.4 23.8 L739.0 16.4 L745.5 14.1 L752.1 18.2 L758.7 26.4 L765.2 37.3 L771.8 51.7 L778.3 72.8 L784.9 104.5 L791.5 133.2"/>
-          <g transform="translate(614.1 65.2)">
-            <circle class="rider-pulse" r="17" fill="#F5B73B" opacity=".25"/>
-            <circle r="10.5" fill="#0E141D" stroke="#FFDC82" stroke-width="2.4"/>
-            <circle r="4.6" fill="#FFF6D6"/>
-          </g>
+          <path id="profileLine" fill="none" stroke="url(#profLine)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#profGlow)" d="M6.0 144.0 L11.6 143.2 L18.2 142.0 L24.7 140.4 L31.3 137.9 L37.9 134.5 L44.4 130.4 L51.0 124.3 L57.6 113.8 L64.1 98.8 L70.7 83.1 L77.2 69.2 L83.8 58.5 L90.4 52.3 L96.9 50.6 L103.5 52.9 L110.0 57.8 L116.6 65.0 L123.2 72.8 L129.7 79.5 L136.3 83.7 L142.8 82.5 L149.4 77.2 L156.0 69.8 L162.5 60.9 L169.1 51.2 L175.7 42.2 L182.2 36.7 L188.8 37.2 L195.3 42.3 L201.9 49.2 L208.5 56.4 L215.0 62.2 L221.6 65.2 L228.1 64.0 L234.7 58.9 L241.3 52.3 L247.8 46.4 L254.4 43.1 L260.9 43.3 L267.5 45.1 L274.1 47.1 L280.6 49.3 L287.2 51.5 L293.8 53.5 L300.3 55.0 L306.9 55.3 L313.4 53.4 L320.0 48.9 L326.6 41.7 L333.1 32.9 L339.7 23.8 L346.2 16.4 L352.8 14.1 L359.4 18.2 L365.9 26.4 L372.5 37.3 L379.0 51.7 L385.6 72.8 L392.2 104.5 L398.7 133.2 L404.4 143.2 L410.9 142.0 L417.5 140.4 L424.0 137.9 L430.6 134.5 L437.2 130.4 L443.7 124.3 L450.3 113.8 L456.8 98.8 L463.4 83.1 L470.0 69.2 L476.5 58.5 L483.1 52.3 L489.7 50.6 L496.2 52.9 L502.8 57.8 L509.3 65.0 L515.9 72.8 L522.5 79.5 L529.0 83.7 L535.6 82.5 L542.1 77.2 L548.7 69.8 L555.3 60.9 L561.8 51.2 L568.4 42.2 L574.9 36.7 L581.5 37.2 L588.1 42.3 L594.6 49.2 L601.2 56.4 L607.8 62.2 L614.3 65.2 L620.9 64.0 L627.4 58.9 L634.0 52.3 L640.6 46.4 L647.1 43.1 L653.7 43.3 L660.2 45.1 L666.8 47.1 L673.4 49.3 L679.9 51.5 L686.5 53.5 L693.0 55.0 L699.6 55.3 L706.2 53.4 L712.7 48.9 L719.3 41.7 L725.9 32.9 L732.4 23.8 L739.0 16.4 L745.5 14.1 L752.1 18.2 L758.7 26.4 L765.2 37.3 L771.8 51.7 L778.3 72.8 L784.9 104.5 L791.5 133.2"/>
+          <line id="profCursorLine" x1="6" y1="12" x2="6" y2="144" stroke="rgba(255,220,130,.6)" stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round" opacity="0"/>
+          <g id="profileRiders"></g>
           <text x="200" y="138" text-anchor="middle" fill="#A8BBD1" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" letter-spacing="2">LAP 1</text>
           <text x="600" y="138" text-anchor="middle" fill="#A8BBD1" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" letter-spacing="2">LAP 2</text>
         </svg>
         <div class="profile-km"><span>0 km</span><span>15.5 km</span><span>31.1 km</span></div>
+        <div class="prof-controls" role="group" aria-label="고도 프로필 리플레이 재생 컨트롤">
+          <button type="button" id="profPlayBtn" class="prof-play-btn" aria-pressed="false" aria-label="고도 프로필 리플레이 재생">
+            <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+            <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/></svg>
+            <span id="profPlayLabel">재생</span>
+          </button>
+          <div class="prof-slider-wrap">
+            <input type="range" id="profTimeline" class="timeline prof-timeline" min="0" max="3150" step="1" value="0" aria-label="고도 프로필 리플레이 타임라인 — 원하는 경과 시간으로 이동">
+          </div>
+          <button type="button" id="profSpeedBtn" class="prof-speed-btn" aria-label="고도 프로필 재생 속도 변경">60×</button>
+          <span class="prof-clock"><b id="profClockNow">00:00</b> <small>/ 52:30</small></span>
+        </div>
       </figure>
     </section>
 
@@ -2249,10 +2813,23 @@ button{font-family:inherit;}
               <g id="mapLabels"/>
               <g id="riderLayer"/>
             </svg>
+            <p class="map-empty" id="mapEmpty" hidden>표시할 참여자를 선택해 주세요</p>
           </div>
 
           <div class="map-legend" id="mapLegend" aria-label="라이더 색상 범례"></div>
           <p class="map-hint">재생을 누르면 52분 30초의 레이스가 선택한 배속으로 압축 재생됩니다. 타임라인을 움직여 원하는 순간으로 바로 이동할 수 있어요.</p>
+        </div>
+
+        <div class="card riders-card" aria-labelledby="ridersTitle">
+          <div class="riders-head">
+            <h3 class="riders-title" id="ridersTitle">참여자 선택</h3>
+            <span id="ridersCount" class="riders-count" aria-live="polite">4/4명 표시</span>
+          </div>
+          <button type="button" id="allRidersBtn" class="riders-all" aria-pressed="true" aria-label="전체 참여자 표시 전환">
+            <span class="riders-all-box" aria-hidden="true"></span>
+            <span class="riders-all-txt">전체</span>
+          </button>
+          <ul id="riderPicker" class="rider-picker" role="list" aria-label="플라이바이 참여자 선택"></ul>
         </div>
 
         <div class="card live-card">
@@ -2262,6 +2839,7 @@ button{font-family:inherit;}
           </div>
           <p class="live-caption">선두와의 격차 · 현재 추정 W/kg</p>
           <ol class="live-list" id="liveList" aria-label="재생 위치 기준 실시간 순위"></ol>
+          <p class="live-empty" id="liveEmpty" hidden>표시할 참여자를 선택해 주세요</p>
 
           <div class="story" aria-label="예시 레이스 전개">
             <div class="story-head">
@@ -2269,9 +2847,9 @@ button{font-family:inherit;}
               <span class="pill-sample small">예시</span>
             </div>
             <ol class="story-list">
-              <li><b>0:00 출발</b><span>초반 혼전 — 이OO가 앞서고 김OO가 추격</span></li>
+              <li><b>0:00 출발</b><span>초반 혼전 — 전OO가 앞서고 한OO가 추격</span></li>
               <li><b>8.2 km</b><span>1바퀴 업힐(Corso Climb)에서 홍OO가 선두로 추월</span></li>
-              <li><b>23 → 26 km</b><span>2바퀴 혼전 — 김OO 선두 탈환 뒤 홍OO가 재역전</span></li>
+              <li><b>23 → 26 km</b><span>2바퀴 혼전 — 한OO 선두 탈환 뒤 홍OO가 재역전</span></li>
               <li class="is-final"><b>31.1 km</b><span>막판 스퍼트 — 홍OO 45:42, 네 명 모두 완주</span></li>
             </ol>
           </div>
@@ -2368,9 +2946,9 @@ button{font-family:inherit;}
       elevationM: 280,
       results: [
         { rank: 1, name: '홍OO', team: '[RCS]', time: '45:42', powerW: 248, wkg: 4.0, overall: 14, animal: 'lion', animalNote: '막판 스퍼트로 선두 지켜' },
-        { rank: 2, name: '김OO', team: '[RCS]', time: '47:18', powerW: 231, wkg: 3.8, overall: 22, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
-        { rank: 3, name: '이OO', team: '[RCS]', time: '49:05', powerW: 215, wkg: 3.5, overall: 31, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
-        { rank: 4, name: '노OO', team: '[RCS]', time: '52:30', powerW: 190, wkg: 3.1, overall: 44, animal: 'cow', animalNote: '꾸준한 베이스 페이스로 완주' }
+        { rank: 2, name: '한OO', team: '[RCS]', time: '47:18', powerW: 231, wkg: 3.8, overall: 22, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
+        { rank: 3, name: '전OO', team: '[RCS]', time: '49:05', powerW: 215, wkg: 3.5, overall: 31, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
+        { rank: 4, name: '노OO', team: '[RCS]', time: '52:30', powerW: 190, wkg: 3.1, overall: 44, animal: 'cheetah', animalNote: '꾸준한 페이스 속 고강도 구간 돌파' }
       ]
     },
     {
@@ -2405,7 +2983,7 @@ button{font-family:inherit;}
         ]
       },
       {
-        name: '김OO', team: '[RCS]',
+        name: '한OO', team: '[RCS]',
         rounds: [
           { time: '47:18', powerW: 231, wkg: 3.8, animal: 'boar', memo: '업힐에서 스위트스팟 페이스로 추월' },
           { time: '46:50', powerW: 237, wkg: 3.8, animal: 'boar', memo: '업힐에서 같은 페이스로 다시 추월' },
@@ -2416,7 +2994,7 @@ button{font-family:inherit;}
         ]
       },
       {
-        name: '이OO', team: '[RCS]',
+        name: '전OO', team: '[RCS]',
         rounds: [
           { time: '49:05', powerW: 215, wkg: 3.5, animal: 'cheetah', memo: '초반 고강도 인터벌로 치고 나가' },
           { time: '49:50', powerW: 216, wkg: 3.5, animal: 'cheetah', memo: '또 한 번 인터벌로 초반 선두를 잡았어요' },
@@ -2429,11 +3007,11 @@ button{font-family:inherit;}
       {
         name: '노OO', team: '[RCS]',
         rounds: [
-          { time: '52:30', powerW: 190, wkg: 3.1, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
-          { time: '52:05', powerW: 192, wkg: 3.1, animal: 'cow', memo: '같은 페이스로 흔들림 없이 완주' },
-          { time: '51:40', powerW: 195, wkg: 3.2, animal: 'cow', memo: '오늘은 페이스가 살짝 올라왔어요' },
+          { time: '52:30', powerW: 190, wkg: 3.1, animal: 'cheetah', memo: '꾸준한 페이스 속 고강도 구간을 돌파했어요' },
+          { time: '52:05', powerW: 192, wkg: 3.1, animal: 'cheetah', memo: '중반 고강도 인터벌로 잠시 치고 나갔어요' },
+          { time: '51:40', powerW: 195, wkg: 3.2, animal: 'cheetah', memo: '짧은 인터벌 한 세트 더, 페이스가 살짝 올라왔어요' },
           { time: '53:10', powerW: 186, wkg: 3.0, animal: 'camel', memo: '길게 이어가는 저강도 지구력 라이딩' },
-          { time: '52:20', powerW: 192, wkg: 3.1, animal: 'cow', memo: '변함없이 꾸준한 베이스 페이스' },
+          { time: '52:20', powerW: 192, wkg: 3.1, animal: 'cheetah', memo: '변함없이 꾸준하게, 짧은 스퍼트 섞어 완주' },
           { time: '52:48', powerW: 193, wkg: 3.1, animal: 'turtle', memo: '천천히 회복 라이딩으로 마무리' }
         ]
       }
@@ -2465,14 +3043,14 @@ button{font-family:inherit;}
           [30.2, 2677], [31.1, 2742]]
       },
       {
-        id: 'kim', name: '김OO', team: '[RCS]', initial: '김', color: '#38BDF8',
+        id: 'kim', name: '한OO', team: '[RCS]', initial: '한', color: '#38BDF8',
         avgWkg: 3.8, finishSec: 2838, finishLabel: '47:18',
         splits: [[0, 0], [2, 192], [4, 379], [5.8, 544], [7, 662], [8.2, 778], [9.6, 913], [12.5, 1163],
           [15.55, 1442], [18.5, 1701], [21, 1895], [23, 2063], [24.6, 2210], [26, 2342], [28.5, 2576],
           [30.2, 2745], [31.1, 2838]]
       },
       {
-        id: 'lee', name: '이OO', team: '[RCS]', initial: '이', color: '#FB7185',
+        id: 'lee', name: '전OO', team: '[RCS]', initial: '전', color: '#FB7185',
         avgWkg: 3.5, finishSec: 2945, finishLabel: '49:05',
         splits: [[0, 0], [2, 182], [4, 371], [5.8, 545], [7, 664], [8.2, 783], [9.6, 925], [12.5, 1196],
           [15.55, 1482], [18.5, 1753], [21, 1983], [23, 2174], [24.6, 2329], [26, 2463], [28.5, 2700],
@@ -2537,9 +3115,7 @@ button{font-family:inherit;}
       const panel = document.getElementById(t.getAttribute('aria-controls'));
       if (panel) panel.hidden = !on;
     });
-    if (tab.id !== 'tab-flyby') {
-      pauseFlyby();
-    } else {
+    if (tab.id === 'tab-flyby') {
       requestAnimationFrame(function () {
         measureMap();
         applyMapTransforms();
@@ -3172,19 +3748,29 @@ button{font-family:inherit;}
   }
 
   const FLYBY_MAX = Math.max.apply(null, FLYBY_DATA.riders.map(function (r) { return r.finishSec; }));
-  const flybyState = { time: 0, speed: FLYBY_DATA.defaultSpeed, playing: false, lastTs: 0, raf: 0, leaderIdx: -1 };
+  const flybyState = {
+    time: 0, speed: FLYBY_DATA.defaultSpeed, playing: false, lastTs: 0, raf: 0, leaderIdx: -1,
+    visible: FLYBY_DATA.riders.map(function () { return true; })
+  };
 
   const mapSvg = document.getElementById('flybyMap');
   const mapLabels = document.getElementById('mapLabels');
   const startMarker = document.getElementById('startMarker');
   const riderLayer = document.getElementById('riderLayer');
   const liveList = document.getElementById('liveList');
+  const liveEmpty = document.getElementById('liveEmpty');
+  const mapEmpty = document.getElementById('mapEmpty');
   const mapLegend = document.getElementById('mapLegend');
   const flybyClock = document.getElementById('flybyClock');
   const timeline = document.getElementById('timeline');
   const playBtn = document.getElementById('playBtn');
   const playLabel = document.getElementById('playLabel');
   const speedGroup = document.getElementById('speedGroup');
+  const riderPicker = document.getElementById('riderPicker');
+  const allRidersBtn = document.getElementById('allRidersBtn');
+  const ridersCount = document.getElementById('ridersCount');
+  const legendRiderItems = [];
+  const pickerRows = [];
 
   let mapScale = 1.7;
   let startPos = Track.pointAt(0);
@@ -3236,6 +3822,7 @@ button{font-family:inherit;}
 
     /* 범례 */
     mapLegend.replaceChildren();
+    legendRiderItems.length = 0;
     FLYBY_DATA.riders.forEach(function (r) {
       const item = el('span', 'legend-item');
       const dot = el('span', 'legend-dot');
@@ -3243,6 +3830,7 @@ button{font-family:inherit;}
       item.appendChild(dot);
       item.appendChild(document.createTextNode(r.name));
       mapLegend.appendChild(item);
+      legendRiderItems.push(item);
     });
     const climbItem = el('span', 'legend-item');
     climbItem.appendChild(el('span', 'legend-line'));
@@ -3296,6 +3884,8 @@ button{font-family:inherit;}
       liveRows.push({ el: li, rank: rank, status: status, dist: dist, wkg: wkg });
     });
 
+    buildRiderPicker();
+
     /* 속도 버튼 */
     speedGroup.replaceChildren();
     FLYBY_DATA.speeds.forEach(function (sp) {
@@ -3306,19 +3896,121 @@ button{font-family:inherit;}
       btn.setAttribute('aria-label', sp + '배속');
       btn.addEventListener('click', function () {
         flybyState.speed = sp;
-        Array.prototype.forEach.call(speedGroup.children, function (b) {
-          const on = Number(b.getAttribute('data-speed')) === sp;
-          b.classList.toggle('is-active', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+        applySpeedUI();
       });
       speedGroup.appendChild(btn);
     });
+    applySpeedUI();
 
     timeline.min = '0';
     timeline.max = String(FLYBY_MAX);
     timeline.value = '0';
     timeline.style.setProperty('--p', '0%');
+  }
+
+  /* 속도 버튼 상태(플라이바이 + 고도 프로필) 동기화 */
+  function applySpeedUI() {
+    Array.prototype.forEach.call(speedGroup.children, function (b) {
+      const on = Number(b.getAttribute('data-speed')) === flybyState.speed;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (profSpeedBtn) setText(profSpeedBtn, flybyState.speed + '×');
+  }
+
+  /* 참여자 선택 패널 (전체 토글 · 개별 체크 · 단독 보기) */
+  function buildRiderPicker() {
+    if (!riderPicker) return;
+    riderPicker.replaceChildren();
+    pickerRows.length = 0;
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      const li = el('li', 'rp-row is-on');
+      li.setAttribute('data-rider', r.id);
+      li.style.setProperty('--rc', r.color);
+
+      const label = el('label', 'rp-toggle');
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.className = 'rp-check';
+      check.checked = true;
+      check.setAttribute('data-rider', r.id);
+      check.setAttribute('aria-label', r.name + ' 지도에 표시');
+      const box = el('span', 'rp-box');
+      box.setAttribute('aria-hidden', 'true');
+      const avatar = el('span', 'rp-avatar', r.initial);
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.style.background = r.color;
+      const name = el('span', 'rp-name', r.name);
+      label.appendChild(check);
+      label.appendChild(box);
+      label.appendChild(avatar);
+      label.appendChild(name);
+      li.appendChild(label);
+
+      const solo = el('button', 'rp-solo', '단독');
+      solo.type = 'button';
+      solo.setAttribute('data-rider', r.id);
+      solo.setAttribute('aria-pressed', 'false');
+      solo.setAttribute('aria-label', r.name + ' 단독 보기');
+      li.appendChild(solo);
+
+      riderPicker.appendChild(li);
+      pickerRows.push({ el: li, check: check, solo: solo });
+
+      check.addEventListener('change', function () {
+        flybyState.visible[i] = check.checked;
+        syncRiderSelection();
+        renderFlyby();
+      });
+      solo.addEventListener('click', function () {
+        FLYBY_DATA.riders.forEach(function (_, j) {
+          flybyState.visible[j] = (j === i);
+        });
+        syncRiderSelection();
+        renderFlyby();
+      });
+    });
+
+    if (allRidersBtn) {
+      allRidersBtn.addEventListener('click', function () {
+        const allOn = flybyState.visible.every(function (v) { return v; });
+        const next = !allOn; /* 전원 표시 중이면 모두 해제, 아니면 전원 표시 */
+        FLYBY_DATA.riders.forEach(function (_, j) {
+          flybyState.visible[j] = next;
+        });
+        syncRiderSelection();
+        renderFlyby();
+      });
+    }
+    syncRiderSelection();
+  }
+
+  /* 선택 상태를 패널·지도 마커·범례·실시간 순위 보드에 반영 */
+  function syncRiderSelection() {
+    const total = FLYBY_DATA.riders.length;
+    let shown = 0;
+    for (let i = 0; i < total; i++) {
+      if (flybyState.visible[i]) shown += 1;
+    }
+    const allOn = shown === total;
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      const on = !!flybyState.visible[i];
+      const row = pickerRows[i];
+      if (row) {
+        row.el.classList.toggle('is-on', on);
+        row.check.checked = on;
+        row.solo.setAttribute('aria-pressed', on && shown === 1 ? 'true' : 'false');
+      }
+      if (riderMarkers[i]) riderMarkers[i].g.style.display = on ? '' : 'none';
+      if (legendRiderItems[i]) legendRiderItems[i].classList.toggle('is-off', !on);
+      if (liveRows[i]) liveRows[i].el.classList.toggle('is-hidden', !on);
+    });
+    if (allRidersBtn) allRidersBtn.setAttribute('aria-pressed', allOn ? 'true' : 'false');
+    setText(ridersCount, shown + '/' + total + '명 표시');
+    if (mapEmpty) mapEmpty.hidden = shown > 0;
+    if (liveEmpty) liveEmpty.hidden = shown > 0;
+    flybyState.leaderIdx = -1; /* 선택 변경 시 선두 마커를 다시 맨 위로 */
+    profLeaderIdx = -1;
   }
 
   function measureMap() {
@@ -3339,32 +4031,38 @@ button{font-family:inherit;}
   /* 현재 시각 기준으로 마커·순위·시계·슬라이더 갱신 */
   function renderFlyby() {
     const t = flybyState.time;
-    const infos = FLYBY_DATA.riders.map(function (r, i) {
+    const allInfos = FLYBY_DATA.riders.map(function (r, i) {
       const d = riderDistance(r, t);
       const finished = t >= r.finishSec;
       const frac = Math.min(1, Math.max(0, d / FLYBY_DATA.courseKm));
       const p = Track.pointAt(frac);
       return { r: r, i: i, d: d, finished: finished, x: p[0], y: p[1] };
     });
+    /* 참여자 패널에서 켜 둔 라이더만 지도·순위에 반영 */
+    const infos = allInfos.filter(function (info) { return !!flybyState.visible[info.i]; });
 
     /* 순위: 현재 거리 내림차순, 같으면 완주 시간이 빠른 순 */
     const order = infos.slice().sort(function (a, b) {
       if (Math.abs(b.d - a.d) > 1e-6) return b.d - a.d;
       return a.r.finishSec - b.r.finishSec;
     });
-    const leader = order[0];
-    const leaderD = leader.d;
+    const leader = order.length ? order[0] : null;
+    const leaderD = leader ? leader.d : 0;
 
-    infos.forEach(function (info) {
+    allInfos.forEach(function (info) {
       const mk = riderMarkers[info.i];
       mk.g.setAttribute('transform', 'translate(' + info.x.toFixed(1) + ' ' + info.y.toFixed(1) + ') scale(' + mapScale.toFixed(3) + ')');
-      const isLeader = info.i === leader.i;
+      const isLeader = !!leader && info.i === leader.i;
       mk.g.classList.toggle('is-leader', isLeader);
     });
     /* 선두 마커를 맨 위로 */
-    if (flybyState.leaderIdx !== leader.i) {
-      riderLayer.appendChild(riderMarkers[leader.i].g);
-      flybyState.leaderIdx = leader.i;
+    if (leader) {
+      if (flybyState.leaderIdx !== leader.i) {
+        riderLayer.appendChild(riderMarkers[leader.i].g);
+        flybyState.leaderIdx = leader.i;
+      }
+    } else {
+      flybyState.leaderIdx = -1;
     }
 
     order.forEach(function (info, idx) {
@@ -3396,6 +4094,7 @@ button{font-family:inherit;}
     timeline.value = String(Math.floor(t));
     timeline.style.setProperty('--p', (t / FLYBY_MAX * 100).toFixed(2) + '%');
     timeline.setAttribute('aria-valuetext', fmtClock(t) + ' / ' + fmtClock(FLYBY_MAX));
+    renderProfile();
   }
 
   function setPlayState(playing) {
@@ -3404,6 +4103,12 @@ button{font-family:inherit;}
     playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     playBtn.setAttribute('aria-label', playing ? '리플레이 일시정지' : '리플레이 재생');
     setText(playLabel, playing ? '일시정지' : (flybyState.time >= FLYBY_MAX ? '다시 보기' : '재생'));
+    if (profPlayBtn) {
+      profPlayBtn.classList.toggle('is-playing', playing);
+      profPlayBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      profPlayBtn.setAttribute('aria-label', playing ? '고도 프로필 리플레이 정지' : '고도 프로필 리플레이 재생');
+      setText(profPlayLabel, playing ? '정지' : (flybyState.time >= FLYBY_MAX ? '다시 보기' : '재생'));
+    }
   }
 
   function pauseFlyby() {
@@ -3461,22 +4166,368 @@ button{font-family:inherit;}
     renderFlyby();
   });
 
+  /* ════════════════════════════════════════════════════════════════════
+     COURSE PROFILE — 고도 곡선 위 완주자 리플레이 (플라이바이와 시점·참여자 공유)
+     ════════════════════════════════════════════════════════════════════ */
+  const profSvg = document.querySelector('.profile svg');
+  const profileLine = document.getElementById('profileLine');
+  const profileRiders = document.getElementById('profileRiders');
+  const profCursorLine = document.getElementById('profCursorLine');
+  const profPlayBtn = document.getElementById('profPlayBtn');
+  const profPlayLabel = document.getElementById('profPlayLabel');
+  const profTimeline = document.getElementById('profTimeline');
+  const profClockNow = document.getElementById('profClockNow');
+  const profSpeedBtn = document.getElementById('profSpeedBtn');
+  const profMarkers = [];
+  let profLen = 0;
+  let profScale = 1;
+  let profLeaderIdx = -1;
+
+  function measureProfile() {
+    if (!profSvg) return;
+    const rect = profSvg.getBoundingClientRect();
+    const w = rect.width > 0 ? rect.width : 320;
+    const targetR = w < 520 ? 8.4 : 10.5; /* 화면 기준 마커 반지름(px) */
+    profScale = targetR * (800 / w) / 12;
+  }
+
+  function buildProfileReplay() {
+    if (!profileLine || !profileRiders) return;
+    profLen = profileLine.getTotalLength();
+    profileRiders.replaceChildren();
+    profMarkers.length = 0;
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      const g = svgEl('g', { 'class': 'prof-rider', 'data-id': r.id });
+      const inner = svgEl('g', { 'class': 'prof-rider-inner' });
+      const halo = svgEl('circle', { 'class': 'prof-rider-halo', r: 18, fill: r.color });
+      const body = svgEl('circle', { 'class': 'prof-rider-body', r: 12, fill: r.color, stroke: '#F4F8FD', 'stroke-width': 1.5 });
+      const label = svgEl('text', { 'class': 'prof-rider-label', 'text-anchor': 'middle', dy: '0.36em', 'font-size': '11' });
+      label.textContent = r.initial;
+      inner.appendChild(halo);
+      inner.appendChild(body);
+      inner.appendChild(label);
+      inner.setAttribute('transform', 'scale(' + profScale.toFixed(3) + ')');
+      g.appendChild(inner);
+      profileRiders.appendChild(g);
+      profMarkers.push({ g: g, inner: inner });
+    });
+    if (profTimeline) {
+      profTimeline.min = '0';
+      profTimeline.max = String(FLYBY_MAX);
+      profTimeline.value = '0';
+      profTimeline.style.setProperty('--p', '0%');
+    }
+    if (profSpeedBtn) setText(profSpeedBtn, flybyState.speed + '×');
+  }
+
+  function renderProfile() {
+    if (!profileLine || !profileRiders) return;
+    const t = flybyState.time;
+    let leader = null;
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      const mk = profMarkers[i];
+      if (!mk) return;
+      const on = !!flybyState.visible[i];
+      if (!on) {
+        mk.g.style.display = 'none';
+        mk.g.classList.remove('is-leader');
+        return;
+      }
+      mk.g.style.display = '';
+      const d = riderDistance(r, t);
+      const frac = Math.min(1, Math.max(0, d / FLYBY_DATA.courseKm));
+      const pt = profileLine.getPointAtLength(profLen * frac);
+      mk.g.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
+      if (!leader || d > leader.d) leader = { i: i, d: d, x: pt.x };
+    });
+    if (leader) {
+      if (profLeaderIdx !== leader.i) {
+        profileRiders.appendChild(profMarkers[leader.i].g);
+        profLeaderIdx = leader.i;
+      }
+      profMarkers.forEach(function (mk, i) { mk.g.classList.toggle('is-leader', i === leader.i); });
+      if (profCursorLine) {
+        profCursorLine.setAttribute('x1', leader.x.toFixed(1));
+        profCursorLine.setAttribute('x2', leader.x.toFixed(1));
+        profCursorLine.setAttribute('opacity', '0.55');
+      }
+    } else {
+      profLeaderIdx = -1;
+      if (profCursorLine) profCursorLine.setAttribute('opacity', '0');
+    }
+    if (profTimeline) {
+      profTimeline.value = String(Math.floor(t));
+      profTimeline.style.setProperty('--p', (t / FLYBY_MAX * 100).toFixed(2) + '%');
+      profTimeline.setAttribute('aria-valuetext', fmtClock(t) + ' / ' + fmtClock(FLYBY_MAX));
+    }
+    if (profClockNow) setText(profClockNow, fmtClock(t));
+  }
+
+  if (profPlayBtn) {
+    profPlayBtn.addEventListener('click', function () {
+      if (flybyState.playing) {
+        pauseFlyby();
+      } else {
+        startFlyby();
+      }
+    });
+  }
+
+  if (profTimeline) {
+    profTimeline.addEventListener('input', function () {
+      const v = Number(profTimeline.value);
+      if (!isFinite(v)) return;
+      flybyState.time = Math.max(0, Math.min(FLYBY_MAX, v));
+      flybyState.lastTs = 0;
+      if (!flybyState.playing) setPlayState(false);
+      renderFlyby();
+    });
+  }
+
+  if (profSpeedBtn) {
+    profSpeedBtn.addEventListener('click', function () {
+      const speeds = FLYBY_DATA.speeds;
+      const idx = speeds.indexOf(flybyState.speed);
+      flybyState.speed = speeds[(idx + 1) % speeds.length];
+      applySpeedUI();
+    });
+  }
+
   window.addEventListener('resize', function () {
     measureMap();
     applyMapTransforms();
     renderFlyby();
+    measureProfile();
+    profMarkers.forEach(function (mk) {
+      mk.inner.setAttribute('transform', 'scale(' + profScale.toFixed(3) + ')');
+    });
+    renderProfile();
   });
+
+  /* ════════════════════════════════════════════════════════════════════
+     히어로 우측 — 직전 대회 포디엄 (최신 완료 회차 상위 3명 자동 반영)
+     ════════════════════════════════════════════════════════════════════ */
+  function buildTrophySvg() {
+    return [
+      '<svg class="pod-trophy" viewBox="0 0 80 96" aria-hidden="true" focusable="false">',
+      '<defs>',
+      '<radialGradient id="trGlow" cx="50%" cy="46%" r="55%">',
+      '<stop offset="0%" stop-color="#FFD87A" stop-opacity=".55"/>',
+      '<stop offset="55%" stop-color="#F5B73B" stop-opacity=".16"/>',
+      '<stop offset="100%" stop-color="#F5B73B" stop-opacity="0"/>',
+      '</radialGradient>',
+      '<linearGradient id="trGold" x1="0" y1="0" x2="1" y2="1">',
+      '<stop offset="0%" stop-color="#FFF3C4"/><stop offset="35%" stop-color="#FFD24D"/><stop offset="68%" stop-color="#E5A324"/><stop offset="100%" stop-color="#A86A0C"/>',
+      '</linearGradient>',
+      '<linearGradient id="trRim" x1="0" y1="0" x2="0" y2="1">',
+      '<stop offset="0%" stop-color="#FFF8DC"/><stop offset="60%" stop-color="#FFD35C"/><stop offset="100%" stop-color="#C98A17"/>',
+      '</linearGradient>',
+      '<linearGradient id="trBase" x1="0" y1="0" x2="0" y2="1">',
+      '<stop offset="0%" stop-color="#FFDE8A"/><stop offset="45%" stop-color="#E09F2A"/><stop offset="100%" stop-color="#8F5A0E"/>',
+      '</linearGradient>',
+      '<linearGradient id="trHandle" x1="0" y1="0" x2="1" y2="1">',
+      '<stop offset="0%" stop-color="#FFE8A6"/><stop offset="100%" stop-color="#B97A12"/>',
+      '</linearGradient>',
+      '</defs>',
+      '<ellipse cx="40" cy="40" rx="38" ry="42" fill="url(#trGlow)"/>',
+      '<path d="M22 19 C9 19 6 30 13 38 C16 42 20 44 24 44" fill="none" stroke="url(#trHandle)" stroke-width="4.2" stroke-linecap="round"/>',
+      '<path d="M58 19 C71 19 74 30 67 38 C64 42 60 44 56 44" fill="none" stroke="url(#trHandle)" stroke-width="4.2" stroke-linecap="round"/>',
+      '<path d="M21 13 H59 V31 C59 46 51 57 40 59 C29 57 21 46 21 31 Z" fill="url(#trGold)"/>',
+      '<path d="M26 18 C26 31 30 43 37 51" fill="none" stroke="#FFF8E1" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>',
+      '<path d="M54 18 C54 32 50 45 43 52" fill="none" stroke="#7A4A06" stroke-width="2" stroke-linecap="round" opacity=".28"/>',
+      '<path d="M40 28.5 L41.9 33.2 L47 33.6 L43.1 36.9 L44.3 41.9 L40 39.2 L35.7 41.9 L36.9 36.9 L33 33.6 L38.1 33.2 Z" fill="#8F5A0E" opacity=".55"/>',
+      '<rect x="18.5" y="10.5" width="43" height="6" rx="3" fill="url(#trRim)"/>',
+      '<rect x="37" y="58" width="6" height="9" fill="url(#trBase)"/>',
+      '<ellipse cx="40" cy="58.5" rx="11" ry="3.2" fill="url(#trRim)"/>',
+      '<ellipse cx="40" cy="67" rx="8.5" ry="2.6" fill="url(#trRim)"/>',
+      '<path d="M29 68.5 H51 L56 76 H24 Z" fill="url(#trBase)"/>',
+      '<rect x="17" y="76" width="46" height="9" rx="3.2" fill="url(#trBase)"/>',
+      '<rect x="17" y="76" width="46" height="3" rx="1.5" fill="#FFF0BE" opacity=".55"/>',
+      '<path d="M64 12 l1.6 4.2 4.2 1.6 -4.2 1.6 -1.6 4.2 -1.6 -4.2 -4.2 -1.6 4.2 -1.6 z" fill="#FFF3C4" opacity=".9"/>',
+      '<path d="M15 8 l1 2.6 2.6 1 -2.6 1 -1 2.6 -1 -2.6 -2.6 -1 2.6 -1 z" fill="#FFE9A8" opacity=".7"/>',
+      '</svg>'
+    ].join('');
+  }
+
+  function renderPodium() {
+    const stage = document.getElementById('podiumStage');
+    const card = document.getElementById('podiumCard');
+    const sample = document.getElementById('podSample');
+    if (!stage) return;
+    const done = RACE_DATA.filter(function (r) {
+      return r && r.status === 'done' && r.results && r.results.length >= 3;
+    });
+    const latest = done.length ? done[done.length - 1] : null;
+    if (!latest) {
+      if (card) card.style.display = 'none';
+      return;
+    }
+    const ranked = latest.results.slice().sort(function (a, b) { return a.rank - b.rank; }).slice(0, 3);
+    const order = [ranked[1], ranked[0], ranked[2]]; /* 시상대 배치: 2위 - 1위 - 3위 */
+    stage.replaceChildren();
+    order.forEach(function (res) {
+      if (!res) return;
+      const rank = res.rank;
+      const col = el('div', 'pod-col pod-' + rank);
+      col.setAttribute('role', 'listitem');
+      col.setAttribute('aria-label', rank + '위 ' + res.name + ', ' + res.time + ', ' + res.powerW + '와트');
+      if (rank === 1) {
+        const tw = el('div', 'pod-trophy-wrap');
+        tw.innerHTML = buildTrophySvg();
+        col.appendChild(tw);
+      }
+      const info = el('div', 'pod-info');
+      const nameRow = el('div', 'pod-name-row');
+      const medal = el('span', 'pod-medal pod-medal-' + rank, String(rank));
+      medal.setAttribute('aria-hidden', 'true');
+      nameRow.appendChild(medal);
+      nameRow.appendChild(el('strong', 'pod-name', res.name));
+      info.appendChild(nameRow);
+      info.appendChild(el('span', 'pod-time', res.time));
+      info.appendChild(el('span', 'pod-power', res.powerW + 'W · ' + res.wkg.toFixed(1) + ' W/kg'));
+      col.appendChild(info);
+
+      const step = el('div', 'pod-step pod-step-' + rank);
+      step.appendChild(el('span', 'pod-step-num', String(rank)));
+      step.appendChild(el('span', 'pod-step-label', rank === 1 ? 'WINNER' : (rank === 2 ? '2ND' : '3RD')));
+      col.appendChild(step);
+      stage.appendChild(col);
+    });
+    if (sample) sample.style.display = latest.isExample ? '' : 'none';
+    if (card) card.setAttribute('aria-label', '직전 대회 포디엄' + (latest.isExample ? ' (예시)' : ''));
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     배경 눈 내리는 애니메이션 — 가벼운 2D 캔버스, 콘텐츠 뒤에서 은은하게
+     ════════════════════════════════════════════════════════════════════ */
+  function initSnowfall() {
+    const canvas = document.getElementById('snowCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { canvas.hidden = true; return; }
+    const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    let W = 0, H = 0, dpr = 1, flakes = [], raf = 0, lastTs = 0, active = false;
+
+    function rand(min, max) { return min + Math.random() * (max - min); }
+    function flakeCount() {
+      const w = window.innerWidth || document.documentElement.clientWidth || 390;
+      if (w < 640) return 40;   /* 모바일 35~45개 */
+      if (w < 1000) return 58;
+      return 72;                 /* 데스크톱 60~80개 */
+    }
+    function newFlake(spawnTop) {
+      const r = rand(0.5, 1.75); /* 지름 1~3.5px */
+      return {
+        x: rand(0, W),
+        y: spawnTop ? -rand(4, 24) : rand(0, H),
+        r: r,
+        alpha: rand(0.18, 0.55),
+        vy: rand(13, 30) + r * 4,  /* 천천히 아래로 */
+        vx: rand(5, 15),           /* 살짝 오른쪽 대각선 */
+        sway: rand(4, 13),         /* 살랑이는 좌우 폭 */
+        phase: rand(0, Math.PI * 2),
+        omega: rand(0.35, 0.85)
+      };
+    }
+    function resize() {
+      W = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 390);
+      H = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 800);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const want = flakeCount();
+      while (flakes.length > want) flakes.pop();
+      while (flakes.length < want) flakes.push(newFlake(false));
+      flakes.forEach(function (f) {
+        if (f.x > W + 20) f.x = rand(0, W);
+        if (f.y > H + 20) f.y = rand(0, H);
+      });
+    }
+    function draw(ts) {
+      if (!active) return;
+      if (!lastTs) lastTs = ts;
+      const elapsed = ts - lastTs;
+      if (elapsed < 33) { /* 약 30fps로 제한 — 폰 배터리 절약 */
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      const dt = Math.min(0.08, elapsed / 1000);
+      lastTs = ts;
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += f.omega * dt;
+        f.x += (f.vx + Math.cos(f.phase) * f.sway * 0.35) * dt;
+        f.y += f.vy * dt;
+        if (f.y - f.r > H) {
+          flakes[i] = newFlake(true);
+          continue;
+        }
+        if (f.x - f.sway > W) f.x = -f.sway - rand(0, 20);
+        else if (f.x + f.sway < -4) f.x = W + f.sway + rand(0, 20);
+        const dx = f.x + Math.sin(f.phase) * f.sway;
+        ctx.beginPath();
+        ctx.arc(dx, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(226,238,250,' + f.alpha.toFixed(3) + ')';
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    function stop() {
+      active = false;
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0; lastTs = 0;
+      ctx.clearRect(0, 0, W, H);
+    }
+    function start() {
+      if (active) return;
+      if (reduceQuery && reduceQuery.matches) return;
+      active = true;
+      lastTs = 0;
+      raf = requestAnimationFrame(draw);
+    }
+    function syncMotionPreference() {
+      if (reduceQuery && reduceQuery.matches) {
+        stop();
+        canvas.hidden = true;
+      } else {
+        canvas.hidden = false;
+        resize();
+        start();
+      }
+    }
+    let resizeTimer = 0;
+    window.addEventListener('resize', function () {
+      if (!active) return;
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 120);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop();
+      else if (!(reduceQuery && reduceQuery.matches)) start();
+    });
+    if (reduceQuery) {
+      if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', syncMotionPreference);
+      else if (reduceQuery.addListener) reduceQuery.addListener(syncMotionPreference);
+    }
+    syncMotionPreference();
+  }
 
   /* ════════════════════════════════════════════════════════════════════
      초기화
      ════════════════════════════════════════════════════════════════════ */
   renderRoundChips();
   renderBoard(RACE_DATA[roundState.index]);
+  renderPodium();
   buildAnimalGuide();
   renderSeason();
+  initSnowfall();
 
   buildMapStatics();
   buildFlybyDom();
+  measureProfile();
+  buildProfileReplay();
   measureMap();
   applyMapTransforms();
   renderFlyby();
