@@ -430,7 +430,7 @@ button{font-family:inherit;}
   align-items:center;
   justify-content:space-between;
   gap:8px 12px;
-  margin-bottom:14px;
+  margin-bottom:12px;
 }
 .eyebrow{
   margin:0 0 3px;
@@ -454,68 +454,6 @@ button{font-family:inherit;}
 }
 .race-title .dot{color:var(--gold); margin:0 2px;}
 .race-title .event{color:var(--cyan-l);}
-.facts{
-  display:grid;
-  grid-template-columns:minmax(0,1.17fr) minmax(0,.83fr) minmax(0,1.3fr);
-  gap:0;
-  margin:0 0 10px;
-  border-radius:12px;
-  border:1px solid rgba(94,128,170,.26);
-  background:linear-gradient(180deg, rgba(24,37,54,.62), rgba(14,23,36,.68));
-  overflow:hidden;
-}
-.fact{
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  gap:1px;
-  min-width:0;
-  padding:7px 6px;
-  border-left:1px solid rgba(94,128,170,.2);
-  line-height:1.25;
-}
-.fact:first-child{border-left:0;}
-.fact-k{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  font-size:11px;
-  font-weight:700;
-  color:var(--gray);
-  letter-spacing:.02em;
-  white-space:nowrap;
-}
-.fact-k::before{
-  content:"";
-  flex:none;
-  width:2.5px;
-  height:10px;
-  border-radius:2px;
-  background:var(--gold);
-}
-.fact-v{
-  font-size:12.5px;
-  font-weight:800;
-  color:var(--ink);
-  letter-spacing:-.02em;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  line-height:1.3;
-}
-.fact-v small{
-  font-size:.92em;
-  font-weight:700;
-  color:var(--cyan-l);
-}
-.fact-s{
-  font-size:12px;
-  font-weight:600;
-  color:var(--cyan-l);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
 
 /* ── 고도 프로필 ──────────────────────────────────────────────────────── */
 .profile{
@@ -761,6 +699,63 @@ button{font-family:inherit;}
   color:var(--cyan-l);
   line-height:1.5;
 }
+
+/* ── 성별·연령대 카테고리 필터 칩 ──────────────────────────────────────── */
+.cat-filter{margin:0 0 12px;}
+.cat-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  min-width:0;
+}
+.cat-chip{
+  appearance:none;
+  -webkit-appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:8px 13px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(14,22,34,.78);
+  color:var(--ink-2);
+  font-size:14.5px;
+  font-weight:800;
+  letter-spacing:.01em;
+  line-height:1.2;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:border-color .2s, background .2s, color .2s, transform .12s, box-shadow .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.cat-chip:active{transform:scale(.97);}
+.cat-chip:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.cat-chip.is-active{
+  border-color:rgba(56,189,248,.8);
+  background:linear-gradient(180deg, rgba(56,189,248,.26), rgba(56,189,248,.08));
+  color:#EAF8FF;
+  box-shadow:inset 0 1px 0 rgba(190,232,255,.3), 0 4px 16px rgba(56,189,248,.16);
+}
+.cat-note{
+  margin:7px 3px 0;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.45;
+  color:var(--muted);
+}
+.cat-empty{
+  margin:12px 4px 6px;
+  padding:16px 14px;
+  border-radius:14px;
+  border:1px dashed rgba(94,128,170,.4);
+  background:rgba(12,19,30,.5);
+  font-size:14.5px;
+  font-weight:700;
+  line-height:1.5;
+  color:var(--gray);
+  text-align:center;
+}
 .kpi-head{
   display:flex;
   align-items:center;
@@ -879,6 +874,14 @@ button{font-family:inherit;}
   color:var(--muted);
   line-height:1.45;
 }
+.board-filter-note{
+  margin:6px 4px 0;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.45;
+  color:var(--cyan-l);
+}
+.board-filter-note[hidden]{display:none;}
 .board-table{margin-top:8px;}
 .row{
   display:grid;
@@ -923,6 +926,7 @@ button{font-family:inherit;}
   letter-spacing:.03em;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
+  white-space:nowrap;
 }
 .cell-power{
   grid-area:power;
@@ -1149,6 +1153,30 @@ button{font-family:inherit;}
   font-size:11.5px;
   font-weight:700;
   color:var(--gray);
+}
+.rank-badge.is-cat{
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  min-width:48px;
+  padding:4px 5px 5px;
+}
+.rank-badge .rank-cat{
+  font-family:var(--font-body);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:-.04em;
+  line-height:1.1;
+  color:var(--cyan-l);
+  white-space:nowrap;
+}
+.rank-badge .rank-num{
+  display:inline-flex;
+  align-items:baseline;
+  gap:1px;
+  font-family:var(--font-display);
+  font-weight:700;
+  line-height:1;
 }
 .row.is-first{
   border-color:rgba(245,183,59,.55);
@@ -1959,6 +1987,9 @@ button{font-family:inherit;}
   -webkit-tap-highlight-color:transparent;
   transition:background .18s ease;
 }
+.season-row.is-filtered .rider-toggle{
+  grid-template-columns:auto minmax(0,1fr) auto 22px;
+}
 .rider-toggle:hover{background:rgba(125,165,210,.05);}
 .rider-toggle:active{background:rgba(125,165,210,.09);}
 .rider-toggle:focus-visible{outline:2px solid var(--cyan-l); outline-offset:-3px; border-radius:18px;}
@@ -1976,6 +2007,43 @@ button{font-family:inherit;}
 }
 .sr-rank b{font-size:23px; font-weight:700; letter-spacing:.01em;}
 .sr-rank small{font-family:var(--font-body); font-size:11.5px; font-weight:700; color:var(--gray);}
+.sr-rank.is-cat{
+  flex-direction:column;
+  align-items:center;
+  gap:1px;
+  padding:4px 7px 5px;
+  border-radius:11px;
+  border:1px solid rgba(56,189,248,.45);
+  background:rgba(56,189,248,.09);
+}
+.sr-rank.is-cat .sr-rank-cat{
+  font-family:var(--font-body);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:-.03em;
+  color:var(--cyan-l);
+  white-space:nowrap;
+}
+.sr-rank.is-cat .sr-rank-num{
+  display:inline-flex;
+  align-items:baseline;
+  gap:1px;
+}
+.sr-allrank{
+  display:inline-block;
+  margin-left:6px;
+  padding:1px 7px;
+  border-radius:999px;
+  border:1px solid rgba(94,128,170,.45);
+  background:rgba(255,255,255,.04);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.01em;
+  color:var(--gray);
+  line-height:1.5;
+  vertical-align:2px;
+  white-space:nowrap;
+}
 .sr-name{
   grid-area:name;
   min-width:0;
@@ -2410,6 +2478,10 @@ button{font-family:inherit;}
     min-height:62px;
   }
   .sr-name{font-size:19px; max-width:190px;}
+  .season-row.is-filtered .rider-toggle{
+    grid-template-columns:auto auto auto minmax(0,1fr) auto 22px;
+  }
+  .season-row.is-filtered .sr-name{max-width:280px;}
   .sr-name .team{font-size:14px;}
   .sr-animal{
     justify-self:start;
@@ -2445,9 +2517,6 @@ button{font-family:inherit;}
 
 /* ── 넓은 화면 ────────────────────────────────────────────────────────── */
 @media (min-width:640px){
-  .fact{padding:8px 12px;}
-  .fact-k{font-size:12px;}
-  .fact-v{font-size:15px;}
   .animal-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
   .prof-controls{
     grid-template-columns:auto minmax(0,1fr) auto auto;
@@ -2466,8 +2535,6 @@ button{font-family:inherit;}
   .speed-btn{flex:1 1 0; min-width:0; padding:0 4px;}
 }
 @media (max-width:380px){
-  .fact{padding:7px 5px;}
-  .fact-v{font-size:11.5px;}
 }
 @media (min-width:780px){
   .page{padding:28px 28px calc(36px + env(safe-area-inset-bottom));}
@@ -2524,6 +2591,11 @@ button{font-family:inherit;}
     letter-spacing:.03em;
     color:var(--muted);
   }
+  .board-table.is-cat .row-head,
+  .board-table.is-cat .row{
+    grid-template-columns:122px minmax(0,1.4fr) 150px 120px 130px 130px;
+  }
+  .board-table.is-cat .row-head span:first-child{white-space:nowrap;}
   .row-head span:last-child{text-align:right;}
   .row{
     grid-template-columns:86px minmax(0,1.4fr) 150px 120px 130px 130px;
@@ -2623,21 +2695,6 @@ button{font-family:inherit;}
         </div>
       </div>
 
-      <div class="facts" aria-label="레이스 요약">
-        <div class="fact">
-          <span class="fact-k">코스 · France</span>
-          <strong class="fact-v">Tour de Corse</strong>
-        </div>
-        <div class="fact">
-          <span class="fact-k">예상 시간</span>
-          <strong class="fact-v">약 45~55분</strong>
-        </div>
-        <div class="fact">
-          <span class="fact-k">참가 조건</span>
-          <strong class="fact-v">무료 OK · 자택 로라</strong>
-        </div>
-      </div>
-
       <figure class="profile" aria-label="Tour de Corse 2바퀴 코스 고도 프로필. 전체 31.1킬로미터, 획득 고도 280미터.">
         <figcaption class="profile-cap">
           <span><b>COURSE PROFILE</b> Tour de Corse</span>
@@ -2698,6 +2755,11 @@ button{font-family:inherit;}
     <section id="panel-records" class="tab-panel" role="tabpanel" aria-labelledby="tab-records">
       <div class="round-bar" id="roundBar" role="group" aria-label="회차 선택"></div>
 
+      <div class="cat-filter" role="group" aria-label="회차별 기록 카테고리 필터">
+        <div class="cat-bar" id="recordCatBar"></div>
+        <p class="cat-note">오픈 30대 이하 · 마스터 40대 · 그랜드마스터 50대 이상 · 우먼스 여성</p>
+      </div>
+
       <div class="kpi-head">
         <h3>회차 요약</h3>
         <span class="pill-sample small">예시 수치</span>
@@ -2728,10 +2790,11 @@ button{font-family:inherit;}
         </div>
         <p class="board-round" id="boardRound"></p>
         <p class="board-legend">표시: 완주 시간 · 평균 파워 · W/kg · 전체 순위 · 훈련&nbsp;동물</p>
+        <p class="board-filter-note" id="boardFilterNote" hidden></p>
 
         <div class="board-table">
           <div class="row row-head" aria-hidden="true">
-            <span>RCS 순위</span>
+            <span id="colRankHead">RCS 순위</span>
             <span>라이더</span>
             <span>완주 시간</span>
             <span>평균 파워</span>
@@ -2892,6 +2955,11 @@ button{font-family:inherit;}
         <p id="seasonMeta" class="season-meta"></p>
       </div>
 
+      <div class="cat-filter" role="group" aria-label="겨울 시즌 누적 카테고리 필터">
+        <div class="cat-bar" id="seasonCatBar"></div>
+        <p class="cat-note">오픈 30대 이하 · 마스터 40대 · 그랜드마스터 50대 이상 · 우먼스 여성</p>
+      </div>
+
       <p class="season-hint">※ 회원 줄을 누르면 그 회원의 세부 기록이 펼쳐집니다.</p>
       <div id="seasonRiders" class="season-list" role="list" aria-label="회원별 겨울 시즌 누적 기록"></div>
       <p id="seasonScale" class="season-scale"></p>
@@ -2935,6 +3003,24 @@ button{font-family:inherit;}
   const ANIMALS_MAIN = ['turtle', 'cow', 'camel', 'pig', 'boar', 'horse', 'wolf', 'cheetah', 'tiger', 'lion'];
   const ANIMALS_EXTRA = ['elephant', 'dog', 'deer', 'duck'];
 
+  /* 성별·연령대 카테고리 — 순위는 전체 순위를 그대로 두고, 고른 카테고리 안에서도 따로 보여 줍니다.
+     · 라이더마다 category 값 하나를 붙입니다 (RACE_DATA.results[].category, SEASON_DATA.riders[].category). */
+  const CATEGORIES = [
+    { id: 'all',         label: '전체',         desc: '전체 순위' },
+    { id: 'open',        label: '오픈',         desc: '30대 이하' },
+    { id: 'master',      label: '마스터',       desc: '40대' },
+    { id: 'grandmaster', label: '그랜드마스터', desc: '50대 이상' },
+    { id: 'womens',      label: '우먼스',       desc: '여성' }
+  ];
+  const catState = { records: 'all', season: 'all' };
+
+  function categoryById(id) {
+    for (let i = 0; i < CATEGORIES.length; i++) {
+      if (CATEGORIES[i].id === id) return CATEGORIES[i];
+    }
+    return CATEGORIES[0];
+  }
+
   /* 회차별 기록 (예시) */
   const RACE_DATA = [
     {
@@ -2945,10 +3031,10 @@ button{font-family:inherit;}
       distanceKm: 31.1,
       elevationM: 280,
       results: [
-        { rank: 1, name: '홍OO', team: '[RCS]', time: '45:42', powerW: 248, wkg: 4.0, overall: 14, animal: 'lion', animalNote: '막판 스퍼트로 선두 지켜' },
-        { rank: 2, name: '한OO', team: '[RCS]', time: '47:18', powerW: 231, wkg: 3.8, overall: 22, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
-        { rank: 3, name: '전OO', team: '[RCS]', time: '49:05', powerW: 215, wkg: 3.5, overall: 31, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
-        { rank: 4, name: '노OO', team: '[RCS]', time: '52:30', powerW: 190, wkg: 3.1, overall: 44, animal: 'cheetah', animalNote: '꾸준한 페이스 속 고강도 구간 돌파' }
+        { rank: 1, name: '홍OO', team: '[RCS]', category: 'grandmaster', time: '45:42', powerW: 248, wkg: 4.0, overall: 14, animal: 'lion', animalNote: '막판 스퍼트로 선두 지켜' },
+        { rank: 2, name: '한OO', team: '[RCS]', category: 'master', time: '47:18', powerW: 231, wkg: 3.8, overall: 22, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
+        { rank: 3, name: '전OO', team: '[RCS]', category: 'open', time: '49:05', powerW: 215, wkg: 3.5, overall: 31, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
+        { rank: 4, name: '노OO', team: '[RCS]', category: 'womens', time: '52:30', powerW: 190, wkg: 3.1, overall: 44, animal: 'cheetah', animalNote: '꾸준한 페이스 속 고강도 구간 돌파' }
       ]
     },
     {
@@ -2972,7 +3058,7 @@ button{font-family:inherit;}
     wkgMax: 5.0,
     riders: [
       {
-        name: '홍OO', team: '[RCS]',
+        name: '홍OO', team: '[RCS]', category: 'grandmaster',
         rounds: [
           { time: '45:42', powerW: 248, wkg: 4.0, animal: 'lion', memo: '막판 스퍼트로 선두를 지켰어요' },
           { time: '46:09', powerW: 252, wkg: 4.1, animal: 'lion', memo: '마지막 한 방, 스프린트로 다시 1위' },
@@ -2983,7 +3069,7 @@ button{font-family:inherit;}
         ]
       },
       {
-        name: '한OO', team: '[RCS]',
+        name: '한OO', team: '[RCS]', category: 'master',
         rounds: [
           { time: '47:18', powerW: 231, wkg: 3.8, animal: 'boar', memo: '업힐에서 스위트스팟 페이스로 추월' },
           { time: '46:50', powerW: 237, wkg: 3.8, animal: 'boar', memo: '업힐에서 같은 페이스로 다시 추월' },
@@ -2994,7 +3080,7 @@ button{font-family:inherit;}
         ]
       },
       {
-        name: '전OO', team: '[RCS]',
+        name: '전OO', team: '[RCS]', category: 'open',
         rounds: [
           { time: '49:05', powerW: 215, wkg: 3.5, animal: 'cheetah', memo: '초반 고강도 인터벌로 치고 나가' },
           { time: '49:50', powerW: 216, wkg: 3.5, animal: 'cheetah', memo: '또 한 번 인터벌로 초반 선두를 잡았어요' },
@@ -3005,7 +3091,7 @@ button{font-family:inherit;}
         ]
       },
       {
-        name: '노OO', team: '[RCS]',
+        name: '노OO', team: '[RCS]', category: 'womens',
         rounds: [
           { time: '52:30', powerW: 190, wkg: 3.1, animal: 'cheetah', memo: '꾸준한 페이스 속 고강도 구간을 돌파했어요' },
           { time: '52:05', powerW: 192, wkg: 3.1, animal: 'cheetah', memo: '중반 고강도 인터벌로 잠시 치고 나갔어요' },
@@ -3148,6 +3234,36 @@ button{font-family:inherit;}
   const kpiDistance = document.getElementById('kpiDistance');
   const kpiElevation = document.getElementById('kpiElevation');
   const roundState = { index: 0 };
+  const recordCatBar = document.getElementById('recordCatBar');
+  const boardFilterNote = document.getElementById('boardFilterNote');
+  const colRankHead = document.getElementById('colRankHead');
+  const boardTable = document.querySelector('#panel-records .board-table');
+
+  /* 카테고리 칩 바 — 한 번 만들고, 누른 칩의 상태만 바꿔 끼워 준다 */
+  function buildCatBar(container, scope, onChange) {
+    if (!container) return;
+    container.replaceChildren();
+    CATEGORIES.forEach(function (cat) {
+      const btn = el('button', 'cat-chip');
+      btn.type = 'button';
+      btn.dataset.cat = cat.id;
+      btn.textContent = cat.label;
+      if (cat.desc) btn.title = cat.label + ' · ' + cat.desc;
+      btn.setAttribute('aria-pressed', catState[scope] === cat.id ? 'true' : 'false');
+      if (catState[scope] === cat.id) btn.classList.add('is-active');
+      btn.addEventListener('click', function () {
+        if (catState[scope] === cat.id) return;
+        catState[scope] = cat.id;
+        Array.prototype.forEach.call(container.children, function (c) {
+          const on = c.dataset.cat === cat.id;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        onChange(cat.id);
+      });
+      container.appendChild(btn);
+    });
+  }
 
   function renderRoundChips() {
     roundBar.replaceChildren();
@@ -3197,13 +3313,23 @@ button{font-family:inherit;}
     return badge;
   }
 
-  function buildBoardRow(res) {
-    const row = el('div', 'row' + (res.rank === 1 ? ' is-first' : ''));
+  function buildBoardRow(res, groupInfo) {
+    const shownRank = groupInfo ? groupInfo.rank : res.rank;
+    const row = el('div', 'row' + (shownRank === 1 ? ' is-first' : ''));
 
     const rankCell = el('div', 'cell cell-rank');
-    const badge = el('span', 'rank-badge');
-    badge.appendChild(el('b', null, String(res.rank)));
-    badge.appendChild(el('small', null, '위'));
+    const badge = el('span', 'rank-badge' + (groupInfo ? ' is-cat' : ''));
+    if (groupInfo) {
+      badge.appendChild(el('small', 'rank-cat', groupInfo.label));
+      const num = el('span', 'rank-num');
+      num.appendChild(el('b', null, String(groupInfo.rank)));
+      num.appendChild(el('small', null, '위'));
+      badge.appendChild(num);
+      badge.setAttribute('aria-label', groupInfo.label + ' ' + groupInfo.rank + '위, 전체 ' + res.overall + '위');
+    } else {
+      badge.appendChild(el('b', null, String(res.rank)));
+      badge.appendChild(el('small', null, '위'));
+    }
     rankCell.appendChild(badge);
 
     const nameCell = el('div', 'cell cell-name');
@@ -3288,10 +3414,26 @@ button{font-family:inherit;}
     boardRound.appendChild(label);
     if (race.isExample) boardRound.appendChild(el('span', 'round-tag', '예시'));
 
-    const results = race.results || [];
+    /* 정렬은 언제나 공식 RCS 순위(res.rank) 기준 — 카테고리 필터는 보여 주는 줄만 추린다 */
+    const results = (race.results || []).slice().sort(function (a, b) { return a.rank - b.rank; });
     setText(kpiRiders, String(results.length));
     setText(kpiDistance, String(race.distanceKm));
     setText(kpiElevation, String(race.elevationM));
+
+    const cat = categoryById(catState.records);
+    const filtered = cat.id === 'all' ? results : results.filter(function (res) { return res.category === cat.id; });
+    setText(colRankHead, cat.id === 'all' ? 'RCS 순위' : cat.label + ' 순위');
+    if (boardTable) boardTable.classList.toggle('is-cat', cat.id !== 'all');
+
+    if (boardFilterNote) {
+      if (cat.id === 'all' || !results.length) {
+        boardFilterNote.hidden = true;
+        setText(boardFilterNote, '');
+      } else {
+        boardFilterNote.hidden = false;
+        setText(boardFilterNote, cat.label + ' 카테고리 ' + filtered.length + '명 · 전체 순위는 그대로 표시됩니다');
+      }
+    }
 
     if (!results.length) {
       const empty = el('p', 'board-note', '아직 기록이 없습니다. 레이스가 끝나면 이곳에 완주자 전원의 기록이 채워집니다.');
@@ -3299,7 +3441,13 @@ button{font-family:inherit;}
       boardRows.appendChild(empty);
       return;
     }
-    results.forEach(function (res) { boardRows.appendChild(buildBoardRow(res)); });
+    if (!filtered.length) {
+      boardRows.appendChild(el('p', 'cat-empty', '아직 해당 카테고리 기록이 없어요' + (race.isExample ? ' (예시 화면)' : '')));
+      return;
+    }
+    filtered.forEach(function (res, i) {
+      boardRows.appendChild(buildBoardRow(res, cat.id === 'all' ? null : { label: cat.label, rank: i + 1 }));
+    });
   }
 
   /* ════════════════════════════════════════════════════════════════════
@@ -3309,6 +3457,7 @@ button{font-family:inherit;}
   const seasonMeta = document.getElementById('seasonMeta');
   const seasonScale = document.getElementById('seasonScale');
   const seasonRiders = document.getElementById('seasonRiders');
+  const seasonCatBar = document.getElementById('seasonCatBar');
   const seasonRows = [];
   const seasonOpen = { index: -1 };
 
@@ -3341,7 +3490,7 @@ button{font-family:inherit;}
       return animals[b] - animals[a];
     });
     return {
-      name: rider.name, team: rider.team, rounds: rounds,
+      name: rider.name, team: rider.team, category: rider.category, rounds: rounds,
       finished: finished,
       distanceKm: finished * SEASON_DATA.courseKm,
       elevationM: finished * SEASON_DATA.courseElevM,
@@ -3353,12 +3502,16 @@ button{font-family:inherit;}
     };
   }
 
-  /* 순서: 완주 횟수 많은 순 → 누적 거리 많은 순 → 평균 W/kg 높은 순 */
+  /* 순서: 완주 횟수 많은 순 → 누적 거리 많은 순 → 평균 W/kg 높은 순
+     seasonRank = 공식 전체 순위 (카테고리 필터를 켜도 그대로 유지) */
   function getSeasonStats() {
     return SEASON_DATA.riders.map(buildSeasonStats).sort(function (a, b) {
       if (b.finished !== a.finished) return b.finished - a.finished;
       if (Math.abs(b.distanceKm - a.distanceKm) > 1e-9) return b.distanceKm - a.distanceKm;
       return b.avgWkg - a.avgWkg;
+    }).map(function (st, i) {
+      st.seasonRank = i + 1;
+      return st;
     });
   }
 
@@ -3431,9 +3584,9 @@ button{font-family:inherit;}
     seasonOpen.index = -1;
   }
 
-  function buildSeasonRow(st, idx) {
+  function buildSeasonRow(st, idx, groupInfo) {
     const planned = SEASON_DATA.plannedRounds;
-    const row = el('article', 'card season-row');
+    const row = el('article', 'card season-row' + (groupInfo ? ' is-filtered' : ''));
     row.setAttribute('role', 'listitem');
 
     const btn = el('button', 'rider-toggle');
@@ -3442,14 +3595,23 @@ button{font-family:inherit;}
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-controls', 'seasonPanel-' + idx);
 
-    const rank = el('span', 'sr-rank');
-    rank.appendChild(el('b', null, String(idx + 1)));
-    rank.appendChild(el('small', null, '위'));
+    const rank = el('span', 'sr-rank' + (groupInfo ? ' is-cat' : ''));
+    if (groupInfo) {
+      rank.appendChild(el('small', 'sr-rank-cat', groupInfo.label));
+      const num = el('span', 'sr-rank-num');
+      num.appendChild(el('b', null, String(groupInfo.rank)));
+      num.appendChild(el('small', null, '위'));
+      rank.appendChild(num);
+    } else {
+      rank.appendChild(el('b', null, String(st.seasonRank)));
+      rank.appendChild(el('small', null, '위'));
+    }
     btn.appendChild(rank);
 
     const name = el('span', 'sr-name');
     name.appendChild(document.createTextNode(st.name + ' '));
     name.appendChild(el('span', 'team', st.team));
+    if (groupInfo) name.appendChild(el('span', 'sr-allrank', '전체 ' + st.seasonRank + '위'));
     btn.appendChild(name);
 
     if (st.topAnimal && ANIMALS[st.topAnimal]) {
@@ -3615,10 +3777,18 @@ button{font-family:inherit;}
     seasonRiders.replaceChildren();
     seasonRows.length = 0;
     seasonOpen.index = -1;
-    const stats = getSeasonStats();
-    renderSeasonKpis(stats);
+    const allStats = getSeasonStats();
+    renderSeasonKpis(allStats);
+    const cat = categoryById(catState.season);
+    const stats = cat.id === 'all' ? allStats : allStats.filter(function (st) { return st.category === cat.id; });
+    if (!stats.length) {
+      const empty = el('p', 'cat-empty', '아직 해당 카테고리 기록이 없어요 (예시 화면)');
+      empty.setAttribute('role', 'listitem');
+      seasonRiders.appendChild(empty);
+      return;
+    }
     stats.forEach(function (st, idx) {
-      const ref = buildSeasonRow(st, idx);
+      const ref = buildSeasonRow(st, idx, cat.id === 'all' ? null : { label: cat.label, rank: idx + 1 });
       seasonRows.push(ref);
       seasonRiders.appendChild(ref.row);
     });
@@ -4398,7 +4568,10 @@ button{font-family:inherit;}
   }
 
   /* ════════════════════════════════════════════════════════════════════
-     배경 눈 내리는 애니메이션 — 가벼운 2D 캔버스, 콘텐츠 뒤에서 은은하게
+     배경 눈꽃 결정 애니메이션 — 6각 눈꽃 결정, 콘텐츠 뒤에서 반짝이게
+     · 작은 반짝임(4~7px) / 중간 결정(8~13px) / 큰 크리스탈(14~20px, 적은 수)
+     · 느린 회전 + 사인파 살랑임 + 주기적 반짝임(twinkle)
+     · 결정 모양은 스프라이트로 한 번 그려 두고 매 프레임 회전·투명도만 바꾼다
      ════════════════════════════════════════════════════════════════════ */
   function initSnowfall() {
     const canvas = document.getElementById('snowCanvas');
@@ -4406,44 +4579,279 @@ button{font-family:inherit;}
     const ctx = canvas.getContext('2d');
     if (!ctx) { canvas.hidden = true; return; }
     const reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-    let W = 0, H = 0, dpr = 1, flakes = [], raf = 0, lastTs = 0, active = false;
+    const TAU = Math.PI * 2;
+    let W = 0, H = 0, dpr = 1, flakes = [], raf = 0, lastTs = 0, active = false, glint = null;
 
     function rand(min, max) { return min + Math.random() * (max - min); }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    /* 화면 폭에 맞춘 개수 — 결정 하나하나가 보이게 적게 (모바일 22~28, 데스크톱 36~44) */
     function flakeCount() {
       const w = window.innerWidth || document.documentElement.clientWidth || 390;
-      if (w < 640) return 40;   /* 모바일 35~45개 */
-      if (w < 1000) return 58;
-      return 72;                 /* 데스크톱 60~80개 */
+      if (w < 640) return 26;
+      if (w < 1000) return 34;
+      return 40;
     }
-    function newFlake(spawnTop) {
-      const r = rand(0.5, 1.75); /* 지름 1~3.5px */
-      return {
+
+    const TIERS = {
+      small:  { minR: 4,  maxR: 7,  vyMin: 20, vyMax: 34, swayMin: 5,  swayMax: 12, rotMin: 0.25, rotMax: 0.75, alphaMin: .55, alphaMax: .95, twMin: .8, twMax: 1.9, glint: 2.5, variants: ['spark'] },
+      medium: { minR: 8,  maxR: 13, vyMin: 15, vyMax: 26, swayMin: 8,  swayMax: 18, rotMin: 0.12, rotMax: 0.45, alphaMin: .5,  alphaMax: .85, twMin: .6, twMax: 1.5, glint: 1.9, variants: ['fern', 'star', 'fern'] },
+      large:  { minR: 14, maxR: 20, vyMin: 11, vyMax: 19, swayMin: 10, swayMax: 22, rotMin: 0.08, rotMax: 0.28, alphaMin: .55, alphaMax: .9,  twMin: .5, twMax: 1.2, glint: 1.5, variants: ['dendrite', 'crystal'] }
+    };
+
+    /* 아이스 화이트·연한 시안 계열 (#FFFFFF · #E8F4FF · #CBEBFF) */
+    const TINTS = [
+      { line: '#FFFFFF', halo: 'rgba(186,230,253,.42)', glow: 'rgba(125,211,252,.95)' },
+      { line: '#E8F4FF', halo: 'rgba(203,235,255,.42)', glow: 'rgba(186,230,253,.95)' },
+      { line: '#CBEBFF', halo: 'rgba(125,211,252,.38)', glow: 'rgba(125,211,252,.9)' }
+    ];
+
+    /* 큰 크리스탈은 적게: 약 13% / 중간 45% / 나머지 작은 반짝임
+       큰 것부터 뒤쪽 레이어로 — 작은 반짝임이 앞에서 빛나 보이게 */
+    function compositionFor(total) {
+      const large = Math.max(2, Math.round(total * 0.13));
+      const medium = Math.round(total * 0.45);
+      const small = Math.max(1, total - large - medium);
+      const list = [];
+      for (let i = 0; i < large; i++) list.push('large');
+      for (let i = 0; i < medium; i++) list.push('medium');
+      for (let i = 0; i < small; i++) list.push('small');
+      return list;
+    }
+
+    /* ── 결정 스프라이트 그리기 ───────────────────────────────────────── */
+    function drawBranch(g, x, len, S3) {
+      g.beginPath();
+      g.moveTo(x, 0);
+      g.lineTo(x + len * 0.5, -len * S3);
+      g.moveTo(x, 0);
+      g.lineTo(x + len * 0.5, len * S3);
+      g.stroke();
+    }
+    function drawTwigs(g, x, len, S3) {
+      const px = x + len * 0.5 * 0.56;
+      const py = len * S3 * 0.56;
+      const tl = len * 0.42;
+      g.beginPath();
+      g.moveTo(px, -py);
+      g.lineTo(px + tl, -py);
+      g.moveTo(px, py);
+      g.lineTo(px + tl, py);
+      g.stroke();
+    }
+    function drawRing(g, rad, lw, offset) {
+      g.lineWidth = lw;
+      g.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const a = offset + k * TAU / 6;
+        const x = Math.cos(a) * rad;
+        const y = Math.sin(a) * rad;
+        if (k === 0) g.moveTo(x, y);
+        else g.lineTo(x, y);
+      }
+      g.closePath();
+      g.stroke();
+    }
+
+    function drawCrystal(g, R, variant, tint, scale) {
+      const S3 = Math.sqrt(3) / 2;
+      const lw = Math.max(0.9, R * 0.105);
+      const thin = Math.max(0.55, lw * 0.56);
+      const offset = variant === 'crystal' ? Math.PI / 6 : 0;
+
+      g.save();
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.strokeStyle = tint.line;
+      g.fillStyle = tint.line;
+      g.shadowColor = tint.glow;
+      g.shadowBlur = (R * 0.42 + 1.5) * scale;
+
+      /* 중심부의 은은한 빛무리 — 겨울밤 보석처럼 */
+      const halo = g.createRadialGradient(0, 0, 0, 0, 0, R * 1.2);
+      halo.addColorStop(0, 'rgba(255,255,255,.30)');
+      halo.addColorStop(0.38, tint.halo);
+      halo.addColorStop(1, 'rgba(125,211,252,0)');
+      g.fillStyle = halo;
+      g.beginPath();
+      g.arc(0, 0, R * 1.2, 0, TAU);
+      g.fill();
+      g.fillStyle = tint.line;
+
+      for (let k = 0; k < 6; k++) {
+        g.save();
+        g.rotate(k * TAU / 6 + offset);
+        g.lineWidth = lw;
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.lineTo(R, 0);
+        g.stroke();
+
+        if (variant === 'spark') {
+          g.lineWidth = thin;
+          drawBranch(g, R * 0.58, R * 0.30, S3);
+        } else if (variant === 'fern') {
+          g.lineWidth = lw * 0.8;
+          drawBranch(g, R * 0.34, R * 0.30, S3);
+          drawBranch(g, R * 0.60, R * 0.20, S3);
+          g.lineWidth = thin;
+          drawBranch(g, R * 0.82, R * 0.11, S3);
+        } else if (variant === 'star') {
+          g.lineWidth = lw * 0.75;
+          drawBranch(g, R * 0.40, R * 0.26, S3);
+          g.lineWidth = thin;
+          drawBranch(g, R * 0.68, R * 0.14, S3);
+          g.beginPath();
+          g.moveTo(R * 0.58, 0);
+          g.lineTo(R * 0.82, -R * 0.085);
+          g.lineTo(R, 0);
+          g.lineTo(R * 0.82, R * 0.085);
+          g.closePath();
+          g.fill();
+        } else if (variant === 'dendrite') {
+          g.lineWidth = lw * 0.78;
+          drawBranch(g, R * 0.30, R * 0.34, S3);
+          drawTwigs(g, R * 0.30, R * 0.34, S3);
+          g.lineWidth = lw * 0.68;
+          drawBranch(g, R * 0.52, R * 0.26, S3);
+          drawTwigs(g, R * 0.52, R * 0.26, S3);
+          g.lineWidth = thin;
+          drawBranch(g, R * 0.70, R * 0.18, S3);
+          drawBranch(g, R * 0.84, R * 0.10, S3);
+        } else if (variant === 'crystal') {
+          g.lineWidth = lw * 0.75;
+          drawBranch(g, R * 0.42, R * 0.24, S3);
+          g.lineWidth = thin;
+          drawBranch(g, R * 0.66, R * 0.14, S3);
+          g.beginPath();
+          g.moveTo(R * 0.64, 0);
+          g.lineTo(R * 0.84, -R * 0.10);
+          g.lineTo(R, 0);
+          g.lineTo(R * 0.84, R * 0.10);
+          g.closePath();
+          g.fill();
+        }
+        g.restore();
+      }
+
+      if (variant === 'fern') drawRing(g, R * 0.24, thin, offset);
+      else if (variant === 'star') drawRing(g, R * 0.28, thin, offset);
+      else if (variant === 'dendrite') {
+        drawRing(g, R * 0.18, thin, offset);
+        drawRing(g, R * 0.46, thin * 0.85, offset);
+      } else if (variant === 'crystal') {
+        drawRing(g, R * 0.24, thin, offset);
+      }
+
+      /* 가운데 은은한 코어 글로우 */
+      g.shadowBlur = 0;
+      const core = g.createRadialGradient(0, 0, 0, 0, 0, R * 0.42);
+      core.addColorStop(0, 'rgba(255,255,255,.95)');
+      core.addColorStop(0.45, 'rgba(232,244,255,.5)');
+      core.addColorStop(1, 'rgba(232,244,255,0)');
+      g.fillStyle = core;
+      g.beginPath();
+      g.arc(0, 0, R * 0.42, 0, TAU);
+      g.fill();
+      g.restore();
+    }
+
+    function buildSprite(f) {
+      const R = f.r;
+      const half = R * 1.85 + 3;
+      const cssSize = Math.ceil(half * 2);
+      const sc = document.createElement('canvas');
+      sc.width = sc.height = Math.max(2, Math.ceil(cssSize * dpr));
+      const g = sc.getContext('2d');
+      const s = sc.width / cssSize;
+      g.setTransform(s, 0, 0, s, 0, 0);
+      g.translate(cssSize / 2, cssSize / 2);
+      drawCrystal(g, R, f.variant, f.tint, s);
+      f.sprite = sc;
+      f.half = cssSize / 2;
+      f.size = cssSize;
+    }
+
+    /* 반짝임 순간에 얹어 줄 작은 십자 별빛 스프라이트 (한 번만 그림) */
+    function buildGlintSprite() {
+      const s = 128;
+      const c = document.createElement('canvas');
+      c.width = c.height = s;
+      const g = c.getContext('2d');
+      const cx = s / 2;
+      const rg = g.createRadialGradient(cx, cx, 0, cx, cx, cx);
+      rg.addColorStop(0, 'rgba(255,255,255,1)');
+      rg.addColorStop(0.22, 'rgba(232,244,255,.8)');
+      rg.addColorStop(0.5, 'rgba(203,235,255,.22)');
+      rg.addColorStop(1, 'rgba(203,235,255,0)');
+      g.fillStyle = rg;
+      g.fillRect(0, 0, s, s);
+      g.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 2; i++) {
+        g.save();
+        g.translate(cx, cx);
+        g.rotate(i * Math.PI / 2);
+        const lg = g.createLinearGradient(-cx, 0, cx, 0);
+        lg.addColorStop(0, 'rgba(255,255,255,0)');
+        lg.addColorStop(0.5, 'rgba(255,255,255,.95)');
+        lg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = lg;
+        g.beginPath();
+        g.moveTo(-cx, 0); g.lineTo(0, -2.6); g.lineTo(cx, 0); g.lineTo(0, 2.6);
+        g.closePath();
+        g.fill();
+        g.restore();
+      }
+      return c;
+    }
+
+    function newFlake(tierName, spawnTop) {
+      const T = TIERS[tierName];
+      const f = {
+        tier: tierName,
+        r: rand(T.minR, T.maxR),
+        variant: pick(T.variants),
+        tint: pick(TINTS),
         x: rand(0, W),
-        y: spawnTop ? -rand(4, 24) : rand(0, H),
-        r: r,
-        alpha: rand(0.18, 0.55),
-        vy: rand(13, 30) + r * 4,  /* 천천히 아래로 */
-        vx: rand(5, 15),           /* 살짝 오른쪽 대각선 */
-        sway: rand(4, 13),         /* 살랑이는 좌우 폭 */
-        phase: rand(0, Math.PI * 2),
-        omega: rand(0.35, 0.85)
+        y: spawnTop ? -rand(T.maxR * 1.6, T.maxR * 4) : rand(0, H),
+        alpha: rand(T.alphaMin, T.alphaMax),
+        vy: rand(T.vyMin, T.vyMax),
+        vx: rand(3, 9),
+        sway: rand(T.swayMin, T.swayMax),
+        phase: rand(0, TAU),
+        omega: rand(0.35, 0.8),
+        rot: rand(0, TAU),
+        rotSpeed: rand(T.rotMin, T.rotMax) * (Math.random() < 0.5 ? -1 : 1),
+        twPhase: rand(0, TAU),
+        twSpeed: rand(T.twMin, T.twMax),
+        glintScale: T.glint,
+        sprite: null, half: 0, size: 0
       };
+      buildSprite(f);
+      return f;
     }
+
     function resize() {
       W = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 390);
       H = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 800);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!glint) glint = buildGlintSprite();
       const want = flakeCount();
       while (flakes.length > want) flakes.pop();
-      while (flakes.length < want) flakes.push(newFlake(false));
+      if (flakes.length < want) {
+        const comp = compositionFor(want);
+        while (flakes.length < want) flakes.push(newFlake(comp[flakes.length] || 'small', false));
+      }
       flakes.forEach(function (f) {
+        buildSprite(f);
         if (f.x > W + 20) f.x = rand(0, W);
         if (f.y > H + 20) f.y = rand(0, H);
       });
     }
+
     function draw(ts) {
       if (!active) return;
       if (!lastTs) lastTs = ts;
@@ -4458,19 +4866,36 @@ button{font-family:inherit;}
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
         f.phase += f.omega * dt;
-        f.x += (f.vx + Math.cos(f.phase) * f.sway * 0.35) * dt;
+        f.rot += f.rotSpeed * dt;
+        f.twPhase += f.twSpeed * dt;
+        f.x += f.vx * dt;
         f.y += f.vy * dt;
-        if (f.y - f.r > H) {
-          flakes[i] = newFlake(true);
+        if (f.y - f.r * 1.5 > H) {
+          flakes[i] = newFlake(f.tier, true);
           continue;
         }
-        if (f.x - f.sway > W) f.x = -f.sway - rand(0, 20);
-        else if (f.x + f.sway < -4) f.x = W + f.sway + rand(0, 20);
-        const dx = f.x + Math.sin(f.phase) * f.sway;
-        ctx.beginPath();
-        ctx.arc(dx, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(226,238,250,' + f.alpha.toFixed(3) + ')';
-        ctx.fill();
+        let dx = f.x + Math.sin(f.phase) * f.sway;
+        if (dx - f.r * 1.5 > W) { f.x = -f.r * 1.5 - rand(0, 20); dx = f.x + Math.sin(f.phase) * f.sway; }
+        else if (dx + f.r * 1.5 < 0) { f.x = W + f.r * 1.5 + rand(0, 20); dx = f.x + Math.sin(f.phase) * f.sway; }
+
+        /* 반짝임 — alpha가 천천히 오르내리고, 은은한 순간에 별빛이 톡 */
+        const tw = 0.5 + 0.5 * Math.sin(f.twPhase);
+        ctx.save();
+        ctx.translate(dx, f.y);
+        ctx.rotate(f.rot);
+        ctx.globalAlpha = Math.max(0, Math.min(1, f.alpha * (0.58 + 0.42 * tw)));
+        ctx.drawImage(f.sprite, -f.half, -f.half, f.size, f.size);
+        ctx.restore();
+
+        const pulse = tw * tw * tw * tw;
+        if (pulse > 0.22) {
+          const gs = f.r * 2 * f.glintScale;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = ((pulse - 0.22) / 0.78) * 0.65 * f.alpha;
+          ctx.drawImage(glint, dx - gs / 2, f.y - gs / 2, gs, gs);
+          ctx.restore();
+        }
       }
       raf = requestAnimationFrame(draw);
     }
@@ -4517,6 +4942,12 @@ button{font-family:inherit;}
   /* ════════════════════════════════════════════════════════════════════
      초기화
      ════════════════════════════════════════════════════════════════════ */
+  buildCatBar(recordCatBar, 'records', function () {
+    renderBoard(RACE_DATA[roundState.index]);
+  });
+  buildCatBar(seasonCatBar, 'season', function () {
+    renderSeason();
+  });
   renderRoundChips();
   renderBoard(RACE_DATA[roundState.index]);
   renderPodium();
