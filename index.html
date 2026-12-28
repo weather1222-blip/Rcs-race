@@ -527,14 +527,14 @@ button{font-family:inherit;}
 }
 
 /* ── 다음 레이스 카드 ─────────────────────────────────────────────────── */
-.race-card{padding:18px 16px 14px;}
+.race-card{padding:14px 16px 14px;}
 .race-head{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
   gap:8px 12px;
-  margin-bottom:12px;
+  margin-bottom:0;
 }
 .eyebrow{
   margin:0 0 3px;
@@ -559,162 +559,60 @@ button{font-family:inherit;}
 .race-title .dot{color:var(--gold); margin:0 2px;}
 .race-title .event{color:var(--cyan-l);}
 
-/* ── 고도 프로필 ──────────────────────────────────────────────────────── */
-.profile{
-  margin:0;
-  padding:12px 12px 8px;
-  border-radius:14px;
-  background:rgba(8,13,20,.55);
-  border:1px solid rgba(94,128,170,.2);
-}
-.profile-cap{
+/* ── 다음 레이스 슬림 요약 (3D 경기재생은 경기재생 탭에서) ───────────── */
+.race-head-main{min-width:0;}
+.race-summary{
+  margin:4px 0 0;
   display:flex;
   flex-wrap:wrap;
-  justify-content:space-between;
-  gap:4px 8px;
-  font-size:13px;
-  font-weight:700;
-  color:var(--gray);
-}
-.profile-cap b{
-  font-family:var(--font-display);
+  align-items:baseline;
+  gap:2px 9px;
   font-size:15px;
-  font-weight:700;
-  letter-spacing:.1em;
-  color:var(--gold);
-  margin-right:4px;
+  font-weight:800;
+  color:var(--ink-2);
+  line-height:1.35;
 }
-.profile-cap-right{
+.race-summary .race-summary-num{
   font-family:var(--font-display);
-  font-size:15px;
+  font-size:16px;
   font-weight:700;
-  letter-spacing:.06em;
+  letter-spacing:.05em;
   color:var(--cyan-l);
+  white-space:nowrap;
 }
-.profile svg{
-  display:block;
-  width:100%;
-  height:auto;
-  margin-top:8px;
-  padding:0 12px; /* 시작·끝 마커가 카드 안에 들어오도록 그래프 좌우 안전 여백 */
-  overflow:visible;
-}
-.rider-pulse{
-  transform-box:fill-box;
-  transform-origin:center;
-  animation:pulseDot 2.6s ease-in-out infinite;
-}
-@keyframes pulseDot{
-  0%,100%{transform:scale(.92); opacity:.22;}
-  50%{transform:scale(1.22); opacity:.05;}
-}
-.profile-km{
-  display:grid;
-  grid-template-columns:1fr auto 1fr;
-  font-family:var(--font-display);
-  font-size:14px;
-  font-weight:600;
-  letter-spacing:.03em;
-  color:var(--gray);
-  margin-top:12px;
-  padding:0 12px;
-}
-@media (max-width:519px){
-  .profile svg{margin-top:18px;}
-  .profile-km{margin-top:20px;}
-}
-.profile-km span:nth-child(2){text-align:center;}
-.profile-km span:last-child{text-align:right;}
-
-/* 고도 프로필 위 라이더 마커 */
-.prof-rider{filter:drop-shadow(0 0 4px rgba(215,232,252,.3)) drop-shadow(0 2px 3px rgba(0,0,0,.55));}
-.prof-rider-halo{opacity:.16;}
-.prof-rider.is-leader .prof-rider-halo{animation:profHaloPulse 1.9s ease-in-out infinite;}
-@keyframes profHaloPulse{
-  0%,100%{opacity:.12;}
-  50%{opacity:.4;}
-}
-.prof-rider-label{font-family:var(--font-body); font-weight:800; fill:#0A1018; pointer-events:none;}
-
-/* 고도 프로필 리플레이 컨트롤 바 */
-.prof-controls{
-  display:grid;
-  grid-template-columns:auto minmax(0,1fr) auto;
-  grid-template-areas:"play slider speed" "clock clock clock";
-  align-items:center;
-  gap:4px 8px;
-  margin-top:6px;
-  padding-top:9px;
-  border-top:1px solid rgba(94,128,170,.18);
-}
-.prof-play-btn{
-  grid-area:play;
+.race-replay-btn{
   appearance:none;
-  border:0;
-  min-height:44px;
-  padding:0 14px;
-  border-radius:999px;
+  flex:none;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:6px;
-  background:linear-gradient(180deg, #FFDD88, #F5B73B 70%, #E0A127);
-  color:#131820;
+  min-height:44px;
+  padding:0 16px;
+  border-radius:999px;
+  border:1px solid rgba(56,189,248,.5);
+  background:linear-gradient(180deg, rgba(56,189,248,.18), rgba(56,189,248,.06));
+  color:var(--cyan-l);
   font-size:14.5px;
   font-weight:800;
-  cursor:pointer;
   white-space:nowrap;
-  box-shadow:0 4px 14px rgba(245,183,59,.24), inset 0 1px 0 rgba(255,255,255,.5);
-  transition:transform .12s ease, background .2s ease, box-shadow .2s ease;
+  cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(125,211,252,.22);
+  transition:background .18s ease, border-color .18s ease, transform .12s ease;
   -webkit-tap-highlight-color:transparent;
 }
-.prof-play-btn:active{transform:scale(.97);}
-.prof-play-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
-.prof-play-btn .ico{width:16px; height:16px; display:block; flex:none;}
-.prof-play-btn .ico-pause{display:none;}
-.prof-play-btn.is-playing{
-  background:linear-gradient(180deg, #8ADAFB, #38BDF8 70%, #1FA3DD);
-  color:#0A121A;
-  box-shadow:0 4px 14px rgba(56,189,248,.22), inset 0 1px 0 rgba(255,255,255,.45);
+.race-replay-btn:hover{
+  background:linear-gradient(180deg, rgba(56,189,248,.28), rgba(56,189,248,.10));
+  border-color:rgba(125,211,252,.75);
 }
-.prof-play-btn.is-playing .ico-play{display:none;}
-.prof-play-btn.is-playing .ico-pause{display:block;}
-.prof-slider-wrap{grid-area:slider; min-width:0;}
-.prof-timeline{height:44px;}
-.prof-speed-btn{
-  grid-area:speed;
-  appearance:none;
-  min-height:44px;
-  min-width:46px;
-  padding:0 10px;
-  border-radius:12px;
-  border:1px solid var(--line);
-  background:rgba(13,21,33,.72);
-  color:var(--cyan-l);
+.race-replay-btn:active{transform:scale(.97);}
+.race-replay-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.race-replay-arrow{
   font-family:var(--font-display);
-  font-size:16px;
-  font-weight:700;
-  letter-spacing:.02em;
-  cursor:pointer;
-  white-space:nowrap;
-  transition:background .2s, color .2s, border-color .2s, transform .12s;
-  -webkit-tap-highlight-color:transparent;
+  font-size:18px;
+  line-height:1;
+  transform:translateY(-1px);
 }
-.prof-speed-btn:active{transform:scale(.97);}
-.prof-speed-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
-.prof-clock{
-  grid-area:clock;
-  font-family:var(--font-display);
-  font-size:14px;
-  font-weight:700;
-  letter-spacing:.03em;
-  color:var(--gold-l);
-  font-variant-numeric:tabular-nums;
-  white-space:nowrap;
-  text-align:center;
-}
-.prof-clock b{font-weight:700;}
-.prof-clock small{font-size:12px; font-weight:600; color:var(--muted); letter-spacing:.02em;}
 
 /* ── 탭 ────────────────────────────────────────────────────────────────── */
 .tabs{
@@ -1385,11 +1283,77 @@ button{font-family:inherit;}
   border:1px solid rgba(94,128,170,.26);
   background:radial-gradient(120% 100% at 50% 42%, #162232 0%, #0A0F16 78%);
 }
-.map-wrap svg{
+.replay-canvas{
   display:block;
   width:100%;
+  aspect-ratio:800 / 540;
   height:auto;
+  touch-action:none;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
 }
+.replay-canvas.is-dragging{cursor:grabbing;}
+@media (max-width:519px){
+  .replay-canvas{aspect-ratio:6 / 5;}
+  .map-meta{font-size:12.5px; padding:3px 8px;}
+  .view-btn{min-height:32px; padding:0 9px; font-size:12px;}
+}
+.view-toggle{
+  position:absolute;
+  top:9px;
+  right:9px;
+  display:inline-flex;
+  padding:3px;
+  gap:2px;
+  border-radius:999px;
+  background:rgba(8,13,21,.78);
+  border:1px solid rgba(94,128,170,.42);
+  backdrop-filter:blur(3px);
+}
+.view-btn{
+  appearance:none;
+  border:0;
+  min-height:34px;
+  padding:0 11px;
+  border-radius:999px;
+  background:transparent;
+  color:var(--gray);
+  font-family:var(--font-body);
+  font-size:12.5px;
+  font-weight:800;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:background .18s ease, color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.view-btn:hover{color:var(--ink);}
+.view-btn.is-active{
+  background:linear-gradient(180deg, rgba(56,189,248,.34), rgba(56,189,248,.16));
+  color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(125,211,252,.3);
+}
+.view-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.map-drag-hint{
+  position:absolute;
+  left:12px;
+  bottom:10px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:3px 9px 3px 7px;
+  border-radius:999px;
+  background:rgba(8,13,21,.66);
+  border:1px solid rgba(94,128,170,.28);
+  color:var(--gray);
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  pointer-events:none;
+  white-space:nowrap;
+}
+.map-drag-hint svg{flex:none; color:var(--cyan-l);}
 .map-empty{
   position:absolute;
   left:50%;
@@ -1422,68 +1386,6 @@ button{font-family:inherit;}
   border-radius:999px;
   padding:3px 10px;
   pointer-events:none;
-}
-.track-base{
-  fill:none;
-  stroke:#20324A;
-  stroke-width:11;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  vector-effect:non-scaling-stroke;
-}
-.track-climb{
-  fill:none;
-  stroke:var(--gold);
-  stroke-width:11;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  vector-effect:non-scaling-stroke;
-  filter:drop-shadow(0 0 7px rgba(245,183,59,.55));
-}
-.track-center{
-  fill:none;
-  stroke:rgba(170,205,240,.42);
-  stroke-width:1.4;
-  stroke-dasharray:5 9;
-  stroke-linecap:round;
-  vector-effect:non-scaling-stroke;
-}
-.rider-marker{filter:drop-shadow(0 0 5px rgba(215,232,252,.34)) drop-shadow(0 2px 4px rgba(0,0,0,.6));}
-.marker-pulse{
-  transform-box:fill-box;
-  transform-origin:center;
-  opacity:0;
-}
-.rider-marker.is-leader .marker-pulse{
-  opacity:.8;
-  animation:markerPulse 1.9s ease-out infinite;
-}
-@keyframes markerPulse{
-  0%{transform:scale(.9); opacity:.85;}
-  70%{transform:scale(1.45); opacity:.12;}
-  100%{transform:scale(1.55); opacity:0;}
-}
-.map-label text{
-  font-family:var(--font-body);
-  font-weight:800;
-  font-size:12.5px;
-  letter-spacing:.02em;
-  paint-order:stroke;
-  stroke:rgba(8,13,21,.88);
-  stroke-width:3.5px;
-  stroke-linejoin:round;
-}
-.map-label.is-climb text{
-  fill:var(--gold-l);
-  font-family:var(--font-display);
-  font-size:15px;
-  letter-spacing:.12em;
-}
-.map-label.is-start text{
-  fill:var(--ink-2);
-  font-family:var(--font-display);
-  font-size:14px;
-  letter-spacing:.1em;
 }
 .map-legend{
   display:flex;
@@ -1901,7 +1803,8 @@ button{font-family:inherit;}
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:8px;
+  gap:6px;
+  white-space:nowrap;
   background:linear-gradient(180deg, #FFDD88, #F5B73B 70%, #E0A127);
   color:#131820;
   font-size:17px;
@@ -2648,12 +2551,6 @@ button{font-family:inherit;}
 /* ── 넓은 화면 ────────────────────────────────────────────────────────── */
 @media (min-width:640px){
   .animal-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
-  .prof-controls{
-    grid-template-columns:auto minmax(0,1fr) auto auto;
-    grid-template-areas:"play slider clock speed";
-    gap:10px;
-  }
-  .prof-clock{text-align:right;}
 }
 @media (min-width:1000px){
   .control-top{
@@ -2704,7 +2601,7 @@ button{font-family:inherit;}
   .hero{padding:10px 6px 24px;}
   .logo{width:124px;}
   .hero-lead{font-size:18px;}
-  .race-card{padding:22px 24px 18px;}
+  .race-card{padding:16px 24px;}
   .board{padding:20px 20px 18px;}
   .board-legend{display:none;}
   .board-foot{padding:14px 8px 4px; grid-template-columns:1fr auto; align-items:center;}
@@ -2774,11 +2671,8 @@ button{font-family:inherit;}
   .tab-panel{animation:none;}
   .animal-guide-body{animation:none;}
   .animal-guide-chev{transition:none;}
-  .rider-pulse{animation:none; opacity:.16;}
-  .rider-marker.is-leader .marker-pulse{animation:none; opacity:.55;}
   .pod-trophy-3d, .pod-trophy-front img, .pod-trophy-back img, .pod-trophy-wrap::before, .pod-trophy-wrap::after{animation:none;}
   .pod-trophy-wrap::after{opacity:.55;}
-  .prof-rider.is-leader .prof-rider-halo{animation:none; opacity:.22;}
 }
 </style>
 </head>
@@ -2818,7 +2712,7 @@ button{font-family:inherit;}
   </header>
 
   <main>
-    <!-- 경기재생 탭일 때만 맨 위에 표시 — COURSE PROFILE(측면 플레이)과 RACE REPLAY(평면 플레이) 사이에 안내 박스가 끼지 않게 -->
+    <!-- 경기재생 탭일 때만 맨 위에 표시 — 참여 조건(Flyby 공개) 안내 -->
     <div id="flybyNotice" class="flyby-notice-wrap" hidden>
       <div class="card flyby-privacy" role="note" aria-label="스트라바 Flyby 공개 설정 안내">
         <div class="flyby-privacy-head">
@@ -2831,71 +2725,25 @@ button{font-family:inherit;}
       <p class="flyby-notice">※ 예시 리플레이 (실제 주행 파일 반영 시 초 단위 재현)</p>
     </div>
 
-    <!-- ── 다음 레이스 ──────────────────────────────────────────────── -->
+    <!-- ── 다음 레이스 (슬림 요약 — 3D 리플레이는 경기재생 탭에서) ───── -->
     <section class="card race-card" aria-labelledby="nextRaceTitle">
       <div class="race-head">
-        <div>
+        <div class="race-head-main">
           <p class="eyebrow">다음 레이스</p>
           <h2 class="race-title" id="nextRaceTitle">
             <span class="date">2027.01.01(금) 09:00</span>
             <span class="dot" aria-hidden="true">·</span>
             <span class="event">MyWhoosh Road Race</span>
           </h2>
+          <p class="race-summary">
+            <span>Tour de Corse</span>
+            <span class="race-summary-num">2 LAPS · 31.1km · ↑280m</span>
+          </p>
         </div>
+        <button type="button" class="race-replay-btn" id="raceReplayJump" aria-label="3D 경기재생 보기 — 경기재생 탭으로 이동">
+          <span>3D 경기재생 보기</span><span class="race-replay-arrow" aria-hidden="true">→</span>
+        </button>
       </div>
-
-      <figure class="profile" aria-label="Tour de Corse 2바퀴 코스 고도 프로필. 전체 31.1킬로미터, 획득 고도 280미터.">
-        <figcaption class="profile-cap">
-          <span><b>COURSE PROFILE</b> Tour de Corse</span>
-          <span class="profile-cap-right">2 LAPS · 31.1km · ↑280m</span>
-        </figcaption>
-        <svg viewBox="0 0 800 155" role="img" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="profFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38BDF8" stop-opacity=".40"/>
-              <stop offset="100%" stop-color="#38BDF8" stop-opacity=".03"/>
-            </linearGradient>
-            <linearGradient id="profLine" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#F5B73B"/>
-              <stop offset="50%" stop-color="#FFDC82"/>
-              <stop offset="100%" stop-color="#F5B73B"/>
-            </linearGradient>
-            <filter id="profGlow" x="-20%" y="-60%" width="140%" height="220%">
-              <feGaussianBlur stdDeviation="4" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-            <radialGradient id="profBadgeGrad" cx="50%" cy="32%" r="72%">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="58%" stop-color="#DEE8F4"/>
-              <stop offset="100%" stop-color="#B3C3D6"/>
-            </radialGradient>
-          </defs>
-          <path fill="url(#profFill)" d="M6.0 144.0 L11.6 143.2 L18.2 142.0 L24.7 140.4 L31.3 137.9 L37.9 134.5 L44.4 130.4 L51.0 124.3 L57.6 113.8 L64.1 98.8 L70.7 83.1 L77.2 69.2 L83.8 58.5 L90.4 52.3 L96.9 50.6 L103.5 52.9 L110.0 57.8 L116.6 65.0 L123.2 72.8 L129.7 79.5 L136.3 83.7 L142.8 82.5 L149.4 77.2 L156.0 69.8 L162.5 60.9 L169.1 51.2 L175.7 42.2 L182.2 36.7 L188.8 37.2 L195.3 42.3 L201.9 49.2 L208.5 56.4 L215.0 62.2 L221.6 65.2 L228.1 64.0 L234.7 58.9 L241.3 52.3 L247.8 46.4 L254.4 43.1 L260.9 43.3 L267.5 45.1 L274.1 47.1 L280.6 49.3 L287.2 51.5 L293.8 53.5 L300.3 55.0 L306.9 55.3 L313.4 53.4 L320.0 48.9 L326.6 41.7 L333.1 32.9 L339.7 23.8 L346.2 16.4 L352.8 14.1 L359.4 18.2 L365.9 26.4 L372.5 37.3 L379.0 51.7 L385.6 72.8 L392.2 104.5 L398.7 133.2 L404.4 143.2 L410.9 142.0 L417.5 140.4 L424.0 137.9 L430.6 134.5 L437.2 130.4 L443.7 124.3 L450.3 113.8 L456.8 98.8 L463.4 83.1 L470.0 69.2 L476.5 58.5 L483.1 52.3 L489.7 50.6 L496.2 52.9 L502.8 57.8 L509.3 65.0 L515.9 72.8 L522.5 79.5 L529.0 83.7 L535.6 82.5 L542.1 77.2 L548.7 69.8 L555.3 60.9 L561.8 51.2 L568.4 42.2 L574.9 36.7 L581.5 37.2 L588.1 42.3 L594.6 49.2 L601.2 56.4 L607.8 62.2 L614.3 65.2 L620.9 64.0 L627.4 58.9 L634.0 52.3 L640.6 46.4 L647.1 43.1 L653.7 43.3 L660.2 45.1 L666.8 47.1 L673.4 49.3 L679.9 51.5 L686.5 53.5 L693.0 55.0 L699.6 55.3 L706.2 53.4 L712.7 48.9 L719.3 41.7 L725.9 32.9 L732.4 23.8 L739.0 16.4 L745.5 14.1 L752.1 18.2 L758.7 26.4 L765.2 37.3 L771.8 51.7 L778.3 72.8 L784.9 104.5 L791.5 133.2 L794 144 L6 144 Z"/>
-          <line x1="6" y1="144" x2="794" y2="144" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
-          <line x1="400" y1="26" x2="400" y2="144" stroke="rgba(255,255,255,.25)" stroke-width="1.2" stroke-dasharray="3 7"/>
-          <path id="profileLine" fill="none" stroke="url(#profLine)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" filter="url(#profGlow)" d="M6.0 144.0 L11.6 143.2 L18.2 142.0 L24.7 140.4 L31.3 137.9 L37.9 134.5 L44.4 130.4 L51.0 124.3 L57.6 113.8 L64.1 98.8 L70.7 83.1 L77.2 69.2 L83.8 58.5 L90.4 52.3 L96.9 50.6 L103.5 52.9 L110.0 57.8 L116.6 65.0 L123.2 72.8 L129.7 79.5 L136.3 83.7 L142.8 82.5 L149.4 77.2 L156.0 69.8 L162.5 60.9 L169.1 51.2 L175.7 42.2 L182.2 36.7 L188.8 37.2 L195.3 42.3 L201.9 49.2 L208.5 56.4 L215.0 62.2 L221.6 65.2 L228.1 64.0 L234.7 58.9 L241.3 52.3 L247.8 46.4 L254.4 43.1 L260.9 43.3 L267.5 45.1 L274.1 47.1 L280.6 49.3 L287.2 51.5 L293.8 53.5 L300.3 55.0 L306.9 55.3 L313.4 53.4 L320.0 48.9 L326.6 41.7 L333.1 32.9 L339.7 23.8 L346.2 16.4 L352.8 14.1 L359.4 18.2 L365.9 26.4 L372.5 37.3 L379.0 51.7 L385.6 72.8 L392.2 104.5 L398.7 133.2 L404.4 143.2 L410.9 142.0 L417.5 140.4 L424.0 137.9 L430.6 134.5 L437.2 130.4 L443.7 124.3 L450.3 113.8 L456.8 98.8 L463.4 83.1 L470.0 69.2 L476.5 58.5 L483.1 52.3 L489.7 50.6 L496.2 52.9 L502.8 57.8 L509.3 65.0 L515.9 72.8 L522.5 79.5 L529.0 83.7 L535.6 82.5 L542.1 77.2 L548.7 69.8 L555.3 60.9 L561.8 51.2 L568.4 42.2 L574.9 36.7 L581.5 37.2 L588.1 42.3 L594.6 49.2 L601.2 56.4 L607.8 62.2 L614.3 65.2 L620.9 64.0 L627.4 58.9 L634.0 52.3 L640.6 46.4 L647.1 43.1 L653.7 43.3 L660.2 45.1 L666.8 47.1 L673.4 49.3 L679.9 51.5 L686.5 53.5 L693.0 55.0 L699.6 55.3 L706.2 53.4 L712.7 48.9 L719.3 41.7 L725.9 32.9 L732.4 23.8 L739.0 16.4 L745.5 14.1 L752.1 18.2 L758.7 26.4 L765.2 37.3 L771.8 51.7 L778.3 72.8 L784.9 104.5 L791.5 133.2"/>
-          <line id="profCursorLine" x1="6" y1="12" x2="6" y2="144" stroke="rgba(255,220,130,.6)" stroke-width="1.6" stroke-dasharray="3 5" stroke-linecap="round" opacity="0"/>
-          <g id="profileRiders"></g>
-          <text x="200" y="138" text-anchor="middle" fill="#A8BBD1" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" letter-spacing="2">LAP 1</text>
-          <text x="600" y="138" text-anchor="middle" fill="#A8BBD1" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" letter-spacing="2">LAP 2</text>
-        </svg>
-        <div class="profile-km"><span>0 km</span><span>15.5 km</span><span>31.1 km</span></div>
-        <div class="prof-controls" role="group" aria-label="고도 프로필 리플레이 재생 컨트롤">
-          <button type="button" id="profPlayBtn" class="prof-play-btn" aria-pressed="false" aria-label="고도 프로필 리플레이 재생">
-            <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
-            <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/></svg>
-            <span id="profPlayLabel">재생</span>
-          </button>
-          <div class="prof-slider-wrap">
-            <input type="range" id="profTimeline" class="timeline prof-timeline" min="0" max="3150" step="1" value="0" aria-label="고도 프로필 리플레이 타임라인 — 원하는 경과 시간으로 이동">
-          </div>
-          <button type="button" id="profSpeedBtn" class="prof-speed-btn" aria-label="고도 프로필 재생 속도 변경">60×</button>
-          <span class="prof-clock"><b id="profClockNow">00:00</b> <small>/ 52:30</small></span>
-        </div>
-      </figure>
     </section>
 
     <!-- ── 탭 ───────────────────────────────────────────────────────── -->
@@ -3003,32 +2851,21 @@ button{font-family:inherit;}
           </div>
 
           <div class="map-wrap" id="mapWrap">
+            <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 리플레이 — 드래그로 시점을 회전할 수 있습니다"></canvas>
             <span class="map-meta">2 LAPS · 31.1km · ↑280m</span>
-            <svg id="flybyMap" viewBox="0 0 800 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tour de Corse 2바퀴 코스 루프 위를 달리는 예시 라이더 4명의 리플레이 지도">
-              <defs>
-                <pattern id="mapDots" width="26" height="26" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1" fill="rgba(125,165,210,.14)"/>
-                </pattern>
-                <radialGradient id="markerBadgeGrad" cx="50%" cy="32%" r="72%">
-                  <stop offset="0%" stop-color="#FFFFFF"/>
-                  <stop offset="58%" stop-color="#DEE8F4"/>
-                  <stop offset="100%" stop-color="#B3C3D6"/>
-                </radialGradient>
-              </defs>
-              <rect width="800" height="540" fill="url(#mapDots)"/>
-              <path id="trackBase" class="track-base"/>
-              <path id="trackClimbA" class="track-climb"/>
-              <path id="trackClimbB" class="track-climb"/>
-              <path id="trackCenter" class="track-center"/>
-              <g id="startMarker"/>
-              <g id="mapLabels"/>
-              <g id="riderLayer"/>
-            </svg>
+            <div class="view-toggle" role="group" aria-label="3D 카메라 시점">
+              <button type="button" class="view-btn is-active" id="view3dBtn" aria-pressed="true">3D 기본</button>
+              <button type="button" class="view-btn" id="viewTopBtn" aria-pressed="false">탑뷰</button>
+            </div>
+            <span class="map-drag-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6M17.7 3.4v3.2h-3.2M6.3 20.6v-3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              드래그로 각도 회전
+            </span>
             <p class="map-empty" id="mapEmpty" hidden>표시할 참여자를 선택해 주세요</p>
           </div>
 
           <div class="map-legend" id="mapLegend" aria-label="라이더 색상 범례"></div>
-          <p class="map-hint">재생을 누르면 52분 30초의 레이스가 선택한 배속으로 압축 재생됩니다. 타임라인을 움직여 원하는 순간으로 바로 이동할 수 있어요.</p>
+          <p class="map-hint">드래그로 시점을 돌리고, 재생을 누르면 52분 30초의 레이스가 선택한 배속으로 압축 재생됩니다. 타임라인을 움직여 원하는 순간으로 바로 이동할 수 있어요.</p>
         </div>
 
         <div class="card riders-card" aria-labelledby="ridersTitle">
@@ -3611,8 +3448,7 @@ button{font-family:inherit;}
     if (flybyNotice) flybyNotice.hidden = tab.id !== 'tab-flyby';
     if (tab.id === 'tab-flyby') {
       requestAnimationFrame(function () {
-        measureMap();
-        applyMapTransforms();
+        resizeReplayCanvas();
         renderFlyby();
       });
     }
@@ -3631,6 +3467,16 @@ button{font-family:inherit;}
       activateTab(tabs[next]);
     });
   });
+
+  const raceReplayJump = document.getElementById('raceReplayJump');
+  if (raceReplayJump) {
+    raceReplayJump.addEventListener('click', function () {
+      const tab = document.getElementById('tab-flyby');
+      if (!tab) return;
+      activateTab(tab);
+      if (tab.scrollIntoView) tab.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   /* ════════════════════════════════════════════════════════════════════
      탭 1: 회차별 기록
@@ -4347,10 +4193,12 @@ button{font-family:inherit;}
     visible: FLYBY_DATA.riders.map(function () { return true; })
   };
 
-  const mapSvg = document.getElementById('flybyMap');
-  const mapLabels = document.getElementById('mapLabels');
-  const startMarker = document.getElementById('startMarker');
-  const riderLayer = document.getElementById('riderLayer');
+  /* ════════════════════════════════════════════════════════════════════
+     경기재생 3D — 순수 Canvas 입체 통합 코스 리플레이 (외부 라이브러리 0)
+     · 닫힌 코스 (x, y) + 고도 곡선 z(s) → (wx, wy, wz) 3D 트랙
+     · 드래그로 yaw(좌우) · pitch(상하 기울기) 카메라 회전, 3D 기본 ↔ 탑뷰 토글
+     · 바닥 그리드 · 코스 그림자 · 고도 커튼 · 드롭 라인 · 깊이 정렬 · 실사 헬멧 마커
+     ════════════════════════════════════════════════════════════════════ */
   const liveList = document.getElementById('liveList');
   const liveEmpty = document.getElementById('liveEmpty');
   const mapEmpty = document.getElementById('mapEmpty');
@@ -4365,56 +4213,468 @@ button{font-family:inherit;}
   const ridersCount = document.getElementById('ridersCount');
   const legendRiderItems = [];
   const pickerRows = [];
+  const liveRows = [];
 
-  let mapScale = 1.7;
-  let startPos = Track.pointAt(0);
-  let startAng = Track.tangentAngle(0);
+  const replayCanvas = document.getElementById('replayCanvas');
+  const replayCtx = replayCanvas ? replayCanvas.getContext('2d') : null;
+  let replayW = 0, replayH = 0, replayDpr = 1, replayVisible = false;
+  let replayDrawQueued = 0;
 
-  /* 정적 지도 요소: 트랙, 업힐 구간, 시작선, 라벨, 범례 */
-  function buildMapStatics() {
-    const full = Track.pathD(0, 1, 360);
-    document.getElementById('trackBase').setAttribute('d', full);
-    document.getElementById('trackCenter').setAttribute('d', full);
+  /* ── 3D 코스 지오메트리: 평면 (wx, wy) + 고도 wz ─────────────────── */
+  const R3D = { N: 240, lapKm: FLYBY_DATA.lapKm, elevMin: 12, zScale: 2.35, cx: 405, cy: 291 };
+  const REPLAY_DEFAULT = { yaw: -0.52, pitch: 0.62 };
+  const REPLAY_TOP = { yaw: 0, pitch: 1.50 };
+  const PITCH_MIN = 0.20, PITCH_MAX = 1.53;
+  const replayView = { yaw: REPLAY_DEFAULT.yaw, pitch: REPLAY_DEFAULT.pitch };
 
-    const sf = FLYBY_DATA.climb.startKm / FLYBY_DATA.lapKm;  // 0.373
-    const ef = FLYBY_DATA.climb.endKm / FLYBY_DATA.lapKm;    // 0.617
-    document.getElementById('trackClimbA').setAttribute('d', Track.pathD(sf, ef, 80));
-    document.getElementById('trackClimbB').setAttribute('d', Track.pathD(sf + 1, ef + 1, 80));
+  const track3d = [];
+  (function buildTrack3d() {
+    const n = R3D.N;
+    for (let i = 0; i < n; i++) {
+      const f = i / n;
+      const p = Track.pointAt(f);
+      const km = f * R3D.lapKm;
+      const elev = elevationAt(km);
+      const climb = km >= FLYBY_DATA.climb.startKm - 1e-6 && km <= FLYBY_DATA.climb.endKm + 1e-6;
+      const en = Math.max(0, Math.min(1, (elev - R3D.elevMin) / 70));
+      track3d.push({
+        f: f, km: km, elev: elev, climb: climb,
+        wx: p[0] - R3D.cx, wy: R3D.cy - p[1], wz: (elev - R3D.elevMin) * R3D.zScale,
+        floorCol: 'rgba(56,189,248,' + (0.035 + 0.10 * en).toFixed(3) + ')',
+        climbCol: 'rgba(245,183,59,' + (0.07 + 0.16 * en).toFixed(3) + ')',
+        dropCol: climb ? 'rgba(255,220,130,.40)' : 'rgba(125,211,252,.24)'
+      });
+    }
+  })();
 
-    /* START / FINISH 체커 마커 (로컬 좌표 = 화면 px, mapScale 로 보정) */
-    const cols = 2, rows = 5, cw = 4.0, ch = 4.2;
-    for (let c = 0; c < cols; c++) {
-      for (let r = 0; r < rows; r++) {
-        startMarker.appendChild(svgEl('rect', {
-          x: (-cols * cw / 2 + c * cw).toFixed(2),
-          y: (-rows * ch / 2 + r * ch).toFixed(2),
-          width: cw.toFixed(2),
-          height: ch.toFixed(2),
-          fill: (c + r) % 2 === 0 ? '#F4F8FD' : '#0B0F14'
-        }));
+  let peakIdx = 0, climbMidIdx = 0;
+  for (let i = 1; i < track3d.length; i++) {
+    if (track3d[i].elev > track3d[peakIdx].elev) peakIdx = i;
+  }
+  climbMidIdx = Math.round(((FLYBY_DATA.climb.startKm + FLYBY_DATA.climb.endKm) / 2) / R3D.lapKm * R3D.N) % R3D.N;
+
+  /* 실사 헬멧 이미지 (base64 data URI → Image) */
+  const helmetImages = {};
+  Object.keys(HELMET_IMG_DATA).forEach(function (k) {
+    const img = new Image();
+    img.onload = function () { requestReplayDraw(); };
+    img.src = HELMET_IMG_DATA[k];
+    helmetImages[k] = img;
+  });
+
+  function resizeReplayCanvas() {
+    if (!replayCanvas) return false;
+    const rect = replayCanvas.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) { replayVisible = false; return false; }
+    replayVisible = true;
+    replayDpr = Math.min(2, window.devicePixelRatio || 1);
+    replayW = rect.width;
+    replayH = rect.height;
+    const bw = Math.round(replayW * replayDpr);
+    const bh = Math.round(replayH * replayDpr);
+    if (replayCanvas.width !== bw) replayCanvas.width = bw;
+    if (replayCanvas.height !== bh) replayCanvas.height = bh;
+    return true;
+  }
+
+  function requestReplayDraw() {
+    if (replayDrawQueued) return;
+    replayDrawQueued = requestAnimationFrame(function () {
+      replayDrawQueued = 0;
+      drawReplay3D();
+    });
+  }
+
+  /* 카메라: yaw 좌우 회전 → pitch 기울기 → 원근 투영 */
+  function makeReplayCamera() {
+    const yaw = replayView.yaw, pitch = replayView.pitch;
+    const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const small = replayW < 520;
+    const padTop = small ? 42 : 10;
+    const padBottom = small ? 30 : 6;
+    const availH = Math.max(60, replayH - padTop - padBottom);
+    const S = Math.min(replayW / 800, availH / (small ? 500 : 540)) * 1.02;
+    const D = 2400 + 7000 * Math.pow(1 - cp, 2);
+    const ox = replayW / 2;
+    const oy = padTop + availH * 0.55;
+    function proj(wx, wy, wz) {
+      const rx = wx * cyaw - wy * syaw;
+      const ry = wx * syaw + wy * cyaw;
+      const d = ry * cp - wz * sp;
+      const f = D / (D + d);
+      return {
+        x: ox + rx * f * S,
+        y: oy - (ry * sp + wz * cp) * f * S,
+        d: d, f: f
+      };
+    }
+    return { proj: proj, S: S, D: D, ox: ox, oy: oy, pitch: pitch, yaw: yaw, cp: cp, sp: sp, padTop: padTop };
+  }
+
+  function rrPath(c, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rad, y);
+    c.arcTo(x + w, y, x + w, y + h, rad);
+    c.arcTo(x + w, y + h, x, y + h, rad);
+    c.arcTo(x, y + h, x, y, rad);
+    c.arcTo(x, y, x + w, y, rad);
+    c.closePath();
+  }
+
+  /* 바닥 기준 평면 그리드 + 코스 평면 그림자 */
+  function drawReplayFloor(cam, c) {
+    const proj = cam.proj;
+    c.lineWidth = 1;
+    c.strokeStyle = 'rgba(56,189,248,.085)';
+    c.beginPath();
+    const GX = 420, GY = 280, STEPX = 105, STEPY = 70;
+    for (let x = -GX; x <= GX; x += STEPX) {
+      const a = proj(x, -GY, 0), b = proj(x, GY, 0);
+      c.moveTo(a.x, a.y); c.lineTo(b.x, b.y);
+    }
+    for (let y = -GY; y <= GY; y += STEPY) {
+      const a = proj(-GX, y, 0), b = proj(GX, y, 0);
+      c.moveTo(a.x, a.y); c.lineTo(b.x, b.y);
+    }
+    c.stroke();
+
+    c.beginPath();
+    for (let i = 0; i < track3d.length; i++) {
+      const p = proj(track3d[i].wx, track3d[i].wy, 0);
+      if (i === 0) c.moveTo(p.x, p.y); else c.lineTo(p.x, p.y);
+    }
+    c.closePath();
+    c.fillStyle = 'rgba(4,10,18,.42)';
+    c.fill();
+    c.lineWidth = 1.6;
+    c.strokeStyle = 'rgba(56,189,248,.32)';
+    c.setLineDash([5, 6]);
+    c.stroke();
+    c.setLineDash([]);
+  }
+
+  /* 공중 플로팅 라벨 · 체커 · 최고점 마커 · 라이더 이름 라벨 */
+  function drawReplayOverlays(cam, c, markers, trackW) {
+    const proj = cam.proj;
+    const W = replayW, H = replayH;
+    const reserved = [
+      { x: 0, y: 0, w: 170, h: 44 },                 /* 좌상단 메타 칩 */
+      { x: W - 168, y: 0, w: 168, h: 52 },           /* 우상단 시점 토글 */
+      { x: 0, y: H - 48, w: Math.min(190, W * 0.55), h: 48 } /* 좌하단 드래그 힌트 */
+    ];
+    const fs = W < 520 ? 0.88 : 1;
+    const topSafe = W < 520 ? 54 : 18;
+    function clampX(x, half, pad) { return Math.max(pad + half, Math.min(W - pad - half, x)); }
+    function reserveBox(text, x, y, font, padX, h, align) {
+      c.font = font;
+      const tw = c.measureText(text).width;
+      const bx = align === 'left' ? x : x - tw / 2;
+      reserved.push({ x: bx - padX, y: y - h / 2, w: tw + padX * 2, h: h });
+    }
+    function floatLabel(text, x, y, font, fill) {
+      c.font = font;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.lineJoin = 'round';
+      c.lineWidth = 4;
+      c.strokeStyle = 'rgba(8,13,21,.9)';
+      c.strokeText(text, x, y);
+      c.fillStyle = fill;
+      c.fillText(text, x, y);
+    }
+
+    /* START · FINISH 체커 + 플로팅 라벨 */
+    const s0 = track3d[0], s1 = track3d[1];
+    const ps0 = proj(s0.wx, s0.wy, s0.wz), ps1 = proj(s1.wx, s1.wy, s1.wz);
+    const ang = Math.atan2(ps1.y - ps0.y, ps1.x - ps0.x);
+    c.save();
+    c.translate(ps0.x, ps0.y);
+    c.rotate(ang);
+    const cw = Math.max(2.4, trackW * 0.38);
+    for (let col = 0; col < 2; col++) {
+      for (let row = 0; row < 4; row++) {
+        c.fillStyle = (col + row) % 2 === 0 ? '#F4F8FD' : '#0B0F14';
+        c.fillRect(-cw * 2 + col * cw, -cw * 2 + row * cw, cw, cw);
+      }
+    }
+    c.restore();
+    const startLblX = clampX(ps0.x, 52, 6);
+    const startLblY = Math.max(topSafe, Math.min(H - 12, ps0.y - 30));
+    const startFont = '700 ' + Math.round(13 * fs) + 'px "Barlow Condensed", Pretendard, sans-serif';
+    c.strokeStyle = 'rgba(217,229,243,.45)';
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(ps0.x, ps0.y - 5); c.lineTo(startLblX, startLblY + 8); c.stroke();
+    floatLabel('START · FINISH', startLblX, startLblY, startFont, '#D9E5F3');
+    reserveBox('START · FINISH', startLblX, startLblY, startFont, 6, Math.round(17 * fs));
+
+    /* CORSO CLIMB — 업힐 중간점 위 플로팅 라벨 */
+    const cm = track3d[climbMidIdx];
+    const pc = proj(cm.wx, cm.wy, cm.wz);
+    const climbLblX = clampX(pc.x - 6, 56, 6);
+    const climbLblY = Math.max(topSafe, Math.min(H - 16, pc.y - 50));
+    const climbFont = '700 ' + Math.round(16 * fs) + 'px "Barlow Condensed", Pretendard, sans-serif';
+    c.strokeStyle = 'rgba(255,220,130,.55)';
+    c.lineWidth = 1.2;
+    c.beginPath(); c.moveTo(pc.x, pc.y - 6); c.lineTo(climbLblX, climbLblY + 9); c.stroke();
+    c.fillStyle = '#FFDC82';
+    c.beginPath(); c.arc(pc.x, pc.y, 2.6, 0, Math.PI * 2); c.fill();
+    floatLabel(FLYBY_DATA.climb.label, climbLblX, climbLblY, climbFont, '#FFDC82');
+    reserveBox(FLYBY_DATA.climb.label, climbLblX, climbLblY, climbFont, 6, Math.round(20 * fs));
+
+    /* 최고점(정상) 고도 마커 */
+    const pk = track3d[peakIdx];
+    const pp = proj(pk.wx, pk.wy, pk.wz);
+    c.save();
+    c.translate(pp.x, pp.y - 5);
+    c.rotate(Math.PI / 4);
+    c.fillStyle = '#FFE9A8';
+    c.strokeStyle = 'rgba(8,13,21,.8)';
+    c.lineWidth = 1.5;
+    c.fillRect(-3, -3, 6, 6);
+    c.strokeRect(-3, -3, 6, 6);
+    c.restore();
+    const peakFont = '700 ' + Math.round(12 * fs) + 'px "Barlow Condensed", Pretendard, sans-serif';
+    const pkTxt = Math.round(pk.elev) + 'm';
+    const pkY = Math.max(topSafe, pp.y - 12);
+    c.font = peakFont;
+    c.textAlign = 'left';
+    c.textBaseline = 'middle';
+    c.lineJoin = 'round';
+    c.lineWidth = 3;
+    c.strokeStyle = 'rgba(8,13,21,.9)';
+    c.strokeText(pkTxt, pp.x + 10, pkY);
+    c.fillStyle = 'rgba(255,233,168,.95)';
+    c.fillText(pkTxt, pp.x + 10, pkY);
+    reserveBox(pkTxt, pp.x + 10, pkY, peakFont, 3, Math.round(16 * fs), 'left');
+
+    /* 라이더 이름 라벨 — 서로 겹치지 않게 자리 찾기 */
+    const font = '800 ' + Math.round(12 * fs) + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
+    const h = Math.round(20 * fs), padL = Math.round(17 * fs), padR = Math.round(9 * fs);
+    const placed = reserved.slice();
+    markers.forEach(function (m) {
+      c.font = font;
+      const tw = c.measureText(m.name).width;
+      const bw = padL + tw + padR;
+      const r = m.r;
+      const cands = [
+        { x: m.x + r * 0.7, y: m.y - r - h * 0.68, ax: m.x + r * 0.5, ay: m.y - r * 0.62 },
+        { x: m.x - r * 0.7 - bw, y: m.y - r - h * 0.68, ax: m.x - r * 0.5, ay: m.y - r * 0.62 },
+        { x: m.x + r * 1.15, y: m.y - h / 2, ax: m.x + r * 0.86, ay: m.y },
+        { x: m.x - r * 1.15 - bw, y: m.y - h / 2, ax: m.x - r * 0.86, ay: m.y },
+        { x: m.x - bw / 2, y: m.y + r + 6, ax: m.x, ay: m.y + r * 0.9 },
+        { x: m.x - bw / 2, y: m.y - r - h - 4, ax: m.x, ay: m.y - r * 0.9 },
+        { x: m.x - bw / 2, y: m.y - r - h * 2 - 8, ax: m.x, ay: m.y - r * 0.9 }
+      ];
+      let best = null;
+      let bestScore = Infinity;
+      for (let k = 0; k < cands.length; k++) {
+        const cd = cands[k];
+        const cx = Math.max(4, Math.min(W - bw - 4, cd.x));
+        const cy = Math.max(4, Math.min(H - h - 4, cd.y));
+        let score = k * 0.01;
+        for (let q = 0; q < placed.length; q++) {
+          const p = placed[q];
+          const ox = Math.min(cx + bw, p.x + p.w) - Math.max(cx, p.x);
+          const oy = Math.min(cy + h, p.y + p.h) - Math.max(cy, p.y);
+          if (ox > 0 && oy > 0) score += ox * oy;
+        }
+        if (score < bestScore) {
+          bestScore = score;
+          best = { x: cx, y: cy, ax: cd.ax, ay: cd.ay };
+        }
+        if (score === 0) break;
+      }
+      placed.push({ x: best.x, y: best.y, w: bw, h: h });
+      const ex = Math.max(best.x + 8, Math.min(best.x + bw - 8, m.x));
+      const ey = Math.max(best.y, Math.min(best.y + h, m.y));
+      c.strokeStyle = 'rgba(8,13,21,.7)';
+      c.lineWidth = 3;
+      c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
+      c.strokeStyle = m.color;
+      c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
+      rrPath(c, best.x, best.y, bw, h, 10);
+      c.fillStyle = 'rgba(8,13,21,.86)';
+      c.fill();
+      c.strokeStyle = m.color;
+      c.lineWidth = 1.4;
+      c.stroke();
+      c.fillStyle = m.color;
+      c.beginPath(); c.arc(best.x + 10.5, best.y + h / 2, 3.2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#F4F8FD';
+      c.font = font;
+      c.textAlign = 'left';
+      c.textBaseline = 'middle';
+      c.fillText(m.name, best.x + padL - 2, best.y + h / 2 + 0.5);
+    });
+  }
+
+  /* 3D 씬 한 프레임 그리기 (깊이 정렬 Painter's algorithm) */
+  function drawReplay3D() {
+    if (!replayCtx || !replayCanvas) return;
+    if (!replayVisible) { if (!resizeReplayCanvas()) return; }
+    const c = replayCtx;
+    c.setTransform(replayDpr, 0, 0, replayDpr, 0, 0);
+    c.clearRect(0, 0, replayW, replayH);
+    const cam = makeReplayCamera();
+    const proj = cam.proj;
+    const N = track3d.length;
+    const t = flybyState.time;
+
+    drawReplayFloor(cam, c);
+
+    const tops = new Array(N), floors = new Array(N);
+    for (let i = 0; i < N; i++) {
+      const pt = track3d[i];
+      tops[i] = proj(pt.wx, pt.wy, pt.wz);
+      floors[i] = proj(pt.wx, pt.wy, 0);
+    }
+    const trackW = Math.max(6.5, Math.min(11, replayW / 86));
+    /* 트랙 어두운 외곽선 베이스 — 조각마다 테두리를 그리면 구슬처럼 보이므로 한 번에 */
+    c.lineJoin = 'round';
+    c.lineCap = 'round';
+    c.beginPath();
+    for (let i = 0; i < N; i++) {
+      if (i === 0) c.moveTo(tops[i].x, tops[i].y); else c.lineTo(tops[i].x, tops[i].y);
+    }
+    c.closePath();
+    c.strokeStyle = 'rgba(6,11,18,.92)';
+    c.lineWidth = trackW + 4.5;
+    c.stroke();
+    const items = [];
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N;
+      const dSeg = (tops[i].d + tops[j].d) * 0.5;
+      /* 고도 커튼(수직 막) — 반투명 그라데이션 */
+      items.push({ d: dSeg + 0.6, kind: 0, i: i, j: j, a: track3d[i], b: track3d[j] });
+      /* 트랙 튜브 */
+      items.push({ d: dSeg, kind: 1, i: i, j: j, a: track3d[i], b: track3d[j] });
+      /* 촘촘한 세로 드롭 라인 */
+      if (i % 4 === 0) items.push({ d: dSeg + 0.4, kind: 2, i: i });
+    }
+
+    const markerScreens = [];
+    const markerR = Math.max(14, Math.min(21, replayW / 42));
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      if (!flybyState.visible[i]) return;
+      const d = riderDistance(r, t);
+      const u = ((d / FLYBY_DATA.lapKm) % 1 + 1) % 1;
+      const p = Track.pointAt(u);
+      const elev = elevationAt(d);
+      const wx = p[0] - R3D.cx, wy = R3D.cy - p[1], wz = (elev - R3D.elevMin) * R3D.zScale;
+      const top = proj(wx, wy, wz);
+      const foot = proj(wx, wy, 0);
+      items.push({ d: top.d - 1.2, kind: 3, i: i, top: top, foot: foot, R: markerR });
+    });
+
+    items.sort(function (a, b) { return b.d - a.d; });
+
+    const leader = flybyState.leaderIdx;
+    const pulsePh = (performance.now() % 1900) / 1900;
+    for (let k = 0; k < items.length; k++) {
+      const it = items[k];
+      if (it.kind === 0) {
+        /* 고도 커튼 */
+        const fa = floors[it.i], fb = floors[it.j], ta = tops[it.i], tb = tops[it.j];
+        c.beginPath();
+        c.moveTo(fa.x, fa.y); c.lineTo(fb.x, fb.y); c.lineTo(tb.x, tb.y); c.lineTo(ta.x, ta.y);
+        c.closePath();
+        c.fillStyle = (it.a.climb || it.b.climb) ? it.a.climbCol : it.a.floorCol;
+        c.fill();
+      } else if (it.kind === 1) {
+        /* 트랙 세그먼트 */
+        const ta = tops[it.i], tb = tops[it.j];
+        const climb = it.a.climb || it.b.climb;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(ta.x, ta.y); c.lineTo(tb.x, tb.y);
+        if (climb) {
+          c.strokeStyle = 'rgba(245,183,59,.20)';
+          c.lineWidth = trackW + 9;
+          c.stroke();
+          c.strokeStyle = '#F5B73B';
+          c.lineWidth = trackW;
+          c.stroke();
+          c.strokeStyle = 'rgba(255,240,196,.85)';
+          c.lineWidth = Math.max(1.1, trackW * 0.18);
+          c.stroke();
+        } else {
+          c.strokeStyle = '#31537C';
+          c.lineWidth = trackW;
+          c.stroke();
+          c.strokeStyle = 'rgba(186,220,252,.5)';
+          c.lineWidth = Math.max(1.1, trackW * 0.16);
+          c.stroke();
+        }
+      } else if (it.kind === 2) {
+        /* 세로 드롭 라인 */
+        const p0 = floors[it.i], p1 = tops[it.i];
+        c.strokeStyle = track3d[it.i].dropCol;
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y);
+        c.stroke();
+      } else if (it.kind === 3) {
+        /* 라이더: 바닥까지 수직 핀 + 바닥 컬러 링 + 실사 헬멧 마커 */
+        const r = FLYBY_DATA.riders[it.i];
+        const top = it.top, foot = it.foot, rad = it.R;
+        c.strokeStyle = 'rgba(6,11,18,.55)';
+        c.lineWidth = 3.4;
+        c.beginPath(); c.moveTo(foot.x, foot.y); c.lineTo(top.x, top.y); c.stroke();
+        c.globalAlpha = 0.9;
+        c.strokeStyle = r.color;
+        c.lineWidth = 1.8;
+        c.beginPath(); c.moveTo(foot.x, foot.y); c.lineTo(top.x, top.y); c.stroke();
+        c.globalAlpha = 1;
+        const ringR = Math.max(4, rad * 0.4);
+        c.fillStyle = r.color;
+        c.beginPath();
+        c.ellipse(foot.x, foot.y, ringR, Math.max(1.4, ringR * cam.sp), 0, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = 'rgba(8,13,21,.72)';
+        c.lineWidth = 1.2;
+        c.stroke();
+        if (it.i === leader) {
+          c.strokeStyle = r.color;
+          c.globalAlpha = 0.7 * (1 - pulsePh);
+          c.lineWidth = 2.2;
+          c.beginPath();
+          c.arc(top.x, top.y, rad + 3 + pulsePh * 13, 0, Math.PI * 2);
+          c.stroke();
+          c.globalAlpha = 1;
+        }
+        c.save();
+        c.shadowColor = 'rgba(0,0,0,.55)';
+        c.shadowBlur = 8;
+        c.shadowOffsetY = 3;
+        const grad = c.createRadialGradient(top.x - rad * 0.3, top.y - rad * 0.35, rad * 0.1, top.x, top.y, rad);
+        grad.addColorStop(0, '#FFFFFF');
+        grad.addColorStop(0.58, '#DEE8F4');
+        grad.addColorStop(1, '#B3C3D6');
+        c.fillStyle = grad;
+        c.beginPath(); c.arc(top.x, top.y, rad, 0, Math.PI * 2); c.fill();
+        c.restore();
+        c.strokeStyle = r.color;
+        c.lineWidth = 3;
+        c.beginPath(); c.arc(top.x, top.y, rad, 0, Math.PI * 2); c.stroke();
+        const imgKey = helmetImgKeyFor(r.member || r.name);
+        const img = helmetImages[imgKey];
+        if (img && img.complete && img.naturalWidth) {
+          const hw = rad * 1.78, hh = hw * HELMET_IMG_RATIO;
+          c.drawImage(img, top.x - hw / 2, top.y - hh / 2, hw, hh);
+        }
+        markerScreens.push({ x: top.x, y: top.y, r: rad, name: r.name, color: r.color });
       }
     }
 
-    /* CORSO CLIMB 라벨 — 업힐 구간 중간점에서 안쪽으로 */
-    const mid = Track.pointAt((sf + ef) / 2);
-    const lblClimb = svgEl('g', { 'class': 'map-label is-climb' });
-    lblClimb.setAttribute('data-x', (mid[0] - 128).toFixed(1));
-    lblClimb.setAttribute('data-y', (mid[1] + 80).toFixed(1));
-    const tClimb = svgEl('text', { 'text-anchor': 'middle' });
-    tClimb.textContent = FLYBY_DATA.climb.label;
-    lblClimb.appendChild(tClimb);
-    mapLabels.appendChild(lblClimb);
+    drawReplayOverlays(cam, c, markerScreens, trackW);
+  }
 
-    /* START · FINISH 라벨 */
-    const lblStart = svgEl('g', { 'class': 'map-label is-start' });
-    lblStart.setAttribute('data-x', '196');
-    lblStart.setAttribute('data-y', '510');
-    const tStart = svgEl('text', { 'text-anchor': 'middle' });
-    tStart.textContent = 'START · FINISH';
-    lblStart.appendChild(tStart);
-    mapLabels.appendChild(lblStart);
-
-    /* 범례 */
+  /* 정적 DOM: 범례 */
+  function buildMapStatics() {
+    if (!mapLegend) return;
     mapLegend.replaceChildren();
     legendRiderItems.length = 0;
     FLYBY_DATA.riders.forEach(function (r) {
@@ -4432,23 +4692,9 @@ button{font-family:inherit;}
     mapLegend.appendChild(climbItem);
   }
 
-  /* 라이더 마커 + 실시간 순위 행 */
-  const riderMarkers = [];
-  const liveRows = [];
-
+  /* 실시간 순위 행 + 선택 패널 + 속도 버튼 */
   function buildFlybyDom() {
     FLYBY_DATA.riders.forEach(function (r, i) {
-      const g = svgEl('g', { 'class': 'rider-marker', 'data-id': r.id });
-      const pulse = svgEl('circle', { 'class': 'marker-pulse', r: 29, fill: 'none', stroke: r.color, 'stroke-width': 2.4 });
-      /* 밝은 미세 배경 + 선수 컬러 링 — 검정·그레이 헬멧도 어두운 지도 위에서 또렷하게 */
-      const body = svgEl('circle', { 'class': 'marker-body', r: 22.5, fill: 'url(#markerBadgeGrad)', stroke: r.color, 'stroke-width': 3 });
-      const helmet = buildSvgHelmetImage(r.member || r.name, 40);
-      g.appendChild(pulse);
-      g.appendChild(body);
-      g.appendChild(helmet);
-      riderLayer.appendChild(g);
-      riderMarkers.push({ g: g, pulse: pulse, body: body });
-
       const li = el('li', 'live-row');
       li.setAttribute('data-rider', r.id);
       const rank = el('span', 'live-rank', String(i + 1));
@@ -4500,14 +4746,13 @@ button{font-family:inherit;}
     timeline.style.setProperty('--p', '0%');
   }
 
-  /* 속도 버튼 상태(경기재생 + 고도 프로필) 동기화 */
+  /* 속도 버튼 상태 동기화 */
   function applySpeedUI() {
     Array.prototype.forEach.call(speedGroup.children, function (b) {
       const on = Number(b.getAttribute('data-speed')) === flybyState.speed;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if (profSpeedBtn) setText(profSpeedBtn, flybyState.speed + '×');
   }
 
   /* 참여자 선택 패널 (전체 토글 · 개별 체크) */
@@ -4526,7 +4771,7 @@ button{font-family:inherit;}
       check.className = 'rp-check';
       check.checked = true;
       check.setAttribute('data-rider', r.id);
-      check.setAttribute('aria-label', r.name + ' 지도에 표시');
+      check.setAttribute('aria-label', r.name + ' 3D 트랙에 표시');
       const box = el('span', 'rp-box');
       box.setAttribute('aria-hidden', 'true');
       const avatar = el('span', 'rp-avatar');
@@ -4563,7 +4808,7 @@ button{font-family:inherit;}
     syncRiderSelection();
   }
 
-  /* 선택 상태를 패널·지도 마커·범례·실시간 순위 보드에 반영 */
+  /* 선택 상태를 패널·범례·실시간 순위 보드에 반영 */
   function syncRiderSelection() {
     const total = FLYBY_DATA.riders.length;
     let shown = 0;
@@ -4578,7 +4823,6 @@ button{font-family:inherit;}
         row.el.classList.toggle('is-on', on);
         row.check.checked = on;
       }
-      if (riderMarkers[i]) riderMarkers[i].g.style.display = on ? '' : 'none';
       if (legendRiderItems[i]) legendRiderItems[i].classList.toggle('is-off', !on);
       if (liveRows[i]) liveRows[i].el.classList.toggle('is-hidden', !on);
     });
@@ -4586,36 +4830,17 @@ button{font-family:inherit;}
     setText(ridersCount, shown + '/' + total + '명 표시');
     if (mapEmpty) mapEmpty.hidden = shown > 0;
     if (liveEmpty) liveEmpty.hidden = shown > 0;
-    flybyState.leaderIdx = -1; /* 선택 변경 시 선두 마커를 다시 맨 위로 */
-    profLeaderIdx = -1;
   }
 
-  function measureMap() {
-    const rect = mapSvg.getBoundingClientRect();
-    if (rect.width > 0) {
-      mapScale = Math.min(3.0, Math.max(0.8, 800 / rect.width));
-    }
-    return mapScale;
-  }
-
-  function applyMapTransforms() {
-    Array.prototype.forEach.call(mapLabels.children, function (g) {
-      g.setAttribute('transform', 'translate(' + g.getAttribute('data-x') + ' ' + g.getAttribute('data-y') + ') scale(' + mapScale.toFixed(3) + ')');
-    });
-    startMarker.setAttribute('transform', 'translate(' + startPos[0].toFixed(1) + ' ' + startPos[1].toFixed(1) + ') rotate(' + startAng.toFixed(1) + ') scale(' + mapScale.toFixed(3) + ')');
-  }
-
-  /* 현재 시각 기준으로 마커·순위·시계·슬라이더 갱신 */
+  /* 현재 시각 기준으로 3D 씬·순위·시계·슬라이더 갱신 */
   function renderFlyby() {
     const t = flybyState.time;
     const allInfos = FLYBY_DATA.riders.map(function (r, i) {
       const d = riderDistance(r, t);
       const finished = t >= r.finishSec;
-      const frac = Math.min(1, Math.max(0, d / FLYBY_DATA.courseKm));
-      const p = Track.pointAt(frac);
-      return { r: r, i: i, d: d, finished: finished, x: p[0], y: p[1] };
+      return { r: r, i: i, d: d, finished: finished };
     });
-    /* 참여자 패널에서 켜 둔 라이더만 지도·순위에 반영 */
+    /* 참여자 패널에서 켜 둔 라이더만 3D 트랙·순위에 반영 */
     const infos = allInfos.filter(function (info) { return !!flybyState.visible[info.i]; });
 
     /* 순위: 현재 거리 내림차순, 같으면 완주 시간이 빠른 순 */
@@ -4625,22 +4850,7 @@ button{font-family:inherit;}
     });
     const leader = order.length ? order[0] : null;
     const leaderD = leader ? leader.d : 0;
-
-    allInfos.forEach(function (info) {
-      const mk = riderMarkers[info.i];
-      mk.g.setAttribute('transform', 'translate(' + info.x.toFixed(1) + ' ' + info.y.toFixed(1) + ') scale(' + mapScale.toFixed(3) + ')');
-      const isLeader = !!leader && info.i === leader.i;
-      mk.g.classList.toggle('is-leader', isLeader);
-    });
-    /* 선두 마커를 맨 위로 */
-    if (leader) {
-      if (flybyState.leaderIdx !== leader.i) {
-        riderLayer.appendChild(riderMarkers[leader.i].g);
-        flybyState.leaderIdx = leader.i;
-      }
-    } else {
-      flybyState.leaderIdx = -1;
-    }
+    flybyState.leaderIdx = leader ? leader.i : -1;
 
     order.forEach(function (info, idx) {
       const row = liveRows[info.i];
@@ -4671,7 +4881,7 @@ button{font-family:inherit;}
     timeline.value = String(Math.floor(t));
     timeline.style.setProperty('--p', (t / FLYBY_MAX * 100).toFixed(2) + '%');
     timeline.setAttribute('aria-valuetext', fmtClock(t) + ' / ' + fmtClock(FLYBY_MAX));
-    renderProfile();
+    drawReplay3D();
   }
 
   function setPlayState(playing) {
@@ -4680,12 +4890,6 @@ button{font-family:inherit;}
     playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     playBtn.setAttribute('aria-label', playing ? '리플레이 일시정지' : '리플레이 재생');
     setText(playLabel, playing ? '일시정지' : (flybyState.time >= FLYBY_MAX ? '다시 보기' : '재생'));
-    if (profPlayBtn) {
-      profPlayBtn.classList.toggle('is-playing', playing);
-      profPlayBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      profPlayBtn.setAttribute('aria-label', playing ? '고도 프로필 리플레이 정지' : '고도 프로필 리플레이 재생');
-      setText(profPlayLabel, playing ? '정지' : (flybyState.time >= FLYBY_MAX ? '다시 보기' : '재생'));
-    }
   }
 
   function pauseFlyby() {
@@ -4744,144 +4948,104 @@ button{font-family:inherit;}
   });
 
   /* ════════════════════════════════════════════════════════════════════
-     COURSE PROFILE — 고도 곡선 위 완주자 리플레이 (경기재생과 시점·참여자 공유)
+     3D 카메라 — 드래그 회전 · 3D 기본 / 탑뷰 토글
      ════════════════════════════════════════════════════════════════════ */
-  const profSvg = document.querySelector('.profile svg');
-  const profileLine = document.getElementById('profileLine');
-  const profileRiders = document.getElementById('profileRiders');
-  const profCursorLine = document.getElementById('profCursorLine');
-  const profPlayBtn = document.getElementById('profPlayBtn');
-  const profPlayLabel = document.getElementById('profPlayLabel');
-  const profTimeline = document.getElementById('profTimeline');
-  const profClockNow = document.getElementById('profClockNow');
-  const profSpeedBtn = document.getElementById('profSpeedBtn');
-  const profMarkers = [];
-  let profLen = 0;
-  let profScale = 1;
-  let profLeaderIdx = -1;
+  const view3dBtn = document.getElementById('view3dBtn');
+  const viewTopBtn = document.getElementById('viewTopBtn');
+  let replayViewTween = 0;
 
-  function measureProfile() {
-    if (!profSvg) return;
-    const rect = profSvg.getBoundingClientRect();
-    const cs = window.getComputedStyle(profSvg);
-    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-    const rawW = rect.width - padX;
-    const w = rawW > 0 ? rawW : 320; /* 그래프 실제 그리기 폭(px) */
-    const targetR = w < 520 ? 18 : 23; /* 화면 기준 마커 반지름(px) — 모바일 36px · 데스크톱 46px 지름 */
-    profScale = targetR * (800 / w) / 22.5;
+  function syncViewButtons() {
+    const isDef = Math.abs(replayView.yaw - REPLAY_DEFAULT.yaw) < 0.04 && Math.abs(replayView.pitch - REPLAY_DEFAULT.pitch) < 0.04;
+    const isTop = Math.abs(replayView.pitch - REPLAY_TOP.pitch) < 0.02;
+    if (view3dBtn) {
+      view3dBtn.classList.toggle('is-active', isDef);
+      view3dBtn.setAttribute('aria-pressed', isDef ? 'true' : 'false');
+    }
+    if (viewTopBtn) {
+      viewTopBtn.classList.toggle('is-active', isTop);
+      viewTopBtn.setAttribute('aria-pressed', isTop ? 'true' : 'false');
+    }
   }
 
-  function buildProfileReplay() {
-    if (!profileLine || !profileRiders) return;
-    profLen = profileLine.getTotalLength();
-    profileRiders.replaceChildren();
-    profMarkers.length = 0;
-    FLYBY_DATA.riders.forEach(function (r, i) {
-      const g = svgEl('g', { 'class': 'prof-rider', 'data-id': r.id });
-      const inner = svgEl('g', { 'class': 'prof-rider-inner' });
-      const halo = svgEl('circle', { 'class': 'prof-rider-halo', r: 30, fill: r.color });
-      const body = svgEl('circle', { 'class': 'prof-rider-body', r: 22.5, fill: 'url(#profBadgeGrad)', stroke: r.color, 'stroke-width': 3 });
-      const helmet = buildSvgHelmetImage(r.member || r.name, 40);
-      inner.appendChild(halo);
-      inner.appendChild(body);
-      inner.appendChild(helmet);
-      inner.setAttribute('transform', 'scale(' + profScale.toFixed(3) + ')');
-      g.appendChild(inner);
-      profileRiders.appendChild(g);
-      profMarkers.push({ g: g, inner: inner });
-    });
-    if (profTimeline) {
-      profTimeline.min = '0';
-      profTimeline.max = String(FLYBY_MAX);
-      profTimeline.value = '0';
-      profTimeline.style.setProperty('--p', '0%');
+  function animateReplayView(target) {
+    if (replayViewTween) cancelAnimationFrame(replayViewTween);
+    replayViewTween = 0;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      replayView.yaw = target.yaw;
+      replayView.pitch = target.pitch;
+      syncViewButtons();
+      drawReplay3D();
+      return;
     }
-    if (profSpeedBtn) setText(profSpeedBtn, flybyState.speed + '×');
-  }
-
-  function renderProfile() {
-    if (!profileLine || !profileRiders) return;
-    const t = flybyState.time;
-    let leader = null;
-    FLYBY_DATA.riders.forEach(function (r, i) {
-      const mk = profMarkers[i];
-      if (!mk) return;
-      const on = !!flybyState.visible[i];
-      if (!on) {
-        mk.g.style.display = 'none';
-        mk.g.classList.remove('is-leader');
-        return;
-      }
-      mk.g.style.display = '';
-      const d = riderDistance(r, t);
-      const frac = Math.min(1, Math.max(0, d / FLYBY_DATA.courseKm));
-      const pt = profileLine.getPointAtLength(profLen * frac);
-      mk.g.setAttribute('transform', 'translate(' + pt.x.toFixed(1) + ' ' + pt.y.toFixed(1) + ')');
-      if (!leader || d > leader.d) leader = { i: i, d: d, x: pt.x };
-    });
-    if (leader) {
-      if (profLeaderIdx !== leader.i) {
-        profileRiders.appendChild(profMarkers[leader.i].g);
-        profLeaderIdx = leader.i;
-      }
-      profMarkers.forEach(function (mk, i) { mk.g.classList.toggle('is-leader', i === leader.i); });
-      if (profCursorLine) {
-        profCursorLine.setAttribute('x1', leader.x.toFixed(1));
-        profCursorLine.setAttribute('x2', leader.x.toFixed(1));
-        profCursorLine.setAttribute('opacity', '0.55');
-      }
-    } else {
-      profLeaderIdx = -1;
-      if (profCursorLine) profCursorLine.setAttribute('opacity', '0');
-    }
-    if (profTimeline) {
-      profTimeline.value = String(Math.floor(t));
-      profTimeline.style.setProperty('--p', (t / FLYBY_MAX * 100).toFixed(2) + '%');
-      profTimeline.setAttribute('aria-valuetext', fmtClock(t) + ' / ' + fmtClock(FLYBY_MAX));
-    }
-    if (profClockNow) setText(profClockNow, fmtClock(t));
-  }
-
-  if (profPlayBtn) {
-    profPlayBtn.addEventListener('click', function () {
-      if (flybyState.playing) {
-        pauseFlyby();
+    const from = { yaw: replayView.yaw, pitch: replayView.pitch };
+    let dyaw = target.yaw - from.yaw;
+    while (dyaw > Math.PI) dyaw -= Math.PI * 2;
+    while (dyaw < -Math.PI) dyaw += Math.PI * 2;
+    const start = performance.now();
+    const dur = 380;
+    function step(ts) {
+      const k = Math.max(0, Math.min(1, (ts - start) / dur));
+      const e = 1 - Math.pow(1 - k, 3);
+      replayView.yaw = from.yaw + dyaw * e;
+      replayView.pitch = from.pitch + (target.pitch - from.pitch) * e;
+      drawReplay3D();
+      if (k < 1) {
+        replayViewTween = requestAnimationFrame(step);
       } else {
-        startFlyby();
+        replayViewTween = 0;
+        replayView.yaw = target.yaw;
+        replayView.pitch = target.pitch;
+        syncViewButtons();
+        drawReplay3D();
       }
-    });
+    }
+    replayViewTween = requestAnimationFrame(step);
   }
 
-  if (profTimeline) {
-    profTimeline.addEventListener('input', function () {
-      const v = Number(profTimeline.value);
-      if (!isFinite(v)) return;
-      flybyState.time = Math.max(0, Math.min(FLYBY_MAX, v));
-      flybyState.lastTs = 0;
-      if (!flybyState.playing) setPlayState(false);
-      renderFlyby();
+  let replayDrag = null;
+  function initReplayControls() {
+    if (view3dBtn) view3dBtn.addEventListener('click', function () { animateReplayView(REPLAY_DEFAULT); });
+    if (viewTopBtn) viewTopBtn.addEventListener('click', function () { animateReplayView(REPLAY_TOP); });
+    if (!replayCanvas) return;
+    replayCanvas.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (replayViewTween) { cancelAnimationFrame(replayViewTween); replayViewTween = 0; }
+      replayDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: replayView.yaw, pitch: replayView.pitch };
+      try { replayCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      replayCanvas.classList.add('is-dragging');
+      e.preventDefault();
     });
-  }
-
-  if (profSpeedBtn) {
-    profSpeedBtn.addEventListener('click', function () {
-      const speeds = FLYBY_DATA.speeds;
-      const idx = speeds.indexOf(flybyState.speed);
-      flybyState.speed = speeds[(idx + 1) % speeds.length];
-      applySpeedUI();
+    replayCanvas.addEventListener('pointermove', function (e) {
+      if (!replayDrag || e.pointerId !== replayDrag.id) return;
+      const dx = e.clientX - replayDrag.x;
+      const dy = e.clientY - replayDrag.y;
+      replayView.yaw = replayDrag.yaw + dx * 0.0078;
+      replayView.pitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, replayDrag.pitch - dy * 0.0062));
+      syncViewButtons();
+      drawReplay3D();
     });
+    function endDrag(e) {
+      if (!replayDrag) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== replayDrag.id) return;
+      replayDrag = null;
+      replayCanvas.classList.remove('is-dragging');
+    }
+    replayCanvas.addEventListener('pointerup', endDrag);
+    replayCanvas.addEventListener('pointercancel', endDrag);
+    replayCanvas.addEventListener('lostpointercapture', endDrag);
   }
 
   window.addEventListener('resize', function () {
-    measureMap();
-    applyMapTransforms();
-    renderFlyby();
-    measureProfile();
-    profMarkers.forEach(function (mk) {
-      mk.inner.setAttribute('transform', 'scale(' + profScale.toFixed(3) + ')');
-    });
-    renderProfile();
+    resizeReplayCanvas();
+    requestReplayDraw();
   });
+  if (typeof ResizeObserver !== 'undefined' && replayCanvas) {
+    const replayRO = new ResizeObserver(function () {
+      if (resizeReplayCanvas()) drawReplay3D();
+    });
+    replayRO.observe(replayCanvas);
+  }
 
   /* ════════════════════════════════════════════════════════════════════
      히어로 우측 — 직전 대회 포디엄 (최신 완료 회차 상위 3명 자동 반영)
@@ -5364,20 +5528,10 @@ button{font-family:inherit;}
 
   buildMapStatics();
   buildFlybyDom();
-  measureProfile();
-  buildProfileReplay();
-  measureMap();
-  applyMapTransforms();
+  initReplayControls();
+  resizeReplayCanvas();
+  syncViewButtons();
   renderFlyby();
-
-  if (typeof ResizeObserver !== 'undefined') {
-    const ro = new ResizeObserver(function () {
-      measureMap();
-      applyMapTransforms();
-      renderFlyby();
-    });
-    ro.observe(mapSvg);
-  }
 })();
 </script>
 </body>
