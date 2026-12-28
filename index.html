@@ -902,14 +902,32 @@ button{font-family:inherit;}
 }
 .cell{min-width:0;}
 .cell-rank{grid-area:rank;}
+.helmet-ico{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  line-height:0;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55));
+}
+.helmet-ico svg{display:block;}
+.helmet-icon{display:block;}
 .cell-name{
   grid-area:name;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
   font-size:18px;
   font-weight:700;
   color:var(--ink);
   white-space:nowrap;
+}
+.cell-name-txt{
+  min-width:0;
   overflow:hidden;
   text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .cell-name .team{
   font-size:14px;
@@ -1213,7 +1231,7 @@ button{font-family:inherit;}
   color:var(--cyan-l);
 }
 
-/* ── 플라이바이 ───────────────────────────────────────────────────────── */
+/* ── 경기재생 ───────────────────────────────────────────────────────── */
 .flyby-notice{
   margin:0 2px 10px;
   font-size:14.5px;
@@ -1381,7 +1399,7 @@ button{font-family:inherit;}
   color:var(--gray);
 }
 
-/* ── 플라이바이 참여자 선택 패널 (스트라바 Flyby 스타일) ───────────────── */
+/* ── 경기재생 참여자 선택 패널 (스트라바 Flyby 스타일) ───────────────── */
 .riders-head{
   display:flex;
   align-items:center;
@@ -1498,17 +1516,14 @@ button{font-family:inherit;}
 .rp-check:focus-visible + .rp-box{outline:2px solid var(--cyan-l); outline-offset:2px;}
 .rp-avatar{
   flex:none;
-  width:26px;
-  height:26px;
+  width:30px;
+  height:30px;
   border-radius:50%;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  font-size:13px;
-  font-weight:800;
-  line-height:1;
-  color:#0A1018;
-  box-shadow:0 0 0 1.5px rgba(255,255,255,.18);
+  background:radial-gradient(circle at 50% 42%, #162233 0%, #0B111A 78%);
+  box-shadow:0 0 0 1.8px var(--rc, rgba(255,255,255,.28)), inset 0 0 0 1px rgba(255,255,255,.08);
   transition:filter .18s ease, opacity .18s ease;
 }
 .rp-name{
@@ -2046,14 +2061,21 @@ button{font-family:inherit;}
 }
 .sr-name{
   grid-area:name;
+  display:flex;
+  align-items:center;
+  gap:6px;
   min-width:0;
   font-size:17.5px;
   font-weight:800;
   color:var(--ink);
   line-height:1.25;
   white-space:nowrap;
+}
+.sr-name-txt{
+  min-width:0;
   overflow:hidden;
   text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .sr-name .team{
   font-size:13px;
@@ -2388,7 +2410,7 @@ button{font-family:inherit;}
   color:var(--gray);
 }
 
-/* ── 플라이바이 공개 설정 안내 ────────────────────────────────────────── */
+/* ── 경기재생 공개 설정 안내 ────────────────────────────────────────── */
 .flyby-privacy{
   margin:0 0 12px;
   padding:14px 16px 13px;
@@ -2462,7 +2484,7 @@ button{font-family:inherit;}
   vertical-align:1px;
 }
 
-/* ── 겨울 시즌 누적 · 플라이바이 안내 (넓은 화면) ────────────────────── */
+/* ── 겨울 시즌 누적 · 경기재생 안내 (넓은 화면) ────────────────────── */
 @media (min-width:520px){
   .sr-stats{justify-content:flex-start; gap:22px;}
 }
@@ -2747,7 +2769,7 @@ button{font-family:inherit;}
     <!-- ── 탭 ───────────────────────────────────────────────────────── -->
     <div class="tabs" role="tablist" aria-label="레이스 보드 보기">
       <button type="button" class="tab is-active" role="tab" id="tab-records" aria-selected="true" aria-controls="panel-records" tabindex="0">회차별 기록</button>
-      <button type="button" class="tab" role="tab" id="tab-flyby" aria-selected="false" aria-controls="panel-flyby" tabindex="-1">플라이바이</button>
+      <button type="button" class="tab" role="tab" id="tab-flyby" aria-selected="false" aria-controls="panel-flyby" tabindex="-1">경기재생</button>
       <button type="button" class="tab" role="tab" id="tab-season" aria-selected="false" aria-controls="panel-season" tabindex="-1">겨울 시즌 누적</button>
     </div>
 
@@ -2835,14 +2857,14 @@ button{font-family:inherit;}
       </section>
     </section>
 
-    <!-- ── 탭 2: 플라이바이 ──────────────────────────────────────────── -->
+    <!-- ── 탭 2: 경기재생 ──────────────────────────────────────────── -->
     <section id="panel-flyby" class="tab-panel" role="tabpanel" aria-labelledby="tab-flyby" hidden>
-      <div class="card flyby-privacy" role="note" aria-label="스트라바 플라이바이 공개 설정 안내">
+      <div class="card flyby-privacy" role="note" aria-label="스트라바 Flyby 공개 설정 안내">
         <div class="flyby-privacy-head">
           <span class="flyby-privacy-badge">참여 조건</span>
-          <p class="flyby-privacy-title">스트라바 <strong>플라이바이(Flyby) 공개</strong> 설정이 필요해요</p>
+          <p class="flyby-privacy-title">스트라바 <strong>Flyby 공개</strong> 설정이 필요해요</p>
         </div>
-        <p class="flyby-privacy-desc"><strong>스트라바(Strava)에서 Flyby를 '공개(Everyone)'로 설정해 둔 분만</strong> 이 화면에 함께 표시됩니다. 활동 공개 범위도 'Everyone'이어야 보여요.</p>
+        <p class="flyby-privacy-desc"><strong>스트라바(Strava)에서 Flyby를 '공개(Everyone)'로 설정해 둔 분만</strong> 이 화면(경기재생)에 함께 표시됩니다. 활동 공개 범위도 'Everyone'이어야 보여요.</p>
         <p class="flyby-privacy-path"><span class="flyby-privacy-path-k">설정 경로</span> 스트라바 앱/웹 → 설정 → 공개 범위 관리(Privacy Controls) → Flyby → Everyone(모두)</p>
       </div>
 
@@ -2853,7 +2875,7 @@ button{font-family:inherit;}
           <div class="board-head">
             <div class="board-title">
               <span class="live-dot cyan" aria-hidden="true"></span>
-              <span class="board-title-en">FLYBY REPLAY</span>
+              <span class="board-title-en">RACE REPLAY</span>
               <span class="board-title-kr">| Tour de Corse · 2바퀴</span>
             </div>
             <span class="pill-sample">예시 화면</span>
@@ -2892,7 +2914,7 @@ button{font-family:inherit;}
             <span class="riders-all-box" aria-hidden="true"></span>
             <span class="riders-all-txt">전체</span>
           </button>
-          <ul id="riderPicker" class="rider-picker" role="list" aria-label="플라이바이 참여자 선택"></ul>
+          <ul id="riderPicker" class="rider-picker" role="list" aria-label="경기재생 참여자 선택"></ul>
         </div>
 
         <div class="card live-card">
@@ -3022,6 +3044,152 @@ button{font-family:inherit;}
     return CATEGORIES[0];
   }
 
+
+  /* ════════════════════════════════════════════════════════════════════
+     RCS 회원 시그니처 헬멧 — work/rcs/member_helmets.md 확정 20명
+     · renderHelmetIcon(memberOrKey, size) : 인라인 SVG 로드 헬멧 아이콘
+     · 확정 회원은 실제 색상·투톤·벤트·포인트를, 미확정 회원은 기본 중립 헬멧을 그립니다.
+     ════════════════════════════════════════════════════════════════════ */
+  const MEMBER_HELMETS = {
+    '이종남': { desc: '흰색 · KASK Utopia', ids: ['JN.L[RCS]', 'Jack .L'], base: '#FFFFFF', base2: '#E2EBF6', vents: '#223043', rim: '#C3CFDD', gloss: true },
+    '노정림': { desc: '노란색 · KASK Trenta', ids: ['J Rim'], base: '#FFD93B', base2: '#F0AE00', vents: '#3A2E05', rim: '#B98400', gloss: true },
+    '조동현': { desc: '버건디·블랙 투톤 (유광) · MET', ids: ['DH CHO[RCS]'], base: '#8E2434', base2: '#5C1220', rear: '#11151B', vents: '#151016', rim: '#0D1116', gloss: true },
+    '홍순권': { desc: '그레이(건메탈/다크 실버) 유광 · MET', ids: ['Soonkwon 홍Hong[RCS]', 'Soonkwon 홍Hong'], base: '#8792A0', base2: '#3B4450', vents: '#121922', rim: '#1C242E', gloss: true },
+    '조성범': { desc: '화이트·실버·그레이/블랙 투톤 + 빨간 턱끈·후면 레드 포인트 · MET', base: '#FFFFFF', base2: '#E6EBF2', mid: '#B7C1CE', rear: '#2B333E', vents: '#141A22', rim: '#3B4551', strap: '#E53935', dot: [12.4, 20.2, 2.5, '#E53935'], gloss: true },
+    '서지우': { desc: '화이트·블랙 라인 · ABUS GameChanger', base: '#FFFFFF', base2: '#E8EDF4', line: '#141A22', vents: '#141A22', rim: '#141A22', gloss: true },
+    '전대현': { desc: '블랙→터쿼이즈 그라데이션 + 레드·옐로우 포인트 + 뒷면 흰 구름 · SPECIALIZED', stops: [[0, '#12161D'], [0.42, '#1C7F95'], [0.78, '#2EC2E0'], [1, '#7FE4F7']], gradDir: 'h', vents: '#0A1016', rim: '#0B1218', topAccent: '#FFD21E', frontAccent: '#E8343A', cloud: true, gloss: false },
+    '김성진': { desc: '실버(화이트) · 상단 Red Bull Racing 로고 + 블랙 림 · HJC', ids: ['seongjin Kim[RCS]'], base: '#F3F6FA', base2: '#A9B6C6', vents: '#141A21', rim: '#141A21', redbull: true, gloss: true },
+    '전정민': { desc: '화이트 에어로 + 뒷면 형광 옐로우 포인트', base: '#FFFFFF', base2: '#E9EEF5', rear: '#D8FF3F', vents: '#1A212B', rim: '#1B222C', gloss: true },
+    '권남희': { desc: '화이트 에어로 (유광) · 블랙 벤트', ids: ['kwon namhi'], base: '#FFFFFF', base2: '#E5ECF5', vents: '#0E1319', rim: '#D3DCE7', gloss: true },
+    '손창길': { desc: '화이트 · 블랙 KASK 로고 · KASK', ids: ['changkil son'], base: '#FFFFFF', base2: '#E7EDF5', vents: '#161D26', rim: '#C9D3DF', logo: '#141A22', gloss: true },
+    '정정희': { desc: '블랙 (유광) · 화이트 로고 · KPLUS', base: '#2B333E', base2: '#0B0F15', vents: '#05080C', rim: '#05080C', logo: '#F4F8FD', gloss: true, glossOpacity: 0.2 },
+    '김건희': { desc: '화이트 · 블랙 벤트 슬롯', base: '#FFFFFF', base2: '#E9EEF5', vents: '#0F141B', rim: '#D5DDE7', gloss: false },
+    '조성일': { desc: '화이트 · 블랙 벤트 · KASK', base: '#FAFCFF', base2: '#E3EAF3', vents: '#0F141B', rim: '#1B222C', logo: '#141A22', gloss: true },
+    '공우경': { desc: '화이트 에어로 · 블랙 스트라이프 · ABUS', base: '#FFFFFF', base2: '#E7EDF5', stripe: '#141A22', vents: '#1A222C', rim: '#C8D2DE', gloss: true },
+    '이상아': { desc: '화이트 · 블랙 가로 벤트 스트라이프', ids: ['Lee sangaRCS'], base: '#FFFFFF', base2: '#E9EEF5', hstripes: true, hstripeColor: '#11161D', rim: '#D5DDE7', gloss: false },
+    '고성제': { desc: '화이트 · 블랙 림/벤트 + 상단 레드 포인트 · HJC', base: '#FFFFFF', base2: '#E8EEF6', vents: '#11161D', rim: '#11161D', topAccent: '#E12D33', gloss: true },
+    '김영희': { desc: '라이트 그레이/화이트 · 블랙 벤트', ids: ['Kim, young-hee Team_rcs', 'Kim young-hee Team_rcs'], base: '#F1F4F8', base2: '#CBD4E0', vents: '#131922', rim: '#B7C2D0', gloss: false },
+    '김선아': { desc: '그레이 상단 · 더스티 핑크 측면 투톤 · 블랙 벤트 · 버건디 포인트', ids: ['sunah Kim'], base: '#B97A8F', base2: '#9A5F77', top: '#8D96A5', vents: '#14181F', rim: '#7A2E3E', gloss: false },
+    '유진성': { desc: '올 화이트 (유광) · 블랙 벤트 안쪽', base: '#FFFFFF', base2: '#EDF1F7', vents: '#0B0F15', rim: '#DCE4EE', gloss: true, glossOpacity: 0.5 },
+    '한남영': { desc: '올 블랙 (유광) 에어로 · 측면 메시/벌집 벤트 · 상단 화이트 로고', base: '#2A303A', base2: '#090C11', vents: '#04060A', rim: '#04060A', gloss: true, glossOpacity: 0.22, mesh: true, skipVents: true, topLogo: '#F4F8FD' }
+  };
+  const DEFAULT_HELMET = { desc: '기본 헬멧 (미확정)', isDefault: true, base: '#9AA6B5', base2: '#56616F', vents: '#1B2531', rim: '#303B48', gloss: false };
+
+  const HELMET_SHELL = 'M59 27.6 C58.8 20.4 54.4 13.8 46.6 10.4 C37.6 6.6 25.2 6.9 16.4 12 C9.6 16 5.4 21.8 5.8 27.8 C6 31.4 9.4 33.6 14.2 33.9 L46.8 33.9 C53 33.9 57.8 32 59 27.6 Z';
+  const HELMET_TOP = 'M0 0 H64 V14.6 C48 11.6 20 12.6 0 17.4 Z';
+  const HELMET_MID = 'M18.4 0 H30.4 C24.4 12 24.4 27 28.2 40 H16.2 C13.4 27 13.8 12 18.4 0 Z';
+  const HELMET_REAR = 'M0 0 H23 C18 12 18 27 21.6 40 H0 Z';
+  const HELMET_STRIPE = 'M29 0 H39 C34 13 27 27 15 40 H5 C17 27 24 13 29 0 Z';
+  const HELMET_LINE = 'M31.6 0 H35.4 C31.6 13 24.6 27 12.8 40 H9 C20.8 27 27.8 13 31.6 0 Z';
+  const HELMET_TOP_ACCENT = 'M36.6 10.2 C42 10.6 47.2 12.2 51.2 14.6 L48.8 17.2 C44.8 14.8 40.2 13.2 35.6 12.8 Z';
+  const HELMET_FRONT_ACCENT = 'M50.4 17.4 C54.6 19.8 57.6 23.4 58.8 27.4 L54.8 26.6 C53.8 23.4 51.8 20.4 48.8 18.4 Z';
+  const HELMET_RIM = 'M7.2 31.6 C10.4 33.3 12.6 33.8 14.6 33.9 L47 33.9 C52.2 33.9 56.8 32.2 58.6 29.6';
+  const HELMET_GLOSS = 'M17.6 14.2 C24 10.1 36 9.4 45.4 12.2 C36.4 11.2 25.4 11.8 19.4 15.4 Z';
+  const HELMET_VENTS = [
+    [47.8, 17.2, 5.0, 1.5, 34],
+    [38.6, 14.0, 6.2, 1.6, 16],
+    [28.4, 13.6, 6.0, 1.6, 4],
+    [18.8, 16.8, 5.0, 1.5, -14]
+  ];
+  let helmetIconSeq = 0;
+
+  function helmetSpecFor(memberOrKey) {
+    if (!memberOrKey) return DEFAULT_HELMET;
+    let key = memberOrKey;
+    if (typeof memberOrKey === 'object') key = memberOrKey.member || memberOrKey.helmet || memberOrKey.key || memberOrKey.name || memberOrKey.id || '';
+    key = String(key).trim();
+    if (!key) return DEFAULT_HELMET;
+    if (MEMBER_HELMETS[key]) return MEMBER_HELMETS[key];
+    const lower = key.toLowerCase();
+    const names = Object.keys(MEMBER_HELMETS);
+    for (let i = 0; i < names.length; i++) {
+      const spec = MEMBER_HELMETS[names[i]];
+      if (spec.ids) {
+        for (let j = 0; j < spec.ids.length; j++) {
+          if (String(spec.ids[j]).toLowerCase() === lower) return spec;
+        }
+      }
+    }
+    return DEFAULT_HELMET;
+  }
+
+  /* 인라인 SVG 로드 헬멧 아이콘 — memberOrKey 는 회원 이름·MyWhoosh ID·{member} 객체 모두 가능 */
+  function renderHelmetIcon(memberOrKey, size, forSvgEmbed) {
+    const spec = helmetSpecFor(memberOrKey);
+    const px = Number(size) > 0 ? Number(size) : 24;
+    const h = Math.round(px * 44 / 64 * 100) / 100;
+    const uid = 'hlm' + (++helmetIconSeq);
+    const clipId = uid + 'c';
+    const gradId = uid + 'g';
+    const out = [];
+    out.push('<defs><clipPath id="' + clipId + '"><path d="' + HELMET_SHELL + '"/></clipPath>');
+    if (spec.stops) {
+      out.push('<linearGradient id="' + gradId + '" x1="0" y1="0" x2="' + (spec.gradDir === 'h' ? '1' : '0') + '" y2="' + (spec.gradDir === 'h' ? '0' : '1') + '">');
+      spec.stops.forEach(function (st) { out.push('<stop offset="' + st[0] + '" stop-color="' + st[1] + '"/>'); });
+      out.push('</linearGradient>');
+    } else if (spec.base2) {
+      out.push('<linearGradient id="' + gradId + '" x1="0" y1="0" x2="' + (spec.gradDir === 'h' ? '1' : '0') + '" y2="' + (spec.gradDir === 'h' ? '0' : '1') + '">' +
+        '<stop offset="0%" stop-color="' + spec.base + '"/><stop offset="100%" stop-color="' + spec.base2 + '"/></linearGradient>');
+    }
+    out.push('</defs>');
+    out.push('<path d="' + HELMET_SHELL + '" fill="' + (spec.stops || spec.base2 ? 'url(#' + gradId + ')' : spec.base) + '"/>');
+    out.push('<g clip-path="url(#' + clipId + ')">');
+    if (spec.top) out.push('<path d="' + HELMET_TOP + '" fill="' + spec.top + '"/>');
+    if (spec.mid) out.push('<path d="' + HELMET_MID + '" fill="' + spec.mid + '"/>');
+    if (spec.rear) out.push('<path d="' + HELMET_REAR + '" fill="' + spec.rear + '"/>');
+    if (spec.stripe) out.push('<path d="' + HELMET_STRIPE + '" fill="' + spec.stripe + '"/>');
+    if (spec.line) out.push('<path d="' + HELMET_LINE + '" fill="' + spec.line + '"/>');
+    if (spec.hstripes) {
+      const hc = spec.hstripeColor || spec.vents;
+      out.push('<g fill="' + hc + '"><rect x="2" y="15.6" width="60" height="3" rx="1.5"/><rect x="2" y="21.4" width="60" height="3" rx="1.5"/><rect x="2" y="27.2" width="60" height="3" rx="1.5"/></g>');
+    }
+    if (spec.topAccent) out.push('<path d="' + HELMET_TOP_ACCENT + '" fill="' + spec.topAccent + '"/>');
+    if (spec.frontAccent) out.push('<path d="' + HELMET_FRONT_ACCENT + '" fill="' + spec.frontAccent + '"/>');
+    if (spec.cloud) {
+      out.push('<g fill="#F8FAFC" opacity=".92"><ellipse cx="11" cy="26.4" rx="4.2" ry="2.4"/><ellipse cx="15.6" cy="24.2" rx="3.4" ry="2.1"/><ellipse cx="16.4" cy="27.6" rx="3.8" ry="2.2"/></g>');
+    }
+    if (!spec.hstripes && !spec.skipVents) {
+      const vc = spec.vents || '#1B2430';
+      out.push('<g fill="' + vc + '">');
+      HELMET_VENTS.forEach(function (v) {
+        out.push('<ellipse cx="' + v[0] + '" cy="' + v[1] + '" rx="' + v[2] + '" ry="' + v[3] + '" transform="rotate(' + v[4] + ' ' + v[0] + ' ' + v[1] + ')"/>');
+      });
+      out.push('</g>');
+    }
+    if (spec.mesh) {
+      /* 측면 메시/벌집 벤트 */
+      const cells = [[23.4, 23.0], [28.4, 23.0], [33.4, 23.0], [38.4, 23.0], [43.4, 23.0], [25.9, 27.2], [30.9, 27.2], [35.9, 27.2], [40.9, 27.2], [45.9, 27.2], [23.4, 31.3], [28.4, 31.3], [33.4, 31.3], [38.4, 31.3], [43.4, 31.3]];
+      out.push('<g fill="' + (spec.vents || '#04060A') + '" stroke="rgba(255,255,255,.14)" stroke-width=".5">');
+      cells.forEach(function (c) {
+        const pts = [];
+        for (let k = 0; k < 6; k++) {
+          const a = Math.PI / 3 * k + Math.PI / 6;
+          pts.push((c[0] + Math.cos(a) * 1.95).toFixed(1) + ',' + (c[1] + Math.sin(a) * 1.95).toFixed(1));
+        }
+        out.push('<polygon points="' + pts.join(' ') + '"/>');
+      });
+      out.push('</g>');
+    }
+    if (spec.topLogo) {
+      out.push('<g fill="' + spec.topLogo + '" transform="translate(30.2 9.9)"><path d="M0 2.7 L2.5 0.4 L5 2.7 L4 3.5 L2.5 2.1 L1 3.5 Z"/><path d="M6.4 2.7 L8 1.1 L9.6 2.7 L8.6 3.5 L8 2.8 L7.4 3.5 Z"/></g>');
+    }
+    if (spec.logo) {
+      out.push('<g fill="' + spec.logo + '" transform="translate(42.4 21.4)"><path d="M0 0 H2.1 V6.6 H0 Z"/><path d="M2.3 3.1 L5.8 0 H8.5 L4.2 3.3 Z"/><path d="M2.3 3.5 L8.5 6.6 H5.8 L2.3 4.1 Z"/></g>');
+    }
+    if (spec.redbull) {
+      out.push('<g><circle cx="33.2" cy="17.9" r="3.1" fill="#FFD21E"/><path d="M26.8 19.2 C28 16.4 30.4 15.4 32 16.8 L31 19.2 C30 18.2 28.8 18.2 27.8 19.6 Z" fill="#E0242B"/><path d="M39.6 19.2 C38.4 16.4 36 15.4 34.4 16.8 L35.4 19.2 C36.4 18.2 37.6 18.2 38.6 19.6 Z" fill="#E0242B"/></g>');
+    }
+    if (spec.dot) out.push('<circle cx="' + spec.dot[0] + '" cy="' + spec.dot[1] + '" r="' + spec.dot[2] + '" fill="' + spec.dot[3] + '"/>');
+    if (spec.gloss) out.push('<path d="' + HELMET_GLOSS + '" fill="#FFFFFF" opacity="' + (spec.glossOpacity || 0.38) + '"/>');
+    out.push('</g>');
+    out.push('<path d="' + HELMET_SHELL + '" fill="none" stroke="rgba(6,10,16,.55)" stroke-width="1"/>');
+    out.push('<path d="' + HELMET_RIM + '" fill="none" stroke="' + (spec.rim || '#C7D1DD') + '" stroke-width="1.9" stroke-linecap="round"/>');
+    if (spec.strap) out.push('<path d="M16 34 L21.5 40.4 H42.5 L48 34" fill="none" stroke="' + spec.strap + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>');
+    const inner = out.join('');
+    if (forSvgEmbed) return '<g class="helmet-art' + (spec.isDefault ? ' is-default' : '') + '">' + inner + '</g>';
+    return '<svg class="helmet-icon' + (spec.isDefault ? ' is-default' : '') + '" xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + h + '" viewBox="0 0 64 44" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  }
+
   /* 회차별 기록 (예시) */
   const RACE_DATA = [
     {
@@ -3032,10 +3200,10 @@ button{font-family:inherit;}
       distanceKm: 31.1,
       elevationM: 280,
       results: [
-        { rank: 1, name: '홍OO', team: '[RCS]', category: 'grandmaster', time: '45:42', powerW: 248, wkg: 4.0, overall: 14, animal: 'lion', animalNote: '막판 스퍼트로 선두 지켜' },
-        { rank: 2, name: '한OO', team: '[RCS]', category: 'master', time: '47:18', powerW: 231, wkg: 3.8, overall: 22, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
-        { rank: 3, name: '전OO', team: '[RCS]', category: 'open', time: '49:05', powerW: 215, wkg: 3.5, overall: 31, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
-        { rank: 4, name: '노OO', team: '[RCS]', category: 'womens', time: '52:30', powerW: 190, wkg: 3.1, overall: 44, animal: 'cheetah', animalNote: '꾸준한 페이스 속 고강도 구간 돌파' }
+        { rank: 1, name: '홍OO', team: '[RCS]', member: '홍순권', category: 'grandmaster', time: '45:42', powerW: 248, wkg: 4.0, overall: 14, animal: 'lion', animalNote: '막판 스퍼트로 선두 지켜' },
+        { rank: 2, name: '한OO', team: '[RCS]', member: '한남영', category: 'master', time: '47:18', powerW: 231, wkg: 3.8, overall: 22, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
+        { rank: 3, name: '전OO', team: '[RCS]', member: '전정민', category: 'open', time: '49:05', powerW: 215, wkg: 3.5, overall: 31, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
+        { rank: 4, name: '노OO', team: '[RCS]', member: '노정림', category: 'womens', time: '52:30', powerW: 190, wkg: 3.1, overall: 44, animal: 'cheetah', animalNote: '꾸준한 페이스 속 고강도 구간 돌파' }
       ]
     },
     {
@@ -3059,7 +3227,7 @@ button{font-family:inherit;}
     wkgMax: 5.0,
     riders: [
       {
-        name: '홍OO', team: '[RCS]', category: 'grandmaster',
+        name: '홍OO', team: '[RCS]', member: '홍순권', category: 'grandmaster',
         rounds: [
           { time: '45:42', powerW: 248, wkg: 4.0, animal: 'lion', memo: '막판 스퍼트로 선두를 지켰어요' },
           { time: '46:09', powerW: 252, wkg: 4.1, animal: 'lion', memo: '마지막 한 방, 스프린트로 다시 1위' },
@@ -3070,7 +3238,7 @@ button{font-family:inherit;}
         ]
       },
       {
-        name: '한OO', team: '[RCS]', category: 'master',
+        name: '한OO', team: '[RCS]', member: '한남영', category: 'master',
         rounds: [
           { time: '47:18', powerW: 231, wkg: 3.8, animal: 'boar', memo: '업힐에서 스위트스팟 페이스로 추월' },
           { time: '46:50', powerW: 237, wkg: 3.8, animal: 'boar', memo: '업힐에서 같은 페이스로 다시 추월' },
@@ -3081,7 +3249,7 @@ button{font-family:inherit;}
         ]
       },
       {
-        name: '전OO', team: '[RCS]', category: 'open',
+        name: '전OO', team: '[RCS]', member: '전정민', category: 'open',
         rounds: [
           { time: '49:05', powerW: 215, wkg: 3.5, animal: 'cheetah', memo: '초반 고강도 인터벌로 치고 나가' },
           { time: '49:50', powerW: 216, wkg: 3.5, animal: 'cheetah', memo: '또 한 번 인터벌로 초반 선두를 잡았어요' },
@@ -3092,7 +3260,7 @@ button{font-family:inherit;}
         ]
       },
       {
-        name: '노OO', team: '[RCS]', category: 'womens',
+        name: '노OO', team: '[RCS]', member: '노정림', category: 'womens',
         rounds: [
           { time: '52:30', powerW: 190, wkg: 3.1, animal: 'cheetah', memo: '꾸준한 페이스 속 고강도 구간을 돌파했어요' },
           { time: '52:05', powerW: 192, wkg: 3.1, animal: 'cheetah', memo: '중반 고강도 인터벌로 잠시 치고 나갔어요' },
@@ -3105,7 +3273,7 @@ button{font-family:inherit;}
     ]
   };
 
-  /* 플라이바이 예시 리플레이
+  /* 경기재생 예시 리플레이
      - splits: [주행 거리(km), 경과 시간(초)] — 실제 .fit/.gpx 파싱 데이터로 교체 가능
      - elevationProfile: 1바퀴 상대 고도(m) [거리(km), 고도] — 구배·추정 W/kg 계산용 */
   const FLYBY_DATA = {
@@ -3123,28 +3291,28 @@ button{font-family:inherit;}
     defaultSpeed: 60,
     riders: [
       {
-        id: 'hong', name: '홍OO', team: '[RCS]', initial: '홍', color: '#F5B73B',
+        id: 'hong', name: '홍OO', team: '[RCS]', member: '홍순권', initial: '홍', color: '#F5B73B',
         avgWkg: 4.0, finishSec: 2742, finishLabel: '45:42',
         splits: [[0, 0], [2, 201], [4, 395], [5.8, 566], [7, 669], [8.2, 770], [9.6, 888], [12.5, 1137],
           [15.55, 1407], [18.5, 1674], [21, 1893], [23, 2075], [24.6, 2217], [26, 2336], [28.5, 2540],
           [30.2, 2677], [31.1, 2742]]
       },
       {
-        id: 'kim', name: '한OO', team: '[RCS]', initial: '한', color: '#38BDF8',
+        id: 'kim', name: '한OO', team: '[RCS]', member: '한남영', initial: '한', color: '#38BDF8',
         avgWkg: 3.8, finishSec: 2838, finishLabel: '47:18',
         splits: [[0, 0], [2, 192], [4, 379], [5.8, 544], [7, 662], [8.2, 778], [9.6, 913], [12.5, 1163],
           [15.55, 1442], [18.5, 1701], [21, 1895], [23, 2063], [24.6, 2210], [26, 2342], [28.5, 2576],
           [30.2, 2745], [31.1, 2838]]
       },
       {
-        id: 'lee', name: '전OO', team: '[RCS]', initial: '전', color: '#FB7185',
+        id: 'lee', name: '전OO', team: '[RCS]', member: '전정민', initial: '전', color: '#FB7185',
         avgWkg: 3.5, finishSec: 2945, finishLabel: '49:05',
         splits: [[0, 0], [2, 182], [4, 371], [5.8, 545], [7, 664], [8.2, 783], [9.6, 925], [12.5, 1196],
           [15.55, 1482], [18.5, 1753], [21, 1983], [23, 2174], [24.6, 2329], [26, 2463], [28.5, 2700],
           [30.2, 2861], [31.1, 2945]]
       },
       {
-        id: 'noh', name: '노OO', team: '[RCS]', initial: '노', color: '#34D399',
+        id: 'noh', name: '노OO', team: '[RCS]', member: '노정림', initial: '노', color: '#34D399',
         avgWkg: 3.1, finishSec: 3150, finishLabel: '52:30',
         splits: [[0, 0], [2, 200], [4, 389], [5.8, 561], [7, 695], [8.2, 832], [9.6, 994], [12.5, 1291],
           [15.55, 1600], [18.5, 1895], [21, 2143], [23, 2346], [24.6, 2508], [26, 2648], [28.5, 2896],
@@ -3173,6 +3341,20 @@ button{font-family:inherit;}
   }
   function setText(node, str) {
     if (node && node.textContent !== str) node.textContent = str;
+  }
+  function buildHelmetSpan(memberOrKey, size) {
+    const span = el('span', 'helmet-ico');
+    span.innerHTML = renderHelmetIcon(memberOrKey, size);
+    return span;
+  }
+  function buildSvgHelmet(memberOrKey, width) {
+    const h = Math.round(width * 44 / 64 * 100) / 100;
+    const wrap = svgEl('svg', {
+      x: (-width / 2).toFixed(2), y: (-h / 2).toFixed(2),
+      width: width, height: h, viewBox: '0 0 64 44', 'aria-hidden': 'true', focusable: 'false'
+    });
+    wrap.innerHTML = renderHelmetIcon(memberOrKey, width, true);
+    return wrap;
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function fmtClock(sec) {
@@ -3334,8 +3516,11 @@ button{font-family:inherit;}
     rankCell.appendChild(badge);
 
     const nameCell = el('div', 'cell cell-name');
-    nameCell.appendChild(document.createTextNode(res.name + ' '));
-    nameCell.appendChild(el('span', 'team', res.team));
+    nameCell.appendChild(buildHelmetSpan(res.member || res.name, 27));
+    const nameTxt = el('span', 'cell-name-txt');
+    nameTxt.appendChild(document.createTextNode(res.name + ' '));
+    nameTxt.appendChild(el('span', 'team', res.team));
+    nameCell.appendChild(nameTxt);
 
     const timeCell = el('div', 'cell cell-time', res.time);
     const powerCell = el('div', 'cell cell-power', res.powerW + 'W');
@@ -3492,7 +3677,7 @@ button{font-family:inherit;}
       return animals[b] - animals[a];
     });
     return {
-      name: rider.name, team: rider.team, category: rider.category, rounds: rounds,
+      name: rider.name, team: rider.team, member: rider.member || rider.name, category: rider.category, rounds: rounds,
       finished: finished,
       distanceKm: finished * SEASON_DATA.courseKm,
       elevationM: finished * SEASON_DATA.courseElevM,
@@ -3611,9 +3796,12 @@ button{font-family:inherit;}
     btn.appendChild(rank);
 
     const name = el('span', 'sr-name');
-    name.appendChild(document.createTextNode(st.name + ' '));
-    name.appendChild(el('span', 'team', st.team));
-    if (groupInfo) name.appendChild(el('span', 'sr-allrank', '전체 ' + st.seasonRank + '위'));
+    name.appendChild(buildHelmetSpan(st.member || st.name, 23));
+    const nameTxt = el('span', 'sr-name-txt');
+    nameTxt.appendChild(document.createTextNode(st.name + ' '));
+    nameTxt.appendChild(el('span', 'team', st.team));
+    if (groupInfo) nameTxt.appendChild(el('span', 'sr-allrank', '전체 ' + st.seasonRank + '위'));
+    name.appendChild(nameTxt);
     btn.appendChild(name);
 
     if (st.topAnimal && ANIMALS[st.topAnimal]) {
@@ -3806,7 +3994,7 @@ button{font-family:inherit;}
   }
 
   /* ════════════════════════════════════════════════════════════════════
-     탭 2: 플라이바이 (예시 리플레이)
+     탭 2: 경기재생 (예시 리플레이)
      ════════════════════════════════════════════════════════════════════ */
 
   /* 코스 루프 — 닫힌 Catmull-Rom 곡선을 촘촘히 샘플링해 호 길이(거리) 기준으로 이동 */
@@ -4026,17 +4214,16 @@ button{font-family:inherit;}
   function buildFlybyDom() {
     FLYBY_DATA.riders.forEach(function (r, i) {
       const g = svgEl('g', { 'class': 'rider-marker', 'data-id': r.id });
-      const pulse = svgEl('circle', { 'class': 'marker-pulse', r: 21, fill: 'none', stroke: r.color, 'stroke-width': 2 });
-      const body = svgEl('circle', { r: 14, fill: r.color, stroke: '#F4F8FD', 'stroke-width': 2 });
-      const label = svgEl('text', {
-        'text-anchor': 'middle', dy: '0.36em', 'font-size': '14.5', 'font-weight': '800', fill: '#0A1018'
-      });
-      label.textContent = r.initial;
+      const pulse = svgEl('circle', { 'class': 'marker-pulse', r: 22, fill: 'none', stroke: r.color, 'stroke-width': 2 });
+      const body = svgEl('circle', { r: 15, fill: '#0B131E', stroke: r.color, 'stroke-width': 2.8 });
+      const ring = svgEl('circle', { r: 12.2, fill: 'none', stroke: 'rgba(244,248,253,.34)', 'stroke-width': 1 });
+      const helmet = buildSvgHelmet(r.member || r.name, 21.5);
       g.appendChild(pulse);
       g.appendChild(body);
-      g.appendChild(label);
+      g.appendChild(ring);
+      g.appendChild(helmet);
       riderLayer.appendChild(g);
-      riderMarkers.push({ g: g, pulse: pulse, body: body, label: label });
+      riderMarkers.push({ g: g, pulse: pulse, body: body });
 
       const li = el('li', 'live-row');
       li.setAttribute('data-rider', r.id);
@@ -4089,7 +4276,7 @@ button{font-family:inherit;}
     timeline.style.setProperty('--p', '0%');
   }
 
-  /* 속도 버튼 상태(플라이바이 + 고도 프로필) 동기화 */
+  /* 속도 버튼 상태(경기재생 + 고도 프로필) 동기화 */
   function applySpeedUI() {
     Array.prototype.forEach.call(speedGroup.children, function (b) {
       const on = Number(b.getAttribute('data-speed')) === flybyState.speed;
@@ -4118,9 +4305,9 @@ button{font-family:inherit;}
       check.setAttribute('aria-label', r.name + ' 지도에 표시');
       const box = el('span', 'rp-box');
       box.setAttribute('aria-hidden', 'true');
-      const avatar = el('span', 'rp-avatar', r.initial);
+      const avatar = el('span', 'rp-avatar');
       avatar.setAttribute('aria-hidden', 'true');
-      avatar.style.background = r.color;
+      avatar.innerHTML = renderHelmetIcon(r.member || r.name, 22);
       const name = el('span', 'rp-name', r.name);
       label.appendChild(check);
       label.appendChild(box);
@@ -4348,7 +4535,7 @@ button{font-family:inherit;}
   });
 
   /* ════════════════════════════════════════════════════════════════════
-     COURSE PROFILE — 고도 곡선 위 완주자 리플레이 (플라이바이와 시점·참여자 공유)
+     COURSE PROFILE — 고도 곡선 위 완주자 리플레이 (경기재생과 시점·참여자 공유)
      ════════════════════════════════════════════════════════════════════ */
   const profSvg = document.querySelector('.profile svg');
   const profileLine = document.getElementById('profileLine');
@@ -4381,12 +4568,11 @@ button{font-family:inherit;}
       const g = svgEl('g', { 'class': 'prof-rider', 'data-id': r.id });
       const inner = svgEl('g', { 'class': 'prof-rider-inner' });
       const halo = svgEl('circle', { 'class': 'prof-rider-halo', r: 18, fill: r.color });
-      const body = svgEl('circle', { 'class': 'prof-rider-body', r: 12, fill: r.color, stroke: '#F4F8FD', 'stroke-width': 1.5 });
-      const label = svgEl('text', { 'class': 'prof-rider-label', 'text-anchor': 'middle', dy: '0.36em', 'font-size': '11' });
-      label.textContent = r.initial;
+      const body = svgEl('circle', { 'class': 'prof-rider-body', r: 12, fill: '#0B131E', stroke: r.color, 'stroke-width': 2.2 });
+      const helmet = buildSvgHelmet(r.member || r.name, 17);
       inner.appendChild(halo);
       inner.appendChild(body);
-      inner.appendChild(label);
+      inner.appendChild(helmet);
       inner.setAttribute('transform', 'scale(' + profScale.toFixed(3) + ')');
       g.appendChild(inner);
       profileRiders.appendChild(g);
