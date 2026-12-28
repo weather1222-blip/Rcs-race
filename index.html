@@ -2941,6 +2941,12 @@ button{font-family:inherit;}
 
     <!-- ── 탭 3: 겨울 시즌 누적 ──────────────────────────────────────── -->
     <section id="panel-season" class="tab-panel" role="tabpanel" aria-labelledby="tab-season" hidden>
+      <div class="cat-filter" role="group" aria-label="겨울 시즌 누적 카테고리 필터">
+        <div class="cat-bar" id="seasonCatBar"></div>
+        <p class="cat-note">오픈 30대 이하 · 마스터 40대 · 그랜드마스터 50대 이상 · 우먼스 여성</p>
+        <p class="board-filter-note" id="seasonFilterNote" hidden></p>
+      </div>
+
       <div class="card season-intro">
         <div class="board-head">
           <div class="board-title">
@@ -2953,11 +2959,6 @@ button{font-family:inherit;}
         <p class="season-lead">매주·격주 이어지는 겨울 실내 레이스. 서열보다 <strong>꾸준함</strong>이 쌓이는 모습을 미리 보여드립니다.</p>
         <div id="seasonKpis" class="season-kpis" role="group" aria-label="겨울 시즌 전체 요약 (예시 수치)"></div>
         <p id="seasonMeta" class="season-meta"></p>
-      </div>
-
-      <div class="cat-filter" role="group" aria-label="겨울 시즌 누적 카테고리 필터">
-        <div class="cat-bar" id="seasonCatBar"></div>
-        <p class="cat-note">오픈 30대 이하 · 마스터 40대 · 그랜드마스터 50대 이상 · 우먼스 여성</p>
       </div>
 
       <p class="season-hint">※ 회원 줄을 누르면 그 회원의 세부 기록이 펼쳐집니다.</p>
@@ -3458,6 +3459,7 @@ button{font-family:inherit;}
   const seasonScale = document.getElementById('seasonScale');
   const seasonRiders = document.getElementById('seasonRiders');
   const seasonCatBar = document.getElementById('seasonCatBar');
+  const seasonFilterNote = document.getElementById('seasonFilterNote');
   const seasonRows = [];
   const seasonOpen = { index: -1 };
 
@@ -3781,6 +3783,15 @@ button{font-family:inherit;}
     renderSeasonKpis(allStats);
     const cat = categoryById(catState.season);
     const stats = cat.id === 'all' ? allStats : allStats.filter(function (st) { return st.category === cat.id; });
+    if (seasonFilterNote) {
+      if (cat.id === 'all' || !allStats.length) {
+        seasonFilterNote.hidden = true;
+        setText(seasonFilterNote, '');
+      } else {
+        seasonFilterNote.hidden = false;
+        setText(seasonFilterNote, cat.label + ' 카테고리 ' + stats.length + '명 표시 · 누적 요약은 전체 회원 기준입니다');
+      }
+    }
     if (!stats.length) {
       const empty = el('p', 'cat-empty', '아직 해당 카테고리 기록이 없어요 (예시 화면)');
       empty.setAttribute('role', 'listitem');
