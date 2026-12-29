@@ -477,6 +477,8 @@ button{font-family:inherit;}
   text-overflow:ellipsis;
 }
 .pod-1 .pod-name{font-size:17.5px; color:#FFF6DC;}
+/* 포디엄 좁은 열 — 긴 영문 아이디는 글자만 살짝 줄여 잘림 없이 보여 준다 */
+.pod-name.is-long, .pod-1 .pod-name.is-long{font-size:.72em; letter-spacing:0;}
 .pod-time{
   font-family:var(--font-display);
   font-size:21px;
@@ -7138,7 +7140,8 @@ body.modal-open{overflow:hidden;}
       const medal = el('span', 'pod-medal pod-medal-' + rank, String(rank));
       medal.setAttribute('aria-hidden', 'true');
       nameRow.appendChild(medal);
-      nameRow.appendChild(el('strong', 'pod-name', shortNameFor(res.name)));
+      const podNameTxt = shortNameFor(res.name);
+      nameRow.appendChild(el('strong', 'pod-name' + (podNameTxt.length > 7 ? ' is-long' : ''), podNameTxt));
       nameRow.addEventListener('click', function () { openPlayerCard(res.member || res.name); });
       info.appendChild(nameRow);
       info.appendChild(el('span', 'pod-time', res.time));
