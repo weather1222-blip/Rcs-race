@@ -3277,7 +3277,7 @@ body.modal-open{overflow:hidden;}
             <h3>실시간 순위</h3>
             <span class="pill-sample small">예시 리플레이</span>
           </div>
-          <p class="live-caption">선두와의 격차 · 현재 추정 W/kg</p>
+          <p class="live-caption">선두와의 격차 · 현재 추정 파워(W)</p>
           <ol class="live-list" id="liveList" aria-label="재생 위치 기준 실시간 순위"></ol>
           <p class="live-empty" id="liveEmpty" hidden>표시할 참여자를 선택해 주세요</p>
 
@@ -3864,7 +3864,8 @@ body.modal-open{overflow:hidden;}
      - splits: [주행 거리(km), 경과 시간(초)] — 실제 .fit/.gpx 파싱 데이터로 교체 가능
      - 출발 직후 Rider S·Rider M 어택 → Corso Climb에서 Soonkwon·skaud H·JJ·Rider T 4인 팩,
        추격 3명(Rider M·J Rim·Rider S), 후미 3명(Rider D·Rider W·Rider B)으로 갈리고 추월이 이어지는 전개
-     - elevationProfile: 1바퀴 상대 고도(m) [거리(km), 고도] — 구배·추정 W/kg 계산용 */
+     - elevationProfile: 1바퀴 상대 고도(m) [거리(km), 고도] — 구배·추정 파워 계산용
+     - avgPowerW: 이번 회차 평균 파워(W) — 리플레이 실시간 순위 카드의 절대 파워 표시 기준 */
   const FLYBY_DATA = {
     courseKm: 31.1,
     lapKm: 15.55,
@@ -3882,61 +3883,61 @@ body.modal-open{overflow:hidden;}
     riders: [
       {
         id: 'hong', name: 'Soonkwon 홍Hong[RCS]', shortName: 'Soonkwon', team: '', member: 'Soonkwon 홍Hong[RCS]', initial: 'S', color: '#F5B73B', category: 'master',
-        avgWkg: 4.0, finishSec: 2742, finishLabel: '45:42',
+        avgWkg: 4.0, avgPowerW: 248, finishSec: 2742, finishLabel: '45:42',
         splits: [[0, 0], [2, 153], [4, 325], [5.8, 485], [9.6, 855], [12.5, 1106], [15.55, 1368],
           [18.5, 1622], [21, 1849], [24, 2104], [26, 2295], [28.5, 2519], [31.1, 2742]]
       },
       {
         id: 'han', name: 'skaud H', shortName: 'skaud H', team: '', member: 'skaud H', initial: 'H', color: '#38BDF8', category: 'master',
-        avgWkg: 3.8, finishSec: 2838, finishLabel: '47:18',
+        avgWkg: 3.8, avgPowerW: 231, finishSec: 2838, finishLabel: '47:18',
         splits: [[0, 0], [2, 173], [4, 352], [5.8, 514], [9.6, 896], [12.5, 1155], [15.55, 1427],
           [18.5, 1687], [21, 1922], [24, 2187], [26, 2386], [28.5, 2623], [31.1, 2838]]
       },
       {
         id: 'jeon', name: 'JJ [RCS]', shortName: 'JJ', team: '', member: 'JJ [RCS]', initial: 'J', color: '#FB7185', category: 'womens',
-        avgWkg: 3.5, finishSec: 2945, finishLabel: '49:05',
+        avgWkg: 3.5, avgPowerW: 215, finishSec: 2945, finishLabel: '49:05',
         splits: [[0, 0], [2, 194], [4, 383], [5.8, 558], [9.6, 942], [12.5, 1205], [15.55, 1487],
           [18.5, 1757], [21, 2001], [24, 2273], [26, 2481], [28.5, 2726], [31.1, 2945]]
       },
       {
         id: 'kim', name: 'Rider M', shortName: 'Rider M', team: '[RCS]', member: 'Rider M', initial: 'M', color: '#34D399', category: 'open',
-        avgWkg: 3.3, finishSec: 3090, finishLabel: '51:30',
+        avgWkg: 3.3, avgPowerW: 205, finishSec: 3090, finishLabel: '51:30',
         splits: [[0, 0], [2, 119], [4, 323], [5.8, 539], [9.6, 1003], [12.5, 1287], [15.55, 1577],
           [18.5, 1854], [21, 2103], [24, 2386], [26, 2601], [28.5, 2865], [31.1, 3090]]
       },
       {
         id: 'lee', name: 'Rider T', shortName: 'Rider T', team: '[RCS]', member: 'Rider T', initial: 'T', color: '#A78BFA', category: 'open',
-        avgWkg: 3.6, finishSec: 3125, finishLabel: '52:05',
+        avgWkg: 3.6, avgPowerW: 212, finishSec: 3125, finishLabel: '52:05',
         splits: [[0, 0], [2, 209], [4, 410], [5.8, 595], [9.6, 971], [12.5, 1258], [15.55, 1559],
           [18.5, 1849], [21, 2110], [24, 2404], [26, 2623], [28.5, 2881], [31.1, 3125]]
       },
       {
         id: 'noh', name: 'J Rim', shortName: 'J Rim', team: '', member: 'J Rim', initial: 'R', color: '#F472B6', category: 'womens',
-        avgWkg: 3.1, finishSec: 3150, finishLabel: '52:30',
+        avgWkg: 3.1, avgPowerW: 190, finishSec: 3150, finishLabel: '52:30',
         splits: [[0, 0], [2, 197], [4, 397], [5.8, 580], [9.6, 1014], [12.5, 1298], [15.55, 1597],
           [18.5, 1884], [21, 2142], [24, 2438], [26, 2662], [28.5, 2926], [31.1, 3150]]
       },
       {
         id: 'park', name: 'Rider D', shortName: 'Rider D', team: '[RCS]', member: 'Rider D', initial: 'D', color: '#22D3EE', category: 'master',
-        avgWkg: 3.0, finishSec: 3220, finishLabel: '53:40',
+        avgWkg: 3.0, avgPowerW: 188, finishSec: 3220, finishLabel: '53:40',
         splits: [[0, 0], [2, 209], [4, 416], [5.8, 606], [9.6, 1051], [12.5, 1339], [15.55, 1643],
           [18.5, 1936], [21, 2198], [24, 2500], [26, 2727], [28.5, 2995], [31.1, 3220]]
       },
       {
         id: 'jo', name: 'Rider W', shortName: 'Rider W', team: '[RCS]', member: 'Rider W', initial: 'W', color: '#FB923C', category: 'grandmaster',
-        avgWkg: 2.8, finishSec: 3230, finishLabel: '53:50',
+        avgWkg: 2.8, avgPowerW: 182, finishSec: 3230, finishLabel: '53:50',
         splits: [[0, 0], [2, 216], [4, 425], [5.8, 616], [9.6, 1062], [12.5, 1351], [15.55, 1656],
           [18.5, 1948], [21, 2210], [24, 2512], [26, 2739], [28.5, 3007], [31.1, 3230]]
       },
       {
         id: 'gang', name: 'Rider S', shortName: 'Rider S', team: '[RCS]', member: 'Rider S', initial: 'S', color: '#E879F9', category: 'master',
-        avgWkg: 2.7, finishSec: 3320, finishLabel: '55:20',
+        avgWkg: 2.7, avgPowerW: 168, finishSec: 3320, finishLabel: '55:20',
         splits: [[0, 0], [2, 112], [4, 330], [5.8, 556], [9.6, 1059], [12.5, 1403], [15.55, 1728],
           [18.5, 2025], [21, 2280], [24, 2552], [26, 2759], [28.5, 3020], [31.1, 3320]]
       },
       {
         id: 'jung', name: 'Rider B', shortName: 'Rider B', team: '[RCS]', member: 'Rider B', initial: 'B', color: '#A3E635', category: 'grandmaster',
-        avgWkg: 2.4, finishSec: 3400, finishLabel: '56:40',
+        avgWkg: 2.4, avgPowerW: 150, finishSec: 3400, finishLabel: '56:40',
         splits: [[0, 0], [2, 234], [4, 456], [5.8, 658], [9.6, 1131], [12.5, 1439], [15.55, 1760],
           [18.5, 2067], [21, 2342], [24, 2660], [26, 2895], [28.5, 3175], [31.1, 3400]]
       }
@@ -5101,7 +5102,7 @@ body.modal-open{overflow:hidden;}
     return r.finishSec;
   }
 
-  /* 구배(%)·추정 W/kg */
+  /* 구배(%)·추정 W/kg·절대 파워(W) */
   const PROFILE = FLYBY_DATA.elevationProfile;
   function elevationAt(km) {
     const lap = FLYBY_DATA.lapKm;
@@ -5119,7 +5120,7 @@ body.modal-open{overflow:hidden;}
     const d = 0.15;
     return (elevationAt(km + d) - elevationAt(km - d)) / (2 * d * 10);
   }
-  function estimateWkg(r, t) {
+  function estimatePowerMult(r, t) {
     const T = r.finishSec;
     const tt = Math.max(0, Math.min(T, t));
     const d = riderDistance(r, tt);
@@ -5127,8 +5128,17 @@ body.modal-open{overflow:hidden;}
     const v = (riderDistance(r, t2) - riderDistance(r, t1)) / Math.max(1, t2 - t1) * 3600;
     const vAvg = FLYBY_DATA.courseKm / (T / 3600);
     const grade = gradePctAt(Math.max(0.05, Math.min(FLYBY_DATA.courseKm - 0.05, d)));
-    const mult = Math.max(0.8, Math.min(1.3, 0.55 + 0.45 * (v / vAvg) + 0.08 * grade));
-    return r.avgWkg * mult;
+    return Math.max(0.8, Math.min(1.3, 0.55 + 0.45 * (v / vAvg) + 0.08 * grade));
+  }
+  function estimateWkg(r, t) {
+    return r.avgWkg * estimatePowerMult(r, t);
+  }
+  /* 절대 파워(W) — avgPowerW(없으면 평균 62kg 기준 환산) × 같은 페이스 배율 */
+  function avgPowerWOf(r) {
+    return r.avgPowerW != null ? r.avgPowerW : Math.round(r.avgWkg * 62);
+  }
+  function estimatePowerW(r, t) {
+    return avgPowerWOf(r) * estimatePowerMult(r, t);
   }
 
   const FLYBY_MAX = Math.max.apply(null, FLYBY_DATA.riders.map(function (r) { return r.finishSec; }));
@@ -5722,7 +5732,7 @@ body.modal-open{overflow:hidden;}
 
   /* ════════════════════════════════════════════════════════════════════
      시뮬레이션 텔레메트리 → 실시간 상황 팝업 6종 (캔버스 아이콘 이펙트)
-     · 심박 · 파워(W/kg) · 속도 · 경사도 · 간격(앞 라이더와의 시간차)을
+     · 심박 · 파워(W) · 속도 · 경사도 · 간격(앞 라이더와의 시간차)을
        5초 간격으로 미리 계산해 두고 현재 시각의 상황을 판정한다
      · 💓 최대 심박 갱신 · 🔥 스프린트 페이스 · 🐢 5분 이상 페이스 저하(간격 벌어짐)
        · 🐆 5분 이상 페이스 상승(간격 좁힘) · 💦 업힐 · 🚀 최고 속도 갱신(로켓 추진)
@@ -6848,10 +6858,10 @@ body.modal-open{overflow:hidden;}
       }
       setText(row.status, statusText);
       setText(row.dist, info.d.toFixed(2) + ' km');
-      const wkgText = info.finished
-        ? '평균 ' + info.r.avgWkg.toFixed(1) + ' W/kg'
-        : '추정 ' + estimateWkg(info.r, t).toFixed(1) + ' W/kg';
-      setText(row.wkg, wkgText);
+      const powerText = info.finished
+        ? '평균 ' + Math.round(avgPowerWOf(info.r)) + 'W'
+        : '추정 ' + Math.round(estimatePowerW(info.r, t)) + 'W';
+      setText(row.wkg, powerText);
     });
 
     setText(flybyClock, fmtClock(t));
