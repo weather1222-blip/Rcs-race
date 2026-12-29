@@ -2851,20 +2851,52 @@ body.modal-open{overflow:hidden;}
 .pc-hero.cat-gold{background:radial-gradient(120% 95% at 50% 0%, rgba(245,183,59,.28), rgba(12,19,30,0) 66%), linear-gradient(180deg, rgba(20,31,46,.92), rgba(10,16,26,.62));}
 .pc-hero.cat-mint{background:radial-gradient(120% 95% at 50% 0%, rgba(52,211,153,.24), rgba(12,19,30,0) 66%), linear-gradient(180deg, rgba(20,31,46,.92), rgba(10,16,26,.62));}
 .pc-hero.cat-rose{background:radial-gradient(120% 95% at 50% 0%, rgba(251,113,133,.24), rgba(12,19,30,0) 66%), linear-gradient(180deg, rgba(20,31,46,.92), rgba(10,16,26,.62));}
-/* 3D 피규어 아바타 — 카드 우측 배경에 은은하고 또렷하게 (글자 가독성 우선) */
-.pc-figure{position:absolute; right:-12px; bottom:-8px; width:44%; max-width:152px; margin:0; z-index:0; pointer-events:none;}
+/* ── 카드 히어로 미디어: 메인=3D 피규어 아바타(아바타 보유 회원) · 서브=실사 헬멧 원형 배지 ── */
+.pc-hero-media{
+  position:relative; z-index:1;
+  width:100%;
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 12px;
+}
+/* 아바타 있는 회원 — 정중앙 대표 이미지로 크게 (얼굴·자전거·헬멧 잘림 없이 object-fit contain) */
+.pc-hero-media.has-avatar{
+  height:clamp(220px, 44vh, 330px);
+  padding:8px 0 2px;
+}
+.pc-hero-media.has-avatar::before{
+  content:""; position:absolute; left:50%; top:52%;
+  width:320px; height:320px; max-width:84vw; max-height:84vw;
+  transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, rgba(125,211,252,.28), rgba(125,211,252,.09) 46%, rgba(125,211,252,0) 70%);
+}
+.pc-figure{
+  position:relative; z-index:1;
+  height:100%; max-width:82%;
+  margin:0; display:flex; align-items:flex-end; justify-content:center;
+  pointer-events:none;
+}
 .pc-figure img{
   display:block;
-  width:100%;
-  height:auto;
-  opacity:.94;
-  filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(125,211,252,.18));
-  -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 40%);
-  mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 40%);
+  height:100%; width:auto; max-width:100%;
+  object-fit:contain; object-position:center bottom;
+  filter:drop-shadow(0 14px 24px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(125,211,252,.16));
 }
+/* 서브 배지 — 아바타 우하단 모서리에 작은 원형 배지로 얹어 얼굴·자전거를 가리지 않게 */
+.pc-helmet-badge{
+  position:absolute; right:2px; bottom:2px; z-index:2;
+  width:84px; height:84px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 50% 34%, #F6FAFF 0%, #D9E4F1 58%, #AEBFD3 100%);
+  box-shadow:0 0 0 2.5px rgba(125,211,252,.55), 0 6px 14px rgba(0,0,0,.5), inset 0 -2px 4px rgba(20,32,48,.18);
+  overflow:hidden;
+}
+.pc-helmet-badge .helmet-img{filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));}
+.pc-helmet-badge .helmet-img.is-black,
+.pc-helmet-badge .helmet-img.is-default{filter:none;}
 .pc-hero .pc-name, .pc-hero .pc-cat, .pc-hero .pc-title-row{text-shadow:0 1px 6px rgba(6,11,18,.85);}
 @media (max-width:480px){
-  .pc-figure{width:36%; right:-10px; bottom:-6px; max-width:122px;}
+  .pc-hero-media.has-avatar{height:clamp(200px, 40vh, 270px);}
+  .pc-helmet-badge{width:70px; height:70px; right:0; bottom:0;}
 }
 .pc-helmet{position:relative; z-index:1; width:210px; max-width:60vw; display:flex; align-items:center; justify-content:center; padding:8px 0 4px;}
 .pc-helmet::before{content:""; position:absolute; left:50%; top:50%; width:270px; height:270px; max-width:80vw; max-height:80vw; transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle, rgba(125,211,252,.34), rgba(125,211,252,.10) 46%, rgba(125,211,252,0) 68%); pointer-events:none;}
@@ -7650,13 +7682,16 @@ body.modal-open{overflow:hidden;}
 
     const titleBadge = title ? buildTitleBadge(title, 'lg') : null;
     const pcAvatarSrc = avatarSrcFor(st.member || st.name);
-    const pcFigure = pcAvatarSrc
-      ? '<figure class="pc-figure" aria-hidden="true"><img src="' + pcAvatarSrc + '" alt="" draggable="false"></figure>'
-      : '';
+    /* 메인 = 아바타(있으면) 또는 실사 헬멧 · 서브 = 아바타 있는 회원만 우하단 헬멧 원형 배지 */
+    const pcHeroMedia = pcAvatarSrc
+      ? '<div class="pc-hero-media has-avatar">' +
+          '<figure class="pc-figure" aria-hidden="true"><img src="' + pcAvatarSrc + '" alt="" draggable="false"></figure>' +
+          '<span class="pc-helmet-badge" aria-hidden="true">' + renderHelmetImg(st.member || st.name, 70) + '</span>' +
+        '</div>'
+      : '<div class="pc-hero-media"><div class="pc-helmet">' + renderHelmetImg(st.member || st.name, 200) + '</div></div>';
     return (
       '<div class="pc-hero cat-' + catTone + '">' +
-        pcFigure +
-        '<div class="pc-helmet">' + renderHelmetImg(st.member || st.name, 200) + '</div>' +
+        pcHeroMedia +
         '<div class="pc-id">' +
           '<h3 class="pc-name" id="playerCardName">' + st.name + (st.team ? ' <span class="pc-team">' + st.team + '</span>' : '') + '</h3>' +
           '<span class="pc-cat cat-' + catTone + '">' + cat.label + ' · ' + (cat.desc || '') + '</span>' +
