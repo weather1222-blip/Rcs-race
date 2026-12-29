@@ -3442,6 +3442,12 @@ body.modal-open{overflow:hidden;}
   };
   const AVATAR_KEY_BY_MEMBER = { 'Soonkwon 홍Hong[RCS]': 'hong', 'skaud H': 'han', 'JJ [RCS]': 'jeon', 'J Rim': 'noh' };
   const AVATAR_KEY_BY_ALIAS = { 'Soonkwon 홍Hong[RCS]': 'hong', 'Soonkwon': 'hong', 'skaud H': 'han', 'JJ [RCS]': 'jeon', 'JJ': 'jeon', 'J Rim': 'noh' };
+  /* 좁은 카드·칩용 짧은 라벨 — 순위표·선수 카드 등은 풀 아이디, 포디엄 열처럼 좁은 곳만 축약 */
+  const SHORT_NAME_BY_FULL = { 'Soonkwon 홍Hong[RCS]': 'Soonkwon', 'JJ [RCS]': 'JJ' };
+  function shortNameFor(memberOrName) {
+    const key = String(memberOrName || '').trim();
+    return SHORT_NAME_BY_FULL[key] || key;
+  }
   function avatarKeyFor(memberOrName) {
     if (!memberOrName) return null;
     let key = memberOrName;
@@ -7132,7 +7138,7 @@ body.modal-open{overflow:hidden;}
       const medal = el('span', 'pod-medal pod-medal-' + rank, String(rank));
       medal.setAttribute('aria-hidden', 'true');
       nameRow.appendChild(medal);
-      nameRow.appendChild(el('strong', 'pod-name', res.name));
+      nameRow.appendChild(el('strong', 'pod-name', shortNameFor(res.name)));
       nameRow.addEventListener('click', function () { openPlayerCard(res.member || res.name); });
       info.appendChild(nameRow);
       info.appendChild(el('span', 'pod-time', res.time));
