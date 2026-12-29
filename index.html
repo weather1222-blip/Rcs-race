@@ -583,7 +583,7 @@ button{font-family:inherit;}
 .race-title .dot{color:var(--gold); margin:0 2px;}
 .race-title .event{color:var(--cyan-l);}
 
-/* ── 다음 레이스 슬림 요약 (3D 리플레이는 리플레이 탭에서) ───────────── */
+/* ── 다음 레이스 슬림 요약 (3D 레이스리플레이는 레이스리플레이 탭에서) ───────────── */
 .race-head-main{min-width:0;}
 .race-summary{
   margin:4px 0 0;
@@ -1337,7 +1337,7 @@ button{font-family:inherit;}
   color:var(--cyan-l);
 }
 
-/* ── 리플레이 ───────────────────────────────────────────────────────── */
+/* ── 레이스리플레이 ───────────────────────────────────────────────────────── */
 .flyby-notice-wrap[hidden]{display:none;}
 .flyby-notice{
   margin:0 2px 10px;
@@ -1516,7 +1516,7 @@ button{font-family:inherit;}
   color:var(--gray);
 }
 
-/* ── 리플레이 참여자 선택 패널 (스트라바 Flyby 스타일) ───────────────── */
+/* ── 레이스리플레이 참여자 선택 패널 (스트라바 Flyby 스타일) ───────────────── */
 .riders-head{
   display:flex;
   align-items:center;
@@ -2508,7 +2508,7 @@ button{font-family:inherit;}
   color:var(--gray);
 }
 
-/* ── 리플레이 공개 설정 안내 ────────────────────────────────────────── */
+/* ── 레이스리플레이 공개 설정 안내 ────────────────────────────────────────── */
 .flyby-privacy{
   margin:0 0 12px;
   padding:14px 16px 13px;
@@ -2582,7 +2582,7 @@ button{font-family:inherit;}
   vertical-align:1px;
 }
 
-/* ── 겨울 시즌 누적 · 리플레이 안내 (넓은 화면) ────────────────────── */
+/* ── 겨울 시즌 누적 · 레이스리플레이 안내 (넓은 화면) ────────────────────── */
 @media (min-width:520px){
   .sr-stats{justify-content:flex-start; gap:22px;}
 }
@@ -2649,6 +2649,8 @@ button{font-family:inherit;}
   .speed-btn{flex:1 1 0; min-width:0; padding:0 4px;}
 }
 @media (max-width:380px){
+  /* 아주 좁은 화면 — 길어진 탭 이름(레이스리플레이)이 버튼 밖으로 넘치지 않게 */
+  .tab .tab-txt{font-size:12px; letter-spacing:0;}
 }
 @media (min-width:780px){
   .page{padding:28px 28px calc(36px + env(safe-area-inset-bottom));}
@@ -2765,7 +2767,7 @@ button{font-family:inherit;}
 
 /* ═════════════════════════════════════════════════════════════════════════
    v2.4 — 금속 오각 별(★) · 오늘의 타이틀 · 개인 선수 카드 · 공유 이미지 ·
-          3D 확대/축소 · 리플레이 컨트롤 밀착
+          3D 확대/축소 · 레이스리플레이 컨트롤 밀착
    v2.4.1 — 피니쉬 광고판 제거(FINISH 관문·관중만) · 모바일 상단 배지 겹침 수정
    ═════════════════════════════════════════════════════════════════════════ */
 .helmet-star-unit{position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; line-height:0;}
@@ -2972,7 +2974,7 @@ body.modal-open{overflow:hidden;}
 .share-native[hidden]{display:none;}
 .share-note{margin:9px 16px 18px; text-align:center; font-size:12px; font-weight:600; color:var(--muted); line-height:1.45;}
 
-/* ── 리플레이 v2.4: 컨트롤을 3D 캔버스 바로 아래(같은 카드)로 · 줌 버튼 ── */
+/* ── 레이스리플레이 v2.4: 컨트롤을 3D 캔버스 바로 아래(같은 카드)로 · 줌 버튼 ── */
 .flyby-grid{grid-template-areas:"map" "riders" "live";}
 .replay-controls{margin-top:8px; padding:2px 2px 0;}
 .replay-controls .timeline-wrap{margin-top:5px;}
@@ -3030,6 +3032,161 @@ body.modal-open{overflow:hidden;}
 .round-log-item{grid-template-columns:64px minmax(0,1fr);}
 .riders-head{flex-wrap:wrap; row-gap:0;}
 @media (min-width:780px){.riders-count{font-size:13.5px;}}
+/* ═════════════════════════════════════════════════════════════════════════
+   v3.1.2 — 레이스리플레이 2단 중계 레이아웃 (PC 와이드 ≥1024px · 모바일 가로 회전)
+             · 세로 휴대폰에만 가로 회전 팁 배지 표시
+   ═════════════════════════════════════════════════════════════════════════ */
+.rotate-tip{display:none;}
+.live-power-tag{display:none;}
+
+/* 세로 휴대폰 — "가로로 돌리면 한 화면에" 팁 (PC·가로 회전에서는 숨김) */
+@media (max-width:1023px) and (orientation:portrait){
+  .rotate-tip{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin:8px 2px 0;
+    padding:8px 12px;
+    border-radius:12px;
+    border:1px solid rgba(56,189,248,.38);
+    background:rgba(56,189,248,.10);
+    color:var(--cyan-l);
+    font-size:13.5px;
+    font-weight:800;
+    line-height:1.4;
+    text-align:center;
+  }
+  .rotate-tip-ico{flex:none;}
+}
+
+/* PC 와이드 — 레이스리플레이 탭이 열렸을 때만 좌우 2단 중계 콕핏 */
+@media (min-width:1024px){
+  body.is-replay-tab .page{max-width:min(1560px, 96vw); padding-left:20px; padding-right:20px;}
+  body.is-replay-tab .flyby-grid{
+    grid-template-columns:minmax(0,1fr) clamp(320px, 27vw, 420px);
+    grid-template-areas:"map live" "riders live";
+    gap:18px;
+    align-items:start;
+  }
+  body.is-replay-tab .map-card{grid-area:map; padding:18px 18px 14px;}
+  body.is-replay-tab .riders-card{grid-area:riders;}
+  body.is-replay-tab .live-card{grid-area:live; align-self:start; position:sticky; top:12px; padding:12px 14px 10px;}
+  body.is-replay-tab .replay-canvas{height:clamp(440px, 70vh, 660px); aspect-ratio:auto;}
+  body.is-replay-tab .live-power-tag{display:inline;}
+  body.is-replay-tab .live-head{gap:8px; flex-wrap:nowrap;}
+  body.is-replay-tab .live-head h3{font-size:15px; gap:4px; white-space:nowrap;}
+  body.is-replay-tab .live-head .pill-sample{font-size:11px; padding:2px 8px; letter-spacing:0;}
+  body.is-replay-tab .live-caption{margin:2px 0 6px; font-size:12px;}
+  body.is-replay-tab .live-list{gap:4px;}
+  body.is-replay-tab .live-row{padding:4px 9px; gap:7px; border-radius:11px;}
+  body.is-replay-tab .live-rank{width:24px; height:24px; font-size:16px; border-radius:7px;}
+  body.is-replay-tab .live-dot{width:9px; height:9px;}
+  body.is-replay-tab .live-top{line-height:1.2;}
+  body.is-replay-tab .live-sub{margin-top:0; line-height:1.2;}
+  body.is-replay-tab .live-name{font-size:15px;}
+  body.is-replay-tab .live-name .team{font-size:12px;}
+  body.is-replay-tab .live-status{font-size:12.5px;}
+  body.is-replay-tab .live-dist{font-size:12px;}
+  body.is-replay-tab .live-wkg{font-size:12.5px;}
+  body.is-replay-tab .story{margin-top:8px; padding-top:8px;}
+  body.is-replay-tab .story-head{margin-bottom:4px;}
+  body.is-replay-tab .story-head h4{font-size:13px;}
+  body.is-replay-tab .story-list{gap:3px;}
+  body.is-replay-tab .story-list li{grid-template-columns:64px 1fr; gap:6px; font-size:12px; line-height:1.35;}
+  body.is-replay-tab .story-list b{font-size:12.5px;}
+  body.is-replay-tab .speed-group{max-width:420px;}
+  body.is-replay-tab .riders-card{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"head head" "all picker";
+    align-items:center;
+    column-gap:10px;
+    row-gap:6px;
+    padding:12px 16px 12px;
+  }
+  body.is-replay-tab .riders-head{grid-area:head; padding:0 2px;}
+  body.is-replay-tab .riders-all{grid-area:all; width:auto; margin-top:0; padding:4px 14px; align-self:stretch;}
+  body.is-replay-tab .rider-picker{grid-area:picker; flex-direction:row; flex-wrap:wrap; gap:6px; margin-top:0; padding:0;}
+  body.is-replay-tab .rp-row{flex:0 1 auto;}
+  body.is-replay-tab .rp-toggle{min-height:40px; padding:2px 8px 2px 6px; gap:6px;}
+}
+
+/* 모바일 가로 회전 — 좁은 높이(≤560px)에서도 좌우 2단 중계로 자동 전환 */
+@media (max-width:1023px) and (orientation:landscape) and (max-height:560px){
+  body.is-replay-tab .page{max-width:none; padding:8px 12px calc(16px + env(safe-area-inset-bottom));}
+  body.is-replay-tab .flyby-grid{
+    grid-template-columns:minmax(0,1fr) clamp(330px, 43vw, 372px);
+    grid-template-areas:"map live" "riders live";
+    gap:10px;
+    align-items:start;
+  }
+  body.is-replay-tab .map-card{grid-area:map; padding:10px 10px 8px;}
+  body.is-replay-tab .riders-card{grid-area:riders; display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"head head" "all picker"; align-items:center; column-gap:8px; row-gap:4px; padding:6px 8px 7px;}
+  body.is-replay-tab .riders-head{grid-area:head;}
+  body.is-replay-tab .riders-title{font-size:12.5px;}
+  body.is-replay-tab .riders-count{font-size:12px;}
+  body.is-replay-tab .riders-all{grid-area:all; width:auto; min-height:32px; margin-top:0; padding:2px 10px; font-size:12.5px;}
+  body.is-replay-tab .rider-picker{grid-area:picker; flex-direction:row; flex-wrap:wrap; gap:4px; margin-top:0; padding:0;}
+  body.is-replay-tab .rp-row{flex:0 1 auto;}
+  body.is-replay-tab .rp-toggle{min-height:32px; padding:2px 6px 2px 4px; gap:4px;}
+  body.is-replay-tab .rp-avatar{width:24px; height:24px;}
+  body.is-replay-tab .rp-name{font-size:12px;}
+  body.is-replay-tab .rp-box{width:14px; height:14px;}
+  body.is-replay-tab .live-card{grid-area:live; align-self:start; position:sticky; top:6px; padding:6px 8px 6px;}
+  body.is-replay-tab .replay-canvas{height:clamp(210px, calc(100vh - 132px), 310px); aspect-ratio:auto;}
+  body.is-replay-tab .live-power-tag{display:inline;}
+  /* 좌측 맵 카드 컴팩트 */
+  body.is-replay-tab .map-card .board-head{padding:0 2px;}
+  body.is-replay-tab .board-title-en{font-size:16px;}
+  body.is-replay-tab .board-title-kr{font-size:11.5px;}
+  body.is-replay-tab .map-card .pill-sample{font-size:10.5px; padding:2px 7px;}
+  body.is-replay-tab .map-wrap{margin-top:6px; border-radius:12px;}
+  body.is-replay-tab .map-meta{font-size:11.5px; padding:2px 7px;}
+  body.is-replay-tab .view-toggle{top:6px; right:6px;}
+  body.is-replay-tab .view-btn{min-height:28px; padding:0 8px; font-size:11.5px;}
+  body.is-replay-tab .zoom-toggle{top:40px; right:6px;}
+  body.is-replay-tab .zoom-btn{width:26px; height:26px; font-size:16px;}
+  body.is-replay-tab .map-drag-hint{display:none;}
+  body.is-replay-tab .map-hint{display:none;}
+  body.is-replay-tab .map-legend{margin-top:6px; gap:4px 6px;}
+  body.is-replay-tab .legend-item{padding:2px 7px 2px 6px; font-size:11.5px; gap:4px;}
+  body.is-replay-tab .legend-dot{width:8px; height:8px;}
+  body.is-replay-tab .legend-line{width:14px; height:3px;}
+  body.is-replay-tab .replay-controls{margin-top:6px; padding:0 2px;}
+  body.is-replay-tab .control-top{
+    grid-template-columns:auto auto minmax(0,1fr);
+    grid-template-areas:"clock play speed";
+    gap:8px;
+  }
+  body.is-replay-tab .clock-label{font-size:11px;}
+  body.is-replay-tab .clock-value b{font-size:26px;}
+  body.is-replay-tab .clock-value small{font-size:13px;}
+  body.is-replay-tab .play-btn{min-height:34px; min-width:80px; padding:0 11px; font-size:13.5px; gap:4px;}
+  body.is-replay-tab .speed-group{justify-self:end; width:100%; max-width:206px;}
+  body.is-replay-tab .speed-btn{flex:1 1 0; min-width:0; min-height:32px; font-size:12.5px; padding:0 3px;}
+  body.is-replay-tab .replay-controls .timeline-wrap{margin-top:2px;}
+  body.is-replay-tab .replay-controls .timeline{height:26px;}
+  body.is-replay-tab .replay-controls .timeline-ends{margin-top:-12px; font-size:10.5px;}
+  /* 우측 실시간 순위 & 파워(W) — 10명 전원 컴팩트 한 줄 행 */
+  body.is-replay-tab .live-head{gap:6px;}
+  body.is-replay-tab .live-head h3{font-size:13.5px; gap:4px;}
+  body.is-replay-tab .live-head .pill-sample{font-size:10.5px; padding:2px 7px;}
+  body.is-replay-tab .live-caption{display:none;}
+  body.is-replay-tab .live-list{gap:2px; margin-top:4px;}
+  body.is-replay-tab .live-row{padding:4px 6px; gap:5px; border-radius:8px;}
+  body.is-replay-tab .live-rank{width:18px; height:18px; font-size:12.5px; border-radius:5px;}
+  body.is-replay-tab .live-dot{width:6px; height:6px; box-shadow:none;}
+  body.is-replay-tab .live-main{display:flex; align-items:baseline; gap:6px; min-width:0;}
+  body.is-replay-tab .live-top{flex:1 1 auto; min-width:0; gap:4px; line-height:1.15; white-space:nowrap;}
+  body.is-replay-tab .live-sub{flex:none; margin-top:0; gap:4px; line-height:1.15; white-space:nowrap;}
+  body.is-replay-tab .live-name{font-size:12.5px;}
+  body.is-replay-tab .live-name .team{font-size:10px;}
+  body.is-replay-tab .live-status{font-size:11px;}
+  body.is-replay-tab .live-dist{font-size:10.5px;}
+  body.is-replay-tab .live-wkg{font-size:11.5px;}
+  body.is-replay-tab .story{display:none;}
+}
 </style>
 </head>
 <body>
@@ -3068,20 +3225,20 @@ body.modal-open{overflow:hidden;}
   </header>
 
   <main>
-    <!-- 리플레이 탭일 때만 맨 위에 표시 — 참여 조건(Flyby 공개) 안내 -->
+    <!-- 레이스리플레이 탭일 때만 맨 위에 표시 — 참여 조건(Flyby 공개) 안내 -->
     <div id="flybyNotice" class="flyby-notice-wrap" hidden>
       <div class="card flyby-privacy" role="note" aria-label="스트라바 Flyby 공개 설정 안내">
         <div class="flyby-privacy-head">
           <span class="flyby-privacy-badge">참여 조건</span>
-          <p class="flyby-privacy-title">스트라바 <strong>Flyby 공개</strong> 설정이 필요해요</p>
+          <p class="flyby-privacy-title">스트라바 <strong>Flyby(플라이바이) 공개</strong> 설정이 필요해요</p>
         </div>
-        <p class="flyby-privacy-desc"><strong>스트라바(Strava)에서 Flyby를 '공개(Everyone)'로 설정해 둔 분만</strong> 이 화면(리플레이)에 함께 표시됩니다. 활동 공개 범위도 'Everyone'이어야 보여요.</p>
+        <p class="flyby-privacy-desc"><strong>스트라바 Flyby(플라이바이)를 공개로 켜 두신 분만</strong> 레이스리플레이와 구간별 파워 비교에 함께 표시됩니다! 😊 활동 공개 범위도 'Everyone'이어야 보여요.</p>
         <p class="flyby-privacy-path"><span class="flyby-privacy-path-k">설정 경로</span> 스트라바 앱/웹 → 설정 → 공개 범위 관리(Privacy Controls) → Flyby → Everyone(모두)</p>
       </div>
-      <p class="flyby-notice">※ 예시 리플레이 (실제 주행 파일 반영 시 초 단위 재현)</p>
+      <p class="flyby-notice">※ 예시 레이스리플레이 (실제 대회 기록을 반영하면 초 단위로 재현됩니다)</p>
     </div>
 
-    <!-- ── 다음 레이스 (슬림 요약 — 3D 리플레이는 리플레이 탭에서) ───── -->
+    <!-- ── 다음 레이스 (슬림 요약 — 3D 레이스리플레이는 레이스리플레이 탭에서) ───── -->
     <section class="card race-card" aria-labelledby="nextRaceTitle">
       <div class="race-head">
         <div class="race-head-main">
@@ -3096,8 +3253,8 @@ body.modal-open{overflow:hidden;}
             <span class="race-summary-num">2 LAPS · 31.1km · ↑280m</span>
           </p>
         </div>
-        <button type="button" class="race-replay-btn" id="raceReplayJump" aria-label="3D 리플레이 보기 — 리플레이 탭으로 이동">
-          <span>3D 리플레이 보기</span><span class="race-replay-arrow" aria-hidden="true">→</span>
+        <button type="button" class="race-replay-btn" id="raceReplayJump" aria-label="3D 레이스리플레이 보기 — 레이스리플레이 탭으로 이동">
+          <span>3D 레이스리플레이 보기</span><span class="race-replay-arrow" aria-hidden="true">→</span>
         </button>
       </div>
     </section>
@@ -3105,7 +3262,7 @@ body.modal-open{overflow:hidden;}
     <!-- ── 탭 ───────────────────────────────────────────────────────── -->
     <div class="tabs" role="tablist" aria-label="레이스 보드 보기">
       <button type="button" class="tab is-active" role="tab" id="tab-records" aria-selected="true" aria-controls="panel-records" tabindex="0"><span class="tab-ico" aria-hidden="true">📊</span><span class="tab-txt">회차별 기록</span></button>
-      <button type="button" class="tab" role="tab" id="tab-flyby" aria-selected="false" aria-controls="panel-flyby" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎬</span><span class="tab-txt">리플레이</span></button>
+      <button type="button" class="tab" role="tab" id="tab-flyby" aria-selected="false" aria-controls="panel-flyby" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎬</span><span class="tab-txt">레이스리플레이</span></button>
       <button type="button" class="tab" role="tab" id="tab-season" aria-selected="false" aria-controls="panel-season" tabindex="-1"><span class="tab-ico" aria-hidden="true">❄️</span><span class="tab-txt">겨울 시즌 누적</span></button>
     </div>
 
@@ -3200,9 +3357,9 @@ body.modal-open{overflow:hidden;}
       </section>
     </section>
 
-    <!-- ── 탭 2: 리플레이 ──────────────────────────────────────────── -->
+    <!-- ── 탭 2: 레이스리플레이 ──────────────────────────────────────────── -->
     <section id="panel-flyby" class="tab-panel" role="tabpanel" aria-labelledby="tab-flyby" hidden>
-      <div class="cat-filter flyby-cat" role="group" aria-label="리플레이 그룹 선택">
+      <div class="cat-filter flyby-cat" role="group" aria-label="레이스리플레이 그룹 선택">
         <div class="cat-bar" id="flybyCatBar"></div>
         <p class="cat-note">선택한 그룹의 라이더만 트랙·목록에 표시되어 재생됩니다.</p>
       </div>
@@ -3217,8 +3374,10 @@ body.modal-open{overflow:hidden;}
             <span class="pill-sample">예시 화면</span>
           </div>
 
+          <p class="rotate-tip" id="rotateTip" role="note"><span class="rotate-tip-ico" aria-hidden="true">🔄</span><span>휴대폰을 가로로 돌리면 트랙과 전원 파워(W)를 한 화면에 볼 수 있어요!</span></p>
+
           <div class="map-wrap" id="mapWrap">
-            <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 리플레이 — 드래그로 시점을 회전하고 휠·핀치로 확대·축소할 수 있습니다"></canvas>
+            <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 레이스리플레이 — 드래그로 시점을 회전하고 휠·핀치로 확대·축소할 수 있습니다"></canvas>
             <span class="map-meta"><span class="map-meta-full">2 LAPS · 31.1km · ↑280m</span><span class="map-meta-short">31.1km · ↑280m</span></span>
             <div class="view-toggle" role="group" aria-label="3D 카메라 시점">
               <button type="button" class="view-btn is-active" id="view3dBtn" aria-pressed="true">3D 기본</button>
@@ -3243,7 +3402,7 @@ body.modal-open{overflow:hidden;}
                 <span class="clock-label">경과 시간</span>
                 <div class="clock-value"><b id="flybyClock">00:00</b><small>/ 56:40</small></div>
               </div>
-              <button type="button" id="playBtn" class="play-btn" aria-pressed="false" aria-label="리플레이 재생">
+              <button type="button" id="playBtn" class="play-btn" aria-pressed="false" aria-label="레이스리플레이 재생">
                 <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
                 <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/></svg>
                 <span id="playLabel">재생</span>
@@ -3269,13 +3428,13 @@ body.modal-open{overflow:hidden;}
             <span class="riders-all-box" aria-hidden="true"></span>
             <span class="riders-all-txt">전체</span>
           </button>
-          <ul id="riderPicker" class="rider-picker" role="list" aria-label="리플레이 참여자 선택"></ul>
+          <ul id="riderPicker" class="rider-picker" role="list" aria-label="레이스리플레이 참여자 선택"></ul>
         </div>
 
         <div class="card live-card">
           <div class="live-head">
-            <h3>실시간 순위</h3>
-            <span class="pill-sample small">예시 리플레이</span>
+            <h3><span>실시간 순위</span><span class="live-power-tag"> &amp; 파워(W)</span></h3>
+            <span class="pill-sample small">예시 레이스리플레이</span>
           </div>
           <p class="live-caption">선두와의 격차 · 현재 추정 파워(W)</p>
           <ol class="live-list" id="liveList" aria-label="재생 위치 기준 실시간 순위"></ol>
@@ -3860,12 +4019,12 @@ body.modal-open{overflow:hidden;}
     ]
   };
 
-  /* 리플레이 예시 (10명 · 1회차 2027.01.01 Tour de Corse)
+  /* 레이스리플레이 예시 (10명 · 1회차 2027.01.01 Tour de Corse)
      - splits: [주행 거리(km), 경과 시간(초)] — 실제 .fit/.gpx 파싱 데이터로 교체 가능
      - 출발 직후 Rider S·Rider M 어택 → Corso Climb에서 Soonkwon·skaud H·JJ·Rider T 4인 팩,
        추격 3명(Rider M·J Rim·Rider S), 후미 3명(Rider D·Rider W·Rider B)으로 갈리고 추월이 이어지는 전개
      - elevationProfile: 1바퀴 상대 고도(m) [거리(km), 고도] — 구배·추정 파워 계산용
-     - avgPowerW: 이번 회차 평균 파워(W) — 리플레이 실시간 순위 카드의 절대 파워 표시 기준 */
+     - avgPowerW: 이번 회차 평균 파워(W) — 레이스리플레이 실시간 순위 카드의 절대 파워 표시 기준 */
   const FLYBY_DATA = {
     courseKm: 31.1,
     lapKm: 15.55,
@@ -4032,6 +4191,8 @@ body.modal-open{overflow:hidden;}
       const panel = document.getElementById(t.getAttribute('aria-controls'));
       if (panel) panel.hidden = !on;
     });
+    /* v3.1.2 — PC 와이드·모바일 가로 2단 중계 레이아웃은 레이스리플레이 탭이 열렸을 때만 */
+    document.body.classList.toggle('is-replay-tab', tab.id === 'tab-flyby');
     const flybyNotice = document.getElementById('flybyNotice');
     if (flybyNotice) flybyNotice.hidden = tab.id !== 'tab-flyby';
     if (tab.id === 'tab-flyby') {
@@ -4869,7 +5030,7 @@ body.modal-open{overflow:hidden;}
   }
 
   /* ════════════════════════════════════════════════════════════════════
-     탭 2: 리플레이 (예시 재생)
+     탭 2: 레이스리플레이 (예시 재생)
      ════════════════════════════════════════════════════════════════════ */
 
   /* 코스 루프 — 닫힌 Catmull-Rom 곡선을 촘촘히 샘플링해 호 길이(거리) 기준으로 이동 */
@@ -5188,7 +5349,7 @@ body.modal-open{overflow:hidden;}
   }
 
   /* ════════════════════════════════════════════════════════════════════
-     리플레이 3D — 순수 Canvas 입체 통합 코스 리플레이 (외부 라이브러리 0)
+     레이스리플레이 3D — 순수 Canvas 입체 통합 코스 레이스리플레이 (외부 라이브러리 0)
      · 닫힌 코스 (x, y) + 고도 곡선 z(s) → (wx, wy, wz) 3D 트랙
      · 드래그로 yaw(좌우) · pitch(상하 기울기) 카메라 회전, 3D 기본 ↔ 탑뷰 토글
      · 바닥 그리드 · 코스 그림자 · 고도 커튼 · 드롭 라인 · 깊이 정렬 · 실사 헬멧 마커
@@ -6507,7 +6668,7 @@ body.modal-open{overflow:hidden;}
       const wx = p[0] - R3D.cx, wy = R3D.cy - p[1], wz = (elev - R3D.elevMin) * R3D.zScale;
       const top = proj(wx, wy, wz);
       const foot = proj(wx, wy, 0);
-      items.push({ d: top.d - 1.2, kind: 3, i: i, top: top, foot: foot, R: markerR });
+      items.push({ d: top.d - 1.2, kind: 3, i: i, top: top, foot: foot, R: markerR, u: u });
     });
 
     /* 피니쉬라인 연출(관문·관중) — 트랙과 함께 깊이 정렬 (막판 88%부터 페이드인) */
@@ -6561,7 +6722,7 @@ body.modal-open{overflow:hidden;}
         c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y);
         c.stroke();
       } else if (it.kind === 3) {
-        /* 라이더: 바닥까지 수직 핀 + 바닥 컬러 링 + 실사 헬멧 마커 */
+        /* 라이더: 바닥까지 수직 핀 + 바닥 컬러 링 + 마커 — 아바타 보유 4명은 3D 피규어 아바타, 나머지는 실사 헬멧 (v3.1.2) */
         const r = FLYBY_DATA.riders[it.i];
         const top = it.top, foot = it.foot, rad = it.R;
         c.strokeStyle = 'rgba(6,11,18,.55)';
@@ -6580,36 +6741,101 @@ body.modal-open{overflow:hidden;}
         c.strokeStyle = 'rgba(8,13,21,.72)';
         c.lineWidth = 1.2;
         c.stroke();
-        if (it.i === leader) {
+        const avKey = avatarKeyFor(r.member || r.name);
+        const avImg = avKey ? avatarImages[avKey] : null;
+        if (avImg && avImg.complete && avImg.naturalWidth) {
+          /* ── 3D 피규어 아바타 마커 — 속도 연동 바운스·댄싱 기울기(재생 중만), 일시정지 시 정지 ── */
+          const zoomK = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, replayView.zoom || 1));
+          const zoomBoost = zoomK >= 1 ? 1 + (zoomK - 1) * 0.24 : 1 - (1 - zoomK) * 0.10;
+          const leadBoost = (it.i === leader) ? 1.06 : 1;
+          const tt = Math.max(0, Math.min(r.finishSec, t));
+          const dNow = riderDistance(r, tt);
+          const tt1 = Math.max(0, tt - 1), tt2 = Math.min(r.finishSec, tt + 1);
+          const vNow = (tt >= r.finishSec || tt2 <= tt1) ? 0 : (riderDistance(r, tt2) - riderDistance(r, tt1)) / (tt2 - tt1) * 3600;
+          const vAvg = FLYBY_DATA.courseKm / (r.finishSec / 3600);
+          const pace = vAvg > 0 ? vNow / vAvg : 1;
+          const gradeNow = gradePctAt(Math.max(0.05, Math.min(FLYBY_DATA.courseKm - 0.05, dNow)));
+          const uphillNow = gradeNow >= 2.4;
+          const sprintNow = vNow > 1 && pace >= 1.12;
+          const moving = flybyState.playing && tt < r.finishSec;
+          const cad = 2.4 + 1.4 * Math.max(0.6, Math.min(1.4, pace));   /* 페달 리듬(Hz) — 빠를수록 잔발 */
+          const ph = (performance.now() / 1000) * cad * Math.PI * 2 + it.i * 1.7;
+          const lift = moving ? Math.abs(Math.sin(ph)) * 0.085 : 0;     /* 위아래 바운스(아바타 높이 비율) */
+          const swayAmp = uphillNow ? 0.17 : 0.075;                     /* 업힐은 좌우 댄싱이 큼 */
+          const sway = moving ? Math.sin(ph * 0.5 + it.i * 0.9) * swayAmp : 0;
+          const lean = (moving && sprintNow) ? 0.10 : 0;                /* 스프린트는 앞기울기 */
+          const baseH = Math.max(38, Math.min(46, rad * 2.55));
+          const ah = baseH * zoomBoost * leadBoost;
+          const aw = ah * avImg.naturalWidth / avImg.naturalHeight;
+          const liftPx = lift * ah;
+          /* 주행 방향 — 살짝 앞쪽 트랙 지점의 화면 x와 비교해 왼쪽으로 가면 좌우 반전 */
+          const pAhead = Track.pointAt(((it.u || 0) + 0.0035) % 1);
+          const aheadTop = proj(pAhead[0] - R3D.cx, R3D.cy - pAhead[1], (elevationAt(dNow + 0.0035 * FLYBY_DATA.lapKm) - R3D.elevMin) * R3D.zScale);
+          const facingLeft = (aheadTop.x - top.x) < 0;
+          const cenY = top.y - ah * 0.5;
+          if (it.i === leader) {
+            c.strokeStyle = r.color;
+            c.globalAlpha = 0.7 * (1 - pulsePh);
+            c.lineWidth = 2.2;
+            c.beginPath(); c.arc(top.x, cenY - liftPx, ah * 0.46 + 2 + pulsePh * 12, 0, Math.PI * 2);
+            c.stroke();
+            c.globalAlpha = 1;
+          }
+          /* 뒤편 컬러 글로우 — 어두운 트랙 위에서도 피규어가 또렷하게 */
+          const haloG = c.createRadialGradient(top.x, top.y - ah * 0.5 - liftPx, ah * 0.06, top.x, top.y - ah * 0.5 - liftPx, ah * 0.68);
+          haloG.addColorStop(0, r.color + '80');
+          haloG.addColorStop(0.55, r.color + '2E');
+          haloG.addColorStop(1, r.color + '00');
+          c.fillStyle = haloG;
+          c.beginPath(); c.arc(top.x, top.y - ah * 0.5 - liftPx, ah * 0.68, 0, Math.PI * 2); c.fill();
+          /* 바닥 그림자 + 컬러 링 */
+          c.fillStyle = 'rgba(0,0,0,.40)';
+          c.beginPath(); c.ellipse(top.x, top.y + 1.5, aw * 0.36, Math.max(2.4, aw * 0.13), 0, 0, Math.PI * 2); c.fill();
           c.strokeStyle = r.color;
-          c.globalAlpha = 0.7 * (1 - pulsePh);
           c.lineWidth = 2.2;
-          c.beginPath();
-          c.arc(top.x, top.y, rad + 3 + pulsePh * 13, 0, Math.PI * 2);
-          c.stroke();
-          c.globalAlpha = 1;
+          c.beginPath(); c.ellipse(top.x, top.y + 1.5, aw * 0.46, Math.max(3.2, aw * 0.17), 0, 0, Math.PI * 2); c.stroke();
+          /* 피규어 아바타 — 발밑(top) 기준, 좌우 반전 + 바운스 + 기울기 */
+          c.save();
+          c.translate(top.x, top.y + 1 - liftPx);
+          if (facingLeft) c.scale(-1, 1);
+          c.rotate(sway + lean);
+          c.shadowColor = 'rgba(0,0,0,.55)';
+          c.shadowBlur = 8;
+          c.shadowOffsetY = 3;
+          c.drawImage(avImg, -aw / 2, -ah, aw, ah);
+          c.restore();
+          markerScreens.push({ x: top.x, y: cenY - liftPx, r: Math.max(rad, ah * 0.42), name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i });
+        } else {
+          if (it.i === leader) {
+            c.strokeStyle = r.color;
+            c.globalAlpha = 0.7 * (1 - pulsePh);
+            c.lineWidth = 2.2;
+            c.beginPath(); c.arc(top.x, top.y, rad + 3 + pulsePh * 13, 0, Math.PI * 2);
+            c.stroke();
+            c.globalAlpha = 1;
+          }
+          c.save();
+          c.shadowColor = 'rgba(0,0,0,.55)';
+          c.shadowBlur = 8;
+          c.shadowOffsetY = 3;
+          const grad = c.createRadialGradient(top.x - rad * 0.3, top.y - rad * 0.35, rad * 0.1, top.x, top.y, rad);
+          grad.addColorStop(0, '#FFFFFF');
+          grad.addColorStop(0.58, '#DEE8F4');
+          grad.addColorStop(1, '#B3C3D6');
+          c.fillStyle = grad;
+          c.beginPath(); c.arc(top.x, top.y, rad, 0, Math.PI * 2); c.fill();
+          c.restore();
+          c.strokeStyle = r.color;
+          c.lineWidth = 3;
+          c.beginPath(); c.arc(top.x, top.y, rad, 0, Math.PI * 2); c.stroke();
+          const imgKey = helmetImgKeyFor(r.member || r.name);
+          const img = helmetImages[imgKey];
+          if (img && img.complete && img.naturalWidth) {
+            const hw = rad * 1.78, hh = hw * HELMET_IMG_RATIO;
+            c.drawImage(img, top.x - hw / 2, top.y - hh / 2, hw, hh);
+          }
+          markerScreens.push({ x: top.x, y: top.y, r: rad, name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i });
         }
-        c.save();
-        c.shadowColor = 'rgba(0,0,0,.55)';
-        c.shadowBlur = 8;
-        c.shadowOffsetY = 3;
-        const grad = c.createRadialGradient(top.x - rad * 0.3, top.y - rad * 0.35, rad * 0.1, top.x, top.y, rad);
-        grad.addColorStop(0, '#FFFFFF');
-        grad.addColorStop(0.58, '#DEE8F4');
-        grad.addColorStop(1, '#B3C3D6');
-        c.fillStyle = grad;
-        c.beginPath(); c.arc(top.x, top.y, rad, 0, Math.PI * 2); c.fill();
-        c.restore();
-        c.strokeStyle = r.color;
-        c.lineWidth = 3;
-        c.beginPath(); c.arc(top.x, top.y, rad, 0, Math.PI * 2); c.stroke();
-        const imgKey = helmetImgKeyFor(r.member || r.name);
-        const img = helmetImages[imgKey];
-        if (img && img.complete && img.naturalWidth) {
-          const hw = rad * 1.78, hh = hw * HELMET_IMG_RATIO;
-          c.drawImage(img, top.x - hw / 2, top.y - hh / 2, hw, hh);
-        }
-        markerScreens.push({ x: top.x, y: top.y, r: rad, name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i });
       } else if (it.kind === 4) {
         drawFinishZone(c, cam, trackW, t);
       }
@@ -6875,7 +7101,7 @@ body.modal-open{overflow:hidden;}
     flybyState.playing = playing;
     playBtn.classList.toggle('is-playing', playing);
     playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    playBtn.setAttribute('aria-label', playing ? '리플레이 일시정지' : '리플레이 재생');
+    playBtn.setAttribute('aria-label', playing ? '레이스리플레이 일시정지' : '레이스리플레이 재생');
     setText(playLabel, playing ? '일시정지' : (flybyState.time >= FLYBY_MAX ? '다시 보기' : '재생'));
   }
 
