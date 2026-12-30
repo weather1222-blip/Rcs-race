@@ -4269,7 +4269,7 @@ body.modal-open{overflow:hidden;}
             </div>
           </div>
           <!-- 레이스리플레이 BGM(일렉/하우스·루프) + 피니쉬 폭죽 효과음 — GitHub Pages 저장소 audio/ 자산 (base64 인라인 금지) -->
-          <audio id="replayBgm" src="audio/bgm.mp3" loop preload="metadata"></audio>
+          <audio id="replayBgm" src="audio/bgm.mp3" loop preload="auto"></audio>
           <audio id="fireworksSfx" src="audio/fireworks.mp3" preload="auto"></audio>
 
           <div class="map-legend" id="mapLegend" aria-label="라이더 색상 범례"></div>
@@ -5431,19 +5431,23 @@ body.modal-open{overflow:hidden;}
       /* v3.3 — 레이스리플레이 탭은 항상 🎥 자동 중계로 시작 · 드래그 안내 1회 초기화 */
       autoDragHintShown = false;
       setDirectorAuto(true);
+      primeReplayBgm();   /* v3.4.2 — 레이스리플레이 탭 진입 시 BGM 미리 로드(preload auto · load) */
       requestAnimationFrame(function () {
         resizeReplayCanvas();
         renderFlyby();
       });
       /* v3.3 — 탭 클릭 시 3D 리플레이 카드(캔버스+컨트롤+우측 보드)가 화면에 꽉 차게 자동 스크롤 정렬
-         · 탭 패널 진입 애니메이션(panelIn .28s)이 끝난 뒤 스크롤해야 scroll-margin 이 정확히 맞는다 */
+         · 탭 패널 진입 애니메이션(panelIn .28s)이 끝난 뒤 스크롤해야 scroll-margin 이 정확히 맞는다
+         · v3.4.2 — 모바일 가로(높이 ≤520px)에서는 리플레이 탭 패널 상단으로 자동 정렬 */
       setTimeout(function () {
+        if (isShortLandscapeReplay()) { alignReplayPanelToTop(false); return; }
         const grid = document.querySelector('#panel-flyby .flyby-grid');
         if (grid && grid.scrollIntoView) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 300);
-    } else if (flybyState.playing) {
-      /* 다른 탭으로 이동하면 레이스리플레이·BGM 자동 일시정지 */
-      pauseFlyby();
+    } else {
+      /* 다른 탭으로 이동하면 레이스리플레이·BGM 자동 일시정지 (대기 중인 재생 시작도 취소) */
+      cancelPendingReplayStart();
+      if (flybyState.playing) pauseFlyby();
     }
   }
   tabs.forEach(function (tab, idx) {
@@ -7032,6 +7036,16 @@ body.modal-open{overflow:hidden;}
     muteBtn.setAttribute('aria-label', on ? '소리 끄기 (배경음악 · 효과음)' : '소리 켜기 (배경음악 · 효과음)');
     muteBtn.title = on ? '소리 켜짐' : '소리 꺼짐';
     setText(muteIcon, on ? '🔊' : '🔇');
+  }
+  /* v3.4.2 — BGM 미리 버퍼링: 레이스리플레이 탭에 들어올 때 audio.load()로 미리 받아 두어
+     재생 버튼을 누른 순간 play()가 바로 시작되게 한다 (preload="auto") */
+  function primeReplayBgm() {
+    if (!bgmAudio) return;
+    try {
+      if (bgmAudio.preload !== 'auto') bgmAudio.preload = 'auto';
+      /* 이미 받는 중(networkState 2)이면 끊지 않고 그대로 이어 받게 둔다 */
+      if (bgmAudio.readyState < 3 && bgmAudio.networkState !== 2) bgmAudio.load();
+    } catch (err) {}
   }
   function startReplayBgm() {
     if (!bgmAudio || !replayAudio.soundOn) return;
@@ -9145,19 +9159,57 @@ body.modal-open{overflow:hidden;}
     flybyState.raf = requestAnimationFrame(flybyTick);
   }
 
-  function startFlyby() {
+  /* v3.4.2 — 재생 버튼과 BGM 시작 동기화:
+     · 사용자 클릭 안에서 bgmAudio.play()를 호출하고, play()가 실제 재생을 시작한 순간(.then)에
+       리플레이 타이머를 출발시켜 음악과 영상이 딱 맞춰 시작된다 (보통 수십 ms).
+     · 모바일 자동재생 차단·로딩 실패(거부)면 즉시, 응답이 없으면 최대 0.4초 뒤 영상이 먼저 출발한다.
+       → 오디오 때문에 리플레이가 멈추거나 늦게 출발하는 일은 없다. */
+  const REPLAY_AUDIO_START_TIMEOUT_MS = 400;
+  let replayStartToken = 0;
+  let replayStartPending = false;
+  let replayStartTimer = 0;
+
+  function cancelPendingReplayStart() {
+    if (!replayStartPending) return;
+    replayStartToken++;
+    replayStartPending = false;
+    if (replayStartTimer) { clearTimeout(replayStartTimer); replayStartTimer = 0; }
+    if (bgmAudio) { try { bgmAudio.pause(); bgmAudio.currentTime = 0; } catch (err) {} }
+  }
+
+  function beginFlybyPlayback(token) {
+    if (token !== replayStartToken) return;
+    if (replayStartPending) {
+      replayStartPending = false;
+      if (replayStartTimer) { clearTimeout(replayStartTimer); replayStartTimer = 0; }
+    }
     if (flybyState.playing) return;
+    flybyState.playing = true;
+    flybyState.lastTs = 0;
+    setPlayState(true);
+    renderFlyby();
+    flybyState.raf = requestAnimationFrame(flybyTick);
+  }
+
+  function startFlyby() {
+    if (flybyState.playing || replayStartPending) return;
     if (flybyState.time >= FLYBY_MAX - 0.01) {
       flybyState.time = 0;
       stopReplayBgm(true);
     }
-    flybyState.playing = true;
-    flybyState.lastTs = 0;
-    setPlayState(true);
-    /* 사용자 '재생' 클릭 안에서만 BGM 시작 (모바일 자동재생 정책 대응) */
-    startReplayBgm();
-    renderFlyby();
-    flybyState.raf = requestAnimationFrame(flybyTick);
+    const token = ++replayStartToken;
+    /* 사용자 '재생' 클릭 안에서만 BGM play() 호출 (모바일 자동재생 정책 대응) */
+    if (replayAudio.soundOn && bgmAudio && bgmAudio.paused) {
+      let p = null;
+      try { p = bgmAudio.play(); } catch (err) { p = null; }
+      if (p && p.then) {
+        replayStartPending = true;
+        replayStartTimer = setTimeout(function () { beginFlybyPlayback(token); }, REPLAY_AUDIO_START_TIMEOUT_MS);
+        p.then(function () { beginFlybyPlayback(token); }, function () { beginFlybyPlayback(token); });
+        return;
+      }
+    }
+    beginFlybyPlayback(token);
   }
 
   playBtn.addEventListener('click', function () {
@@ -9413,6 +9465,7 @@ body.modal-open{overflow:hidden;}
     });
   }
 
+
   /* v3.2 자동 중계 — 추월 자막 자동 숨김 */
   setInterval(function () {
     if (broadcastChip && !broadcastChip.hidden && DIRECTOR.visibleChipUntil && performance.now() > DIRECTOR.visibleChipUntil) {
@@ -9443,6 +9496,95 @@ body.modal-open{overflow:hidden;}
     });
     replayRO.observe(replayCanvas);
   }
+
+  /* ════════════════════════════════════════════════════════════════════
+     v3.4.2 — 모바일 가로 회전 자동 풀핏 정렬
+     · 레이스리플레이 탭이 활성 상태에서 세로 → 가로(높이 ≤520px)로 회전하면
+       리플레이 탭을 누른 것처럼 #panel-flyby 상단으로 즉시 스냅 스크롤하고,
+       캔버스 resize + 시점(fitView) 재정렬을 rAF 2회 · 약 300ms 후 1회 더 실행한다.
+     · 주소창이 숨는 PWA/모바일 브라우저의 높이 변화까지 300ms 뒤 다시 잡아 준다.
+     ════════════════════════════════════════════════════════════════════ */
+  const REPLAY_ROTATE_TOP_GAP = 6;          /* 가로 컴팩트 .page 상단 패딩(6px)과 맞춘 여백 */
+  const REPLAY_ROTATE_DEBOUNCE_MS = 200;
+  let replayWasShortLandscape = isShortLandscapeReplay();
+  let replayRotateSnapTimer = 0;
+  let replayRotateRefitTimer = 0;
+  let replayRotateSnapY = -1;
+
+  function isReplayPanelActive() {
+    const panel = document.getElementById('panel-flyby');
+    return !!(panel && !panel.hidden);
+  }
+
+  function alignReplayPanelToTop(instant) {
+    const panel = document.getElementById('panel-flyby');
+    if (!panel) return;
+    const y = Math.max(0, Math.round(panel.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - REPLAY_ROTATE_TOP_GAP));
+    if (instant) {
+      try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); }
+      catch (err) { window.scrollTo(0, y); }
+    } else {
+      try { window.scrollTo({ top: y, left: 0, behavior: 'smooth' }); }
+      catch (err) { window.scrollTo(0, y); }
+    }
+  }
+
+  /* 캔버스 크기·시점 다시 맞추기 — auto 일 때 감독 카메라를 새 캔버스 비율(가로 앵커·완화 줌)로
+     즉시 재계산하고, 수동 시점이면 현재 시점 그대로 새 캔버스에 투영한 화면을 다시 그린다 */
+  function refitReplayAfterRotate() {
+    if (!resizeReplayCanvas()) { drawReplay3D(); return; }
+    if (flybyState.auto && DIRECTOR.cam.init) {
+      DIRECTOR.cam.init = false;
+      directorStep();
+    }
+    renderFlyby();
+  }
+
+  function scheduleReplayRotateSnap() {
+    if (!isReplayPanelActive() || !isShortLandscapeReplay()) return;
+    window.clearTimeout(replayRotateSnapTimer);
+    replayRotateSnapTimer = window.setTimeout(function () {
+      if (!isReplayPanelActive() || !isShortLandscapeReplay()) return;
+      alignReplayPanelToTop(true);
+      replayRotateSnapY = window.scrollY || 0;
+      requestAnimationFrame(function () {
+        refitReplayAfterRotate();
+        requestAnimationFrame(function () {
+          refitReplayAfterRotate();
+          /* 주소창이 사라지며 높이가 바뀌면 상단이 밀리므로 한 번 더 맞춘다 */
+          if (isReplayPanelActive() && isShortLandscapeReplay() && Math.abs((window.scrollY || 0) - replayRotateSnapY) <= 24) {
+            alignReplayPanelToTop(true);
+            replayRotateSnapY = window.scrollY || 0;
+          }
+        });
+      });
+      window.clearTimeout(replayRotateRefitTimer);
+      replayRotateRefitTimer = window.setTimeout(function () {
+        if (!isReplayPanelActive() || !isShortLandscapeReplay()) return;
+        if (Math.abs((window.scrollY || 0) - replayRotateSnapY) <= 24) {
+          alignReplayPanelToTop(true);
+          replayRotateSnapY = window.scrollY || 0;
+        }
+        refitReplayAfterRotate();
+        requestReplayDraw();
+      }, 300);
+    }, REPLAY_ROTATE_DEBOUNCE_MS);
+  }
+
+  function handleViewportOrientationChange() {
+    const nowShortLandscape = isShortLandscapeReplay();
+    const enteredShortLandscape = nowShortLandscape && !replayWasShortLandscape;
+    replayWasShortLandscape = nowShortLandscape;
+    if (enteredShortLandscape) scheduleReplayRotateSnap();
+  }
+
+  const orientationLandscapeQuery = window.matchMedia ? window.matchMedia('(orientation: landscape)') : null;
+  if (orientationLandscapeQuery) {
+    if (orientationLandscapeQuery.addEventListener) orientationLandscapeQuery.addEventListener('change', handleViewportOrientationChange);
+    else if (orientationLandscapeQuery.addListener) orientationLandscapeQuery.addListener(handleViewportOrientationChange);
+  }
+  window.addEventListener('orientationchange', handleViewportOrientationChange);
+  window.addEventListener('resize', handleViewportOrientationChange);
 
   /* ════════════════════════════════════════════════════════════════════
      히어로 우측 — 직전 대회 포디엄 (최신 완료 회차 상위 3명 자동 반영)
