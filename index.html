@@ -3801,10 +3801,6 @@ body.modal-open{overflow:hidden;}
   .pcf-contrib .pcf-cchip{font-size:7.5px; gap:2px; padding:0 1px;}
   .pcf-bottom{gap:6px; padding:38px 9px 9px;}
 }
-/* 노찐(jrim) 카드 영상만 미세 비율 보정 — 대두감 완화 (원본 파일은 그대로, 배경색 동일) */
-.pcf-media-jrim{background:#090e18 !important;}
-.pcf-media-jrim video, .pcf-media-jrim img{transform:scale(.86); transform-origin:center 72%; background:#090e18 !important;}
-
 /* ── 레벨 구성도 & XP 기여도 모달 ───────────────────────────────────────── */
 .modal-card.level-card{
   max-width:600px; padding:22px 22px 16px; overflow:hidden;
@@ -4159,6 +4155,113 @@ body.modal-open{overflow:hidden;}
   .roster-chip:hover:not(.is-active) b, .roster-brand-chip:hover:not(.is-active) b{color:#3A2400;}
 }
 
+/* ═══ v3.6 — 도감 이력 배지 · 아바타 준비 중 · 만화 구름 말풍선 · 속도(km/h) · 경기 상태 오버레이 ═══ */
+.roster-badges{display:flex; flex-wrap:wrap; gap:4px; margin-top:5px;}
+.roster-badge{display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:999px; font-size:10.5px; font-weight:800; line-height:1.55; white-space:nowrap; border:1px solid transparent; letter-spacing:-.01em;}
+.roster-badge.is-award{background:linear-gradient(180deg,#FFE9A6,#F5B73B); color:#2A1B00; border-color:#FFF0BE; box-shadow:0 2px 8px rgba(245,183,59,.26);}
+.roster-badge.is-exec{background:rgba(56,189,248,.15); color:#7DD3FC; border-color:rgba(125,211,252,.45);}
+.roster-badge.is-record{background:rgba(52,211,153,.13); color:#6EE7B7; border-color:rgba(52,211,153,.38);}
+.roster-thumb.is-pending{display:flex; align-items:center; justify-content:center; background:radial-gradient(110% 90% at 50% 30%, #17263a 0%, #0c1320 74%);}
+.roster-thumb.is-pending img{object-fit:contain; opacity:.95; transition:none;}
+.roster-card:hover .roster-thumb.is-pending img{transform:none;}
+.roster-pending-badge{position:absolute; top:8px; right:8px; z-index:2; padding:3px 8px; border-radius:999px; background:rgba(8,13,21,.84); border:1px dashed rgba(148,163,184,.68); color:#CBD5E1; font-size:10px; font-weight:800; white-space:nowrap;}
+.roster-modal-media{position:relative; background:#0c1320; min-height:120px;}
+.roster-modal-media video{display:block; width:100%; max-height:min(40vh, 372px); object-fit:contain; background:#0c1320;}
+.roster-modal-media video[hidden], .roster-modal-media img[hidden], .roster-modal-pending[hidden], .roster-modal-avatar-chip[hidden]{display:none !important;}
+.roster-modal-avatar-chip{position:absolute; right:10px; bottom:10px; width:72px; border-radius:12px; overflow:hidden; border:2px solid rgba(245,183,59,.82); background:#0c1320; box-shadow:0 8px 20px rgba(0,0,0,.55);}
+.roster-modal-avatar-chip img{display:block; width:100%; height:auto;}
+.roster-modal-avatar-chip b{display:block; padding:2px 0; text-align:center; font-size:9px; font-weight:800; color:#2A1B00; background:linear-gradient(180deg,#FFE9A6,#F5B73B);}
+.roster-modal-pending{display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:3/4; max-height:min(40vh, 340px); color:#CBD5E1; font-size:14px; font-weight:800; background:radial-gradient(110% 90% at 50% 30%, #17263a 0%, #0c1320 74%);}
+.roster-history{display:flex; flex-direction:column; gap:8px; margin-top:12px;}
+.roster-hcard{padding:9px 11px; border-radius:12px; border:1px solid rgba(92,126,166,.28); background:rgba(9,14,24,.55);}
+.roster-hcard h4{margin:0 0 6px; display:flex; align-items:center; gap:5px; font-size:12.5px; font-weight:900; letter-spacing:.03em; color:var(--gold-l);}
+.rh-awards{display:flex; flex-wrap:wrap; gap:5px;}
+.rh-award{display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:800; color:#2A1B00; background:linear-gradient(180deg,#FFE9A6,#F5B73B);}
+.rh-stats{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:5px;}
+.rh-stat{display:flex; flex-direction:column; gap:1px; padding:6px 3px; border-radius:10px; background:rgba(18,28,43,.72); border:1px solid rgba(92,126,166,.22); text-align:center; min-width:0;}
+.rh-stat b{font-family:var(--font-display); font-size:15.5px; font-weight:700; color:#EAF2FC; letter-spacing:.01em; line-height:1.15; white-space:nowrap;}
+.rh-stat small{font-size:10px; font-weight:700; color:var(--muted); white-space:nowrap;}
+.rh-list{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px;}
+.rh-list li{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--ink-2); line-height:1.4;}
+.rh-none{margin:0; font-size:12px; color:var(--muted); font-weight:600;}
+/* 실시간 순위 속도(km/h) */
+.live-kmh{font-family:var(--font-display); font-size:13px; font-weight:700; letter-spacing:.01em; color:#93C5FD; white-space:nowrap;}
+/* 만화 구름 말풍선 중계 멘트 (☁️💬) */
+.speech-layer{position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden;}
+.speech-bubble{position:absolute; left:0; top:0; display:flex; flex-direction:column; align-items:center; gap:1px; max-width:min(74%, 280px); padding:12px 20px 12px; text-align:center; color:#0B1020; opacity:0; transform:translate(-50%,-100%) scale(.45); transform-origin:50% 100%; transition:opacity .16s ease, transform .22s cubic-bezier(.2,1.5,.4,1); filter:drop-shadow(0 6px 10px rgba(0,0,0,.42));}
+.speech-bubble.is-on{opacity:1; transform:translate(-50%,-100%) scale(1);}
+.speech-bubble.is-out{opacity:0; transform:translate(-50%,-100%) scale(.82); transition:opacity .3s ease, transform .3s ease;}
+.speech-bubble .sb-cloud{position:absolute; left:0; top:0; width:100%; height:100%; z-index:0; overflow:visible;}
+.speech-bubble .sb-cloud path{fill:#FFFDF7; stroke:#0B1020; stroke-width:2.6; stroke-linejoin:round; vector-effect:non-scaling-stroke;}
+.speech-bubble .sb-cloud .sb-tail{fill:#FFFDF7; stroke:#0B1020; stroke-width:2.6; vector-effect:non-scaling-stroke;}
+.speech-bubble .sb-kicker{position:relative; z-index:1; max-width:100%; font-size:10.5px; font-weight:900; letter-spacing:.01em; color:#3E5068; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.speech-bubble .sb-quote{position:relative; z-index:1; font-size:14.5px; font-weight:900; color:#0B1020; line-height:1.28; letter-spacing:-.01em; overflow-wrap:anywhere;}
+.speech-bubble.is-short .sb-quote{font-size:12.5px;}
+.speech-bubble.is-short .sb-kicker{font-size:9.5px;}
+/* v3.6 — 경기 상태 오버레이 (window.RACE_STATUS · ?status=live|aggregating) */
+.race-status-overlay{position:fixed; inset:0; z-index:280; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px 18px calc(24px + env(safe-area-inset-bottom)); text-align:center; background:radial-gradient(110% 90% at 50% 10%, #16263c 0%, #070c14 72%); overflow:hidden;}
+.race-status-overlay[hidden]{display:none !important;}
+.race-status-overlay [hidden]{display:none !important;}
+.rso-kicker{margin:0; font-family:var(--font-display); font-size:clamp(12px, 2.6vw, 15px); letter-spacing:.22em; color:var(--gold-l); font-weight:700;}
+.rso-title{margin:0; font-size:clamp(30px, 7.4vw, 68px); line-height:1.14; font-weight:900; color:#FFF7E2; text-shadow:0 4px 26px rgba(0,0,0,.6); letter-spacing:-.02em;}
+.rso-sub{margin:0; font-size:clamp(14px, 3.2vw, 21px); font-weight:700; color:var(--ink-2); line-height:1.5;}
+.rso-live-stage{position:relative; width:min(100%, 820px); height:clamp(150px, 26vw, 236px); border-radius:20px; overflow:hidden; border:1px solid rgba(94,128,170,.34); background:linear-gradient(180deg, #0c1624 0%, #0a1220 74%, #17263a 74%, #0d1624 100%); box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);}
+.rso-live-stage::before{content:""; position:absolute; left:0; right:0; top:74%; height:2px; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.5), rgba(255,255,255,0)); animation:rsoLane 0.9s linear infinite;}
+.rso-lane-dash{position:absolute; left:-30%; right:-30%; top:calc(74% + 20px); height:5px; background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.38) 0 26px, rgba(255,255,255,0) 26px 64px); animation:rsoDash 0.55s linear infinite;}
+@keyframes rsoDash{from{transform:translateX(0);} to{transform:translateX(-64px);}}
+@keyframes rsoLane{from{transform:translateX(-12px);} to{transform:translateX(12px);}}
+.rso-rider{position:absolute; bottom:calc(42% - 12px); height:clamp(76px, 15vw, 132px); filter:drop-shadow(0 8px 10px rgba(0,0,0,.5)); animation:rsoRide 1.15s ease-in-out infinite; will-change:transform;}
+.rso-rider img{display:block; height:100%; width:auto; animation:rsoPedal .46s ease-in-out infinite alternate;}
+.rso-rider.is-lead{animation-duration:.98s;}
+@keyframes rsoRide{0%{transform:translateY(0) rotate(-2.0deg);} 50%{transform:translateY(-9px) rotate(1.6deg);} 100%{transform:translateY(0) rotate(-2.0deg);}}
+@keyframes rsoPedal{from{transform:translateY(0);} to{transform:translateY(-4px);}}
+.rso-flag{font-size:clamp(40px, 8vw, 72px); line-height:1; filter:drop-shadow(0 8px 18px rgba(0,0,0,.5)); animation:rsoWave 1.2s ease-in-out infinite;}
+@keyframes rsoWave{0%,100%{transform:rotate(-7deg) translateY(0);} 50%{transform:rotate(7deg) translateY(-6px);}}
+.rso-hg-wrap{position:relative; width:min(74vw, 340px); height:min(56vh, 420px); display:flex; align-items:center; justify-content:center;}
+.rso-hg-canvas{display:block; width:100%; height:100%;}
+.rso-hg-glow{position:absolute; inset:12% 14%; border-radius:50%; background:radial-gradient(closest-side, rgba(245,183,59,.22), rgba(245,183,59,0)); filter:blur(6px); pointer-events:none;}
+.rso-progress{width:min(80vw, 420px); height:8px; border-radius:999px; background:rgba(148,163,184,.22); overflow:hidden; border:1px solid rgba(148,163,184,.3);}
+.rso-progress i{display:block; height:100%; width:36%; border-radius:999px; background:linear-gradient(90deg,#F5B73B,#FFE9A6); animation:rsoProg 2.6s ease-in-out infinite alternate;}
+@keyframes rsoProg{from{width:14%; margin-left:0;} to{width:52%; margin-left:48%;}}
+@media (max-width:519px) and (orientation:portrait){
+  body.is-replay-tab .live-kmh{font-size:12px;}
+  .rh-stat b{font-size:14px;}
+}
+@media (max-width:379px) and (orientation:portrait){
+  body.is-replay-tab .live-kmh{font-size:11px;}
+}
+@media (max-width:1023px) and (orientation:landscape) and (max-height:560px){
+  body.is-replay-tab .live-kmh{font-size:9.5px;}
+  body.is-replay-tab .live-dist{display:none;}
+  .speech-bubble{padding:8px 14px 8px; max-width:min(70%, 220px);}
+  .speech-bubble .sb-quote{font-size:11.5px;}
+  .speech-bubble .sb-kicker{font-size:8.5px;}
+}
+@media (min-width:1024px) and (max-width:1249px){
+  body.is-replay-tab .live-kmh{font-size:12px;}
+}
+
+/* v3.6 — 경기 진행 중 달리는 아바타 마퀴 + 모래시계 3D 회전 */
+body.race-status-open{overflow:hidden;}
+.rso-rider{left:-16%; animation:rsoMarq 8.6s linear infinite;}
+.rso-bob{height:100%; animation:rsoRide 1.02s ease-in-out infinite;}
+.rso-bob img{display:block; height:100%; width:auto; animation:rsoPedal .46s ease-in-out infinite alternate;}
+@keyframes rsoMarq{from{left:-16%;} to{left:108%;}}
+.rso-hg-canvas{animation:rsoHgSpin 4.6s linear infinite;}
+@keyframes rsoHgSpin{from{transform:perspective(900px) rotateX(-5deg) rotateY(0deg);} to{transform:perspective(900px) rotateX(-5deg) rotateY(360deg);}}
+@media (prefers-reduced-motion: reduce){
+  .rso-rider, .rso-bob, .rso-bob img, .rso-hg-canvas, .rso-flag, .rso-progress i, .rso-lane-dash{animation:none !important;}
+}
+@media (min-width:1024px) and (max-width:1249px){
+  body.is-replay-tab .live-row{padding:4px 5px; gap:4px;}
+  body.is-replay-tab .live-status{font-size:11px;}
+  body.is-replay-tab .live-wkg{font-size:11px;}
+  body.is-replay-tab .live-hr{font-size:11px;}
+  body.is-replay-tab .live-dist{font-size:11px;}
+  body.is-replay-tab .live-kmh{font-size:10.5px;}
+  body.is-replay-tab .live-metrics{gap:4px;}
+}
+
 </style>
 </head>
 <body>
@@ -4357,6 +4460,7 @@ body.modal-open{overflow:hidden;}
               <button type="button" class="focus-chip" id="focusChip" hidden aria-label="선택 해제 — ID·효과 끄기"><span class="fc-ico" aria-hidden="true">🎯</span><span id="focusChipName"></span><span class="fc-x" aria-hidden="true">✕</span></button>
             </div>
             <span class="broadcast-chip" id="broadcastChip" role="status" aria-live="polite" hidden><span class="bc-ico" id="broadcastChipIco" aria-hidden="true">🔥</span><span id="broadcastChipText"></span></span>
+            <div class="speech-layer" id="speechLayer" role="log" aria-live="polite" aria-label="중계 말풍선"></div>
             <div class="finisher-deck" id="finisherDeck" hidden aria-hidden="true"></div>
             <span class="board-toast" id="boardToast" role="status" aria-live="polite" hidden></span>
             <div class="view-toggle" role="group" aria-label="3D 카메라 시점">
@@ -4423,7 +4527,7 @@ body.modal-open{overflow:hidden;}
             <h3><span>실시간 순위</span><span class="live-power-tag"> &amp; 파워(W)</span></h3>
             <span class="pill-sample small">예시 화면</span>
           </div>
-          <p class="live-caption">선두와의 격차 · ⚡ 파워(W) · ♥ 심박(bpm)</p>
+          <p class="live-caption">선두와의 격차 · ⚡ 파워(W) · ♥ 심박(bpm) · 속도(km/h)</p>
           <ol class="live-list" id="liveList" aria-label="재생 위치 기준 실시간 순위"></ol>
           <p class="live-empty" id="liveEmpty" hidden>표시할 참여자를 선택해 주세요</p>
 
@@ -4494,7 +4598,7 @@ body.modal-open{overflow:hidden;}
       </div>
 
       <div id="rosterGrid" class="roster-grid" role="list" aria-label="RCS 3D 선수단 3D 아바타 도감"></div>
-      <p class="roster-note">※ 카드를 누르면 아바타를 크게 볼 수 있어요 · <b>🎬 세리머니</b> 배지는 동작 영상이 완성된 선수예요.</p>
+      <p class="roster-note">※ 카드를 누르면 아바타와 <b>2026 RCS 이력</b>을 크게 볼 수 있어요 · <b>🎬 세리머니</b> 배지는 동작 영상이 완성된 선수, <b>⏳ 아바타 준비 중</b>은 아직 3D 아바타가 없는 선수예요.</p>
     </section>
   </main>
 
@@ -4557,16 +4661,38 @@ body.modal-open{overflow:hidden;}
   </div>
 </div>
 
+<!-- ══ v3.6 경기 상태 오버레이 (window.RACE_STATUS · ?status=live|aggregating) ══════ -->
+<div class="race-status-overlay" id="raceStatusOverlay" role="dialog" aria-modal="true" aria-labelledby="rsoTitle" hidden>
+  <p class="rso-kicker" id="rsoKicker">RCS · MYWHOOSH ROAD RACE</p>
+  <p class="rso-flag" id="rsoFlag" aria-hidden="true">🏁</p>
+  <h2 class="rso-title" id="rsoTitle">지금 레이스 경기 진행 중!</h2>
+  <div class="rso-live-stage" id="rsoLiveStage" aria-hidden="true">
+    <div class="rso-lane-dash"></div>
+  </div>
+  <div class="rso-hg-wrap" id="rsoHourglassWrap" hidden aria-hidden="true">
+    <div class="rso-hg-glow"></div>
+    <canvas class="rso-hg-canvas" id="rsoHourglass" width="560" height="700"></canvas>
+  </div>
+  <div class="rso-progress" id="rsoProgress" aria-hidden="true" hidden><i></i></div>
+  <p class="rso-sub" id="rsoSub">경기 종료 후 결과가 집계됩니다</p>
+</div>
+
 <!-- ══ 모달: RCS 선수단 아바타 확대 (v3.5) ══════════ -->
 <div class="modal-backdrop" id="rosterModal" hidden>
   <div class="modal-card roster-modal-card" role="dialog" aria-modal="true" aria-labelledby="rosterModalName">
     <button type="button" class="modal-close" data-close-modal aria-label="아바타 확대 닫기">✕</button>
-    <div class="roster-modal-media"><img id="rosterModalImg" alt="" width="400" height="533" decoding="async"></div>
+    <div class="roster-modal-media" id="rosterModalMedia">
+      <img id="rosterModalImg" alt="" width="400" height="533" decoding="async">
+      <video id="rosterModalPlayer" muted loop autoplay playsinline preload="auto" aria-label="세리머니 동작 영상" hidden></video>
+      <div class="roster-modal-avatar-chip" id="rosterModalAvatarChip" hidden><img id="rosterModalChipImg" alt=""><b>3D 아바타</b></div>
+      <div class="roster-modal-pending" id="rosterModalPending" hidden>⏳ 아바타 준비 중</div>
+    </div>
     <div class="roster-modal-info">
       <p class="roster-modal-eyebrow" id="rosterModalNo">#01 · RCS 3D ROSTER</p>
       <h3 class="roster-modal-name" id="rosterModalName"></h3>
       <p class="roster-modal-bike"><span id="rosterModalBrand"></span><b id="rosterModalBike"></b></p>
-      <p class="roster-modal-video" id="rosterModalVideo" hidden>🎬 <b>세리머니 동작 영상</b>이 있는 선수예요 — 레이스리플레이 피니시 세리머니에서 만나 보세요!</p>
+      <p class="roster-modal-video" id="rosterModalVideo" hidden>🎬 <b>세리머니 동작 영상</b>이 있는 선수예요 — 도감에서 바로 재생되며, 레이스리플레이 피니시 세리머니에서도 만나 보세요!</p>
+      <div class="roster-history" id="rosterHistory"></div>
       <div class="roster-modal-nav">
         <button type="button" class="roster-nav-btn" id="rosterPrev" aria-label="이전 선수">← 이전</button>
         <span class="roster-modal-pos" id="rosterModalPos">1 / 29</span>
@@ -4699,7 +4825,11 @@ body.modal-open{overflow:hidden;}
     lee: { video: 'videos/lee_finish.mp4', poster: 'videos/lee_poster.webp', anim: 'videos/lee_finish_anim.webp', w: 540, h: 960 },
     sj: { video: 'videos/sj_finish.mp4', poster: 'videos/sj_poster.webp', anim: 'videos/sj_finish_anim.webp', w: 540, h: 960 },
     jo: { video: 'videos/jo_finish.mp4', poster: 'videos/jo_poster.webp', anim: 'videos/jo_finish_anim.webp', w: 540, h: 960 },
-    jh: { video: 'videos/jh_finish.mp4', poster: 'videos/jh_poster.webp', anim: 'videos/jh_finish_anim.webp', w: 540, h: 960 }
+    jh: { video: 'videos/jh_finish.mp4', poster: 'videos/jh_poster.webp', anim: 'videos/jh_finish_anim.webp', w: 540, h: 960 },
+    kw: { video: 'videos/kw_finish.mp4', poster: 'videos/kw_poster.webp', anim: 'videos/kw_finish_anim.webp', w: 540, h: 960 },
+    yh: { video: 'videos/yh_finish.mp4', poster: 'videos/yh_poster.webp', anim: 'videos/yh_finish_anim.webp', w: 540, h: 960 },
+    gun: { video: 'videos/gun_finish.mp4', poster: 'videos/gun_poster.webp', anim: 'videos/gun_finish_anim.webp', w: 540, h: 960 },
+    san: { video: 'videos/san_finish.mp4', poster: 'videos/san_poster.webp', anim: 'videos/san_finish_anim.webp', w: 540, h: 960 }
   };
   const AVATAR_NATURAL_SIZE = { hong: [440, 543], han: [440, 684], jeon: [440, 777], noh: [440, 777], lee: [440, 657], sj: [440, 793], jo: [440, 1003], jh: [440, 653] };
   function finishVideoFor(memberOrName) {
@@ -6753,6 +6883,15 @@ body.modal-open{overflow:hidden;}
   function avgHrOf(r) {
     return r.avgHr != null ? r.avgHr : Math.round(estimateHr(r, r.finishSec));
   }
+  /* v3.6 — 현재 시뮬 속도(km/h) · 완주 후엔 평균 속도 */
+  function riderSpeedKmh(r, t) {
+    const T = r.finishSec;
+    const t1 = Math.max(0, t - 2), t2 = Math.min(T, t + 2);
+    return (riderDistance(r, t2) - riderDistance(r, t1)) / Math.max(1, t2 - t1) * 3600;
+  }
+  function speedKmhOf(r, t, finished) {
+    return finished ? FLYBY_DATA.courseKm / (r.finishSec / 3600) : riderSpeedKmh(r, t);
+  }
 
   const FLYBY_MAX = Math.max.apply(null, FLYBY_DATA.riders.map(function (r) { return r.finishSec; }));
   const flybyState = {
@@ -6765,7 +6904,7 @@ body.modal-open{overflow:hidden;}
     /* v3.4.4 — speedPicked: 사용자가 배속 버튼(1x·10x·30x·60x·120x)을 직접 고르면 true.
        자동 중계의 자동 배속(45~60x·이벤트 8x)과 자동 슬로모션보다 사용자가 고른 배속을 그대로 적용한다.
        🎥 자동으로 복귀하면 false(자동 배속 디렉팅 재개) */
-    focusIdx: -1, pickIdx: -1, auto: true, overtakeSeq: 0, speedPicked: false
+    focusIdx: -1, pickIdx: -1, pickUser: false, auto: true, overtakeSeq: 0, speedPicked: false
   };
   /* 그룹 필터(전체/오픈/마스터/그랜드마스터/우먼스) — 그룹에 든 라이더만 트랙·목록에 표시 */
   function flybyRiderInGroup(r) {
@@ -6923,21 +7062,36 @@ body.modal-open{overflow:hidden;}
      같은 사람을 다시 누르면 선택 해제 — 전원 깔끔한 아바타만 모드(선두 카메라 추적)로 복귀 */
   function pickRiderForDetails(idx) {
     if (idx == null || idx < 0 || !flybyState.visible[idx]) return;
-    if (flybyState.pickIdx === idx) {
-      flybyState.pickIdx = -1;
-      flybyState.focusIdx = defaultFocusIdx();
-      DIRECTOR.lastRank[flybyState.focusIdx] = currentRankOf(flybyState.focusIdx);
-      DIRECTOR.overZoom = 0;
-      if (broadcastChip) { broadcastChip.classList.remove('is-on'); broadcastChip.hidden = true; }
-    } else {
-      flybyState.pickIdx = idx;
-      flybyState.focusIdx = idx;
-      DIRECTOR.lastRank[idx] = currentRankOf(idx);
-    }
+    /* v3.6 — 기본 선택 = 현재 선두(1위). 다른 라이더를 누르면 그 사람으로 변경(같은 사람을 다시 눌러도 유지) */
+    flybyState.pickIdx = idx;
+    flybyState.focusIdx = idx;
+    flybyState.pickUser = true;
+    DIRECTOR.lastRank[idx] = currentRankOf(idx);
     DIRECTOR.prevOrder = null;
+    DIRECTOR.overZoom = 0;
     syncFocusChip();
+    syncFocusRow();
     syncDirectorUI();
     requestReplayDraw();
+  }
+  /* v3.6 — 현재 선두(1위) 라이더를 기본 선택 상태로 (ID 라벨 · ⚡ W ♥ 심박 · km/h HUD 즉시 표시) */
+  function selectLeaderPick() {
+    const idx = defaultFocusIdx();
+    if (idx < 0) return;
+    flybyState.pickIdx = idx;
+    flybyState.focusIdx = idx;
+    flybyState.pickUser = false;
+    DIRECTOR.lastRank[idx] = currentRankOf(idx);
+    DIRECTOR.prevOrder = null;
+    DIRECTOR.overZoom = 0;
+    syncFocusChip();
+    syncFocusRow();
+    syncDirectorUI();
+    requestReplayDraw();
+  }
+  /* v3.6 — 🎯 칩을 누르면 선두 라이더로 복귀 */
+  function resetPickToLeader() {
+    selectLeaderPick();
   }
 
   /* 캔버스 좌상단 🎯 칩 — 고른 라이더가 있을 때만 표시 (누르면 선택 해제) */
@@ -6948,10 +7102,10 @@ body.modal-open{overflow:hidden;}
       const nm = FLYBY_DATA.riders[i].shortName || FLYBY_DATA.riders[i].name;
       focusChip.hidden = false;
       setText(focusChipName, nm);
-      focusChip.setAttribute('aria-label', '선택 해제 — ' + nm + ' ID·효과 끄기');
+      focusChip.setAttribute('aria-label', '선택 라이더 ' + nm + ' — 누르면 선두 라이더로 복귀');
     } else {
       focusChip.hidden = true;
-      focusChip.setAttribute('aria-label', '선택 해제');
+      focusChip.setAttribute('aria-label', '선택 라이더 없음');
     }
   }
 
@@ -7086,8 +7240,12 @@ body.modal-open{overflow:hidden;}
       zoom = 1.16;
     }
     if (DIRECTOR.overZoom > 0) zoom = Math.max(zoom, 1 + (OVERTAKE_ZOOM - 1) * Math.min(1, DIRECTOR.overZoom));
-    if (isShortLandscapeReplay()) zoom *= 0.86;   /* v3.4 — 모바일 가로는 줌을 살짝 완화해 머리 위 잘림 0 */
-    return { yaw: yaw, pitch: pitch, zoom: zoom, wx: wx, wy: wy, wz: wz, cx: wx * 0.82, cy: wy * 0.82 };
+    /* v3.6 — 1x 실시간 배속: 카메라를 크게 확대(≈3.2~4.2x)해 페달링·이동이 눈에 띄게 · 선택/선두 라이더 중심 추적 */
+    const oneX = flybyState.speedPicked && flybyState.speed === 1;
+    let cxT = wx * 0.82, cyT = wy * 0.82;
+    if (oneX) { zoom = Math.max(zoom, 2.42); cxT = wx; cyT = wy; }
+    if (isShortLandscapeReplay()) zoom *= 0.86;   /* v3.4 — 모바일 가로는 줌을 살짝 완화해 머리 위 잘림 0 · 1x(2.42×0.86=2.08 → 실효 3.29x) */
+    return { yaw: yaw, pitch: pitch, zoom: zoom, wx: wx, wy: wy, wz: wz, cx: cxT, cy: cyT };
   }
 
   function directorStep() {
@@ -7190,6 +7348,7 @@ body.modal-open{overflow:hidden;}
   const broadcastChip = document.getElementById('broadcastChip');
   const broadcastChipIco = document.getElementById('broadcastChipIco');
   const broadcastChipText = document.getElementById('broadcastChipText');
+  const speechLayer = document.getElementById('speechLayer');   /* v3.6 — 만화 구름 말풍선 레이어 */
   const boardToast = document.getElementById('boardToast');
   const rotateTip = document.getElementById('rotateTip');
   /* v3.4.3 피니쉬 덱 — PC(≥1024px) 최대 5명 · 모바일(<1024px) 최대 3명 동시 표시(슬롯별 독립 동작 영상) */
@@ -7221,24 +7380,138 @@ body.modal-open{overflow:hidden;}
   }
   /* v3.4.2 — BGM 미리 버퍼링: 레이스리플레이 탭에 들어올 때 audio.load()로 미리 받아 두어
      재생 버튼을 누른 순간 play()가 바로 시작되게 한다 (preload="auto") */
-  function primeReplayBgm() {
-    if (!bgmAudio) return;
+  /* v3.6 — 배경음악(audio/bgm.mp3) 공백 0ms 무한 루프
+     · ffmpeg silencedetect 로 끝 무음을 잘라낸 트랙(108.696초 · 127BPM 230박) +
+       Web Audio API AudioBufferSourceNode(loop=true) → 버퍼 끝→처음이 샘플 단위로 이어져 공백·끊김 0ms
+     · AudioContext/fetch 불가 환경(file:// · 구형 WebView)은 기존 <audio loop> 폴백 (잘라낸 트랙이라 체감 끊김 최소) */
+  const BGM_WEB = {
+    enabled: (function () {
+      try {
+        return !!(window.AudioContext || window.webkitAudioContext) &&
+          (window.location.protocol === 'http:' || window.location.protocol === 'https:');
+      } catch (err) { return false; }
+    })(),
+    ctx: null, gain: null, buffer: null, loading: null, failed: false, active: false, src: null
+  };
+  function ensureBgmWebCtx() {
+    if (BGM_WEB.ctx) return BGM_WEB.ctx;
+    const Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
     try {
-      if (bgmAudio.preload !== 'auto') bgmAudio.preload = 'auto';
-      /* 이미 받는 중(networkState 2)이면 끊지 않고 그대로 이어 받게 둔다 */
-      if (bgmAudio.readyState < 3 && bgmAudio.networkState !== 2) bgmAudio.load();
-    } catch (err) {}
+      const ctx = new Ctor();
+      const gain = ctx.createGain();
+      gain.gain.value = BGM_VOLUME;
+      gain.connect(ctx.destination);
+      BGM_WEB.ctx = ctx; BGM_WEB.gain = gain;
+      return ctx;
+    } catch (err) { BGM_WEB.failed = true; return null; }
+  }
+  function preloadBgmLoopBuffer() {
+    if (!BGM_WEB.enabled || BGM_WEB.failed) return null;
+    if (BGM_WEB.buffer) return Promise.resolve(BGM_WEB.buffer);
+    if (BGM_WEB.loading) return BGM_WEB.loading;
+    BGM_WEB.loading = fetch('audio/bgm.mp3')
+      .then(function (res) { if (!res.ok) throw new Error('bgm ' + res.status); return res.arrayBuffer(); })
+      .then(function (ab) {
+        const ctx = ensureBgmWebCtx();
+        if (!ctx) throw new Error('no AudioContext');
+        return new Promise(function (resolve, reject) {
+          let done = false;
+          const ok = function (buf) { if (!done) { done = true; resolve(buf); } };
+          const bad = function (e) { if (!done) { done = true; reject(e); } };
+          try {
+            const p = ctx.decodeAudioData(ab, ok, bad);
+            if (p && p.then) p.then(ok, bad);
+          } catch (err) { bad(err); }
+        });
+      })
+      .then(function (buf) { BGM_WEB.buffer = buf; BGM_WEB.loading = null; return buf; })
+      .catch(function () { BGM_WEB.failed = true; BGM_WEB.loading = null; return null; });
+    return BGM_WEB.loading;
+  }
+  function launchBgmLoopSource() {
+    if (BGM_WEB.active || !BGM_WEB.buffer || !replayAudio.soundOn) return;
+    const ctx = ensureBgmWebCtx();
+    if (!ctx) return;
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = BGM_WEB.buffer;
+      src.loop = true;                     /* 버퍼 끝 → 처음이 샘플 단위로 이어짐 (공백 0ms) */
+      src.loopStart = 0;
+      src.loopEnd = BGM_WEB.buffer.duration;
+      src.connect(BGM_WEB.gain);
+      src.start(0);
+      BGM_WEB.src = src;
+      BGM_WEB.active = true;
+    } catch (err) { BGM_WEB.failed = true; }
   }
   function startReplayBgm() {
-    if (!bgmAudio || !replayAudio.soundOn) return;
-    if (!bgmAudio.paused) return;
+    if (!replayAudio.soundOn) return null;
+    if (BGM_WEB.enabled && !BGM_WEB.failed) {
+      if (BGM_WEB.buffer) {
+        const ctx = ensureBgmWebCtx();
+        if (ctx) {
+          if (BGM_WEB.active) {
+            if (ctx.state === 'suspended') { try { return ctx.resume(); } catch (err) {} }
+            return null;
+          }
+          if (ctx.state === 'suspended') {
+            let rp = null;
+            try { rp = ctx.resume(); } catch (err) { rp = null; }
+            if (rp && rp.then) return rp.then(launchBgmLoopSource, launchBgmLoopSource);
+            launchBgmLoopSource(); return null;
+          }
+          launchBgmLoopSource();
+          return null;
+        }
+      } else {
+        const pr = preloadBgmLoopBuffer();
+        if (pr) return pr.then(function () {
+          const ctx = ensureBgmWebCtx();
+          if (!ctx) return null;
+          if (ctx.state === 'suspended') {
+            try {
+              const rp = ctx.resume();
+              if (rp && rp.then) return rp.then(launchBgmLoopSource, launchBgmLoopSource);
+            } catch (err) {}
+          }
+          launchBgmLoopSource();
+          return null;
+        });
+      }
+    }
+    /* 폴백: <audio loop> 엘리먼트 */
+    if (!bgmAudio || !bgmAudio.paused) return null;
     const p = bgmAudio.play();
     if (p && p.catch) p.catch(function () {});
+    return p;
   }
   function stopReplayBgm(reset) {
+    if (BGM_WEB.active) {
+      if (reset) {
+        try { BGM_WEB.src.stop(); } catch (err) {}
+        try { BGM_WEB.src.disconnect(); } catch (err) {}
+        BGM_WEB.src = null; BGM_WEB.active = false;
+      } else if (BGM_WEB.ctx && BGM_WEB.ctx.state === 'running') {
+        try { BGM_WEB.ctx.suspend(); } catch (err) {}
+      }
+    }
     if (!bgmAudio) return;
     try { bgmAudio.pause(); } catch (err) {}
     if (reset) { try { bgmAudio.currentTime = 0; } catch (err) {} }
+  }
+  function primeReplayBgm() {
+    if (bgmAudio) {
+      try {
+        if (bgmAudio.preload !== 'auto') bgmAudio.preload = 'auto';
+        /* 이미 받는 중(networkState 2)이면 끊지 않고 그대로 이어 받게 둔다 */
+        if (bgmAudio.readyState < 3 && bgmAudio.networkState !== 2) bgmAudio.load();
+      } catch (err) {}
+    }
+    if (BGM_WEB.enabled) {
+      const pr = preloadBgmLoopBuffer();
+      if (pr && pr.catch) pr.catch(function () {});
+    }
   }
   function stopFireworksSfx() {
     if (!fireworksAudio) return;
@@ -8424,8 +8697,10 @@ body.modal-open{overflow:hidden;}
         d: d, f: f
       };
     }
-    if (autoCam && isShortLandscapeReplay()) {
-      /* v3.4 — 주인공 발밑(트랙 위 점)을 캔버스 중하단(가로 50% · 세로 61%)에 정확히 고정 */
+    const oneXCam = autoCam && flybyState.speedPicked && flybyState.speed === 1;
+    if (autoCam && (isShortLandscapeReplay() || oneXCam)) {
+      /* v3.4 — 주인공 발밑(트랙 위 점)을 캔버스 중하단(가로 50% · 세로 61%)에 정확히 고정
+         v3.6 — 1x 실시간 확대(≈3.2~4.2x)에서도 선택/선두 라이더가 고도를 포함해 화면 중앙(52% · 60%)에 오도록 고정 */
       const fr = FLYBY_DATA.riders[flybyState.focusIdx];
       if (fr) {
         const tt = Math.min(fr.finishSec, flybyState.time);
@@ -8435,10 +8710,13 @@ body.modal-open{overflow:hidden;}
         const fe = elevationAt(fd);
         const fwx = fp[0] - R3D.cx, fwy = R3D.cy - fp[1], fwz = (fe - R3D.elevMin) * R3D.zScale;
         const ap = proj(fwx, fwy, fwz);
-        ox += replayW * 0.50 - ap.x;
-        oy += replayH * 0.61 - ap.y;
+        const tgtX = isShortLandscapeReplay() ? replayW * 0.50 : replayW * 0.52;
+        const tgtY = isShortLandscapeReplay() ? replayH * 0.61 : (padTop + availH * 0.62);
+        ox += tgtX - ap.x;
+        oy += tgtY - ap.y;
       }
     }
+    if (replayCanvas) replayCanvas.setAttribute('data-cam-zoom', zoomK.toFixed(3));   /* v3.6 — 배속별 카메라 확대 배율(실효 = 1.58 × zoomK) 계측용 */
     return { proj: proj, S: S, D: D, ox: ox, oy: oy, pitch: pitch, yaw: yaw, cp: cp, sp: sp, padTop: padTop, auto: !!autoCam };
   }
 
@@ -8685,19 +8963,22 @@ body.modal-open{overflow:hidden;}
       const bh = h;
       const r = m.r;   /* v3.2.2 — 아바타는 반높이, 헬멧은 반지름 → 라벨·연결선이 얼굴·헬멧을 가리지 않게 */
       /* v3.4 — 실시간 파워(W) · 심박 1줄 */
-      let hudW = 0, hudText1 = '', hudText2 = '', w1 = 0, w2 = 0;
+      let hudW = 0, hudText1 = '', hudText2 = '', hudText3 = '', w1 = 0, w2 = 0, w3 = 0;
       const fr = FLYBY_DATA.riders[m.i];
       if (fr) {
         const tnow = flybyState.time;
         const done = tnow >= fr.finishSec;
         const pw = Math.round(done ? avgPowerWOf(fr) : estimatePowerW(fr, tnow));
         const hrv = Math.round(done ? avgHrOf(fr) : estimateHr(fr, tnow));
+        const spd = speedKmhOf(fr, tnow, done);
         hudText1 = '⚡ ' + pw + 'W';
         hudText2 = '♥ ' + hrv;
+        hudText3 = spd.toFixed(1) + ' km/h';
         c.font = hudFont;
         w1 = c.measureText(hudText1).width;
         w2 = c.measureText(hudText2).width;
-        hudW = Math.max(bw, Math.round(14 * fs + w1 + hudGap + w2));
+        w3 = c.measureText(hudText3).width;
+        hudW = Math.max(bw, Math.round(14 * fs + w1 + hudGap + w2 + hudGap + w3));
       }
       const fullW = Math.max(bw, hudW);
       const fullH = bh + (hudW ? hudH + 3 : 0);
@@ -8765,12 +9046,15 @@ body.modal-open{overflow:hidden;}
         c.font = hudFont;
         c.textAlign = 'left';
         c.textBaseline = 'middle';
-        let tx = hx + (hudW - (w1 + hudGap + w2)) / 2;
+        let tx = hx + (hudW - (w1 + hudGap + w2 + hudGap + w3)) / 2;
         c.fillStyle = '#FFDC82';
         c.fillText(hudText1, tx, hy + hudH / 2 + 0.5);
         tx += w1 + hudGap;
         c.fillStyle = '#FDA4AF';
         c.fillText(hudText2, tx, hy + hudH / 2 + 0.5);
+        tx += w2 + hudGap;
+        c.fillStyle = '#93C5FD';
+        c.fillText(hudText3, tx, hy + hudH / 2 + 0.5);
       }
     });
   }
@@ -9080,8 +9364,11 @@ body.modal-open{overflow:hidden;}
       const wkg = el('span', 'live-wkg', '');
       const hr = el('span', 'live-hr', '');
       hr.setAttribute('title', '심박 (bpm)');
+      const kmh = el('span', 'live-kmh', '');
+      kmh.setAttribute('title', '현재 추정 속도 (km/h)');
       metrics.appendChild(wkg);
       metrics.appendChild(hr);
+      metrics.appendChild(kmh);
       sub.appendChild(dist);
       sub.appendChild(metrics);
       main.appendChild(top);
@@ -9090,7 +9377,7 @@ body.modal-open{overflow:hidden;}
       li.appendChild(dot);
       li.appendChild(main);
       liveList.appendChild(li);
-      liveRows.push({ el: li, rank: rank, status: status, dist: dist, wkg: wkg, hr: hr });
+      liveRows.push({ el: li, rank: rank, status: status, dist: dist, wkg: wkg, hr: hr, kmh: kmh });
     });
 
     buildRiderPicker();
@@ -9220,14 +9507,415 @@ body.modal-open{overflow:hidden;}
     if (liveEmpty) liveEmpty.hidden = shown > 0;
   }
 
+  /* ════════════════════════════════════════════════════════════════════
+     v3.6 — 만화 구름 말풍선 중계 멘트 (☁️💬)
+     · 경주 시간 기준 이벤트 타임라인을 한 번 계산해 두고, 재생 중 지나간
+       이벤트를 '선택 라이더(pickIdx)와 무관하게' 전체 공통 구름 말풍선으로 띄운다.
+     · 유형별·라이더별 쿨다운(경주 시간) + 실시간 최소 간격으로 겹침·도배 방지.
+     · 확정 멘트: 팩 형성 · BA 결성 · 브릿지 성공 · 업힐 어택 · 라스트 랩 · 풀가스 ·
+       막판 스프린트(🏠 "이거 다 밟으면 집에 간다!") · 흐름주의("먼저 가… 난 틀렸어") ·
+       페달 놓나요("아, 페달을 놓나요?" → "이때 백 번만 더 굴려!") ·
+       노찐 전용 2종(🐱 "야~옹!" / 😅 "아오~ 힘들어!")
+     ════════════════════════════════════════════════════════════════════ */
+  const NOH_IDX = FLYBY_DATA.riders.findIndex(function (r) { return r.id === 'noh'; });
+  FLYBY_DATA.riders.forEach(function (r) { if (r.cadence === undefined) r.cadence = true; });
+
+  /* 케이던스 추정(rpm) — 케이던스 데이터 보유 라이더만 값 반환(미보유는 null → 멘트 미표시).
+     급한 다운힐(구배 ≤ -3.5%)에서는 페달을 놓고 활강(0rpm)하는 것으로 모델링 */
+  function estimateCadence(r, t) {
+    if (!r || r.cadence === false) return null;
+    if (t >= r.finishSec) return 0;
+    const d = riderDistance(r, Math.max(0, t));
+    const g = gradePctAt(Math.max(0.05, Math.min(FLYBY_DATA.courseKm - 0.05, d)));
+    if (g <= -3.5) return 0;
+    return Math.max(58, Math.min(104, 82 + (estimatePowerMult(r, t) - 1) * 70 - g * 2.2));
+  }
+
+  function commentarySnap(t) {
+    const R = FLYBY_DATA.riders;
+    const order = R.map(function (r, i) { return { i: i, d: riderDistance(r, t) }; });
+    order.sort(function (a, b) {
+      if (Math.abs(b.d - a.d) > 1e-6) return b.d - a.d;
+      return R[a.i].finishSec - R[b.i].finishSec;
+    });
+    for (let k = 0; k < order.length; k++) {
+      const o = order[k];
+      if (k === 0) { o.gapKm = null; o.gapSec = null; o.ahead = -1; }
+      else {
+        const a = order[k - 1];
+        o.gapKm = a.d - o.d;
+        o.gapSec = Math.max(0, t - riderTimeAtKm(R[a.i], Math.min(o.d, FLYBY_DATA.courseKm)));
+        o.ahead = a.i;
+      }
+    }
+    const byIdx = new Array(R.length);
+    order.forEach(function (o) { byIdx[o.i] = o; });
+    return { order: order, byIdx: byIdx };
+  }
+
+  let COMMENTARY_EVENTS = null;
+  function buildCommentaryEvents() {
+    if (COMMENTARY_EVENTS) return COMMENTARY_EVENTS;
+    const R = FLYBY_DATA.riders;
+    const KM = FLYBY_DATA.courseKm, LAP = FLYBY_DATA.lapKm, CLIMB = FLYBY_DATA.climb;
+    const TMAX = Math.ceil(Math.max.apply(null, R.map(function (r) { return r.finishSec; })));
+    const VAVG = R.map(function (r) { return KM / (r.finishSec / 3600); });
+    const cands = [];
+    function add(t, type, i, pri, payload) {
+      const c = { t: t, type: type, i: i, pri: pri };
+      if (payload) { Object.keys(payload).forEach(function (k) { c[k] = payload[k]; }); }
+      cands.push(c);
+    }
+    /* ── 팩 형성: 인접 간격 ≤0.05km 또는 ≤4초가 30초 이상 유지 ── */
+    (function () {
+      const pairStart = {}; let lastPack = -999;
+      for (let t = 0; t <= TMAX; t++) {
+        const sn = commentarySnap(t);
+        const o = sn.order.map(function (x) { return x.i; });
+        const cur = {};
+        for (let k = 1; k < o.length; k++) {
+          const g = sn.byIdx[o[k]];
+          if (g.gapKm != null && (g.gapKm <= 0.05 || g.gapSec <= 4)) cur[o[k - 1] + '>' + o[k]] = true;
+        }
+        Object.keys(pairStart).forEach(function (key) { if (!cur[key]) delete pairStart[key]; });
+        Object.keys(cur).forEach(function (key) { if (pairStart[key] === undefined) pairStart[key] = t; });
+        if (t - lastPack >= 240 && Object.keys(cur).length) {
+          let best = null;
+          Object.keys(cur).forEach(function (key) {
+            if (t - pairStart[key] < 30) return;
+            const parts = key.split('>'); const ia = Number(parts[0]), ib = Number(parts[1]);
+            const lo0 = o.indexOf(ia), hi0 = o.indexOf(ib);
+            if (hi0 !== lo0 + 1) return;
+            let lo = lo0, hi = hi0;
+            while (lo - 1 >= 0 && cur[o[lo - 1] + '>' + o[lo]]) lo--;
+            while (hi + 1 < o.length && cur[o[hi] + '>' + o[hi + 1]]) hi++;
+            const grp = o.slice(lo, hi + 1);
+            let ok = grp.length >= 2;
+            if (ok) grp.forEach(function (j) { if (t >= R[j].finishSec - 20) ok = false; });
+            if (ok && (!best || grp.length > best.length)) best = grp;
+          });
+          if (best) { add(t, 'pack', best[0], 50, { grp: best }); lastPack = t; }
+        }
+      }
+    })();
+    /* ── BA 결성: 파워 +15%↑ 8초 이상 + 뒤 라이더와 간격 0.08km↑ (50초 전엔 0.045km 이하) ── */
+    (function () {
+      const hold = new Array(R.length).fill(0);
+      for (let t = 0; t <= TMAX; t++) {
+        const sn = commentarySnap(t);
+        const o = sn.order.map(function (x) { return x.i; });
+        for (let k = 0; k < o.length; k++) {
+          const i = o[k];
+          if (t >= R[i].finishSec) { hold[i] = 0; continue; }
+          if (estimatePowerMult(R[i], t) >= 1.15) hold[i] += 1; else hold[i] = 0;
+        }
+        if (t % 4 === 0) {
+          for (let k = 0; k < o.length && k < 4; k++) {
+            const i = o[k];
+            if (hold[i] < 8) continue;
+            if (k + 1 >= o.length) continue;
+            const ib = o[k + 1];
+            const gb = riderDistance(R[i], t) - riderDistance(R[ib], t);
+            if (gb < 0.08) continue;
+            const tp = Math.max(0, t - 50);
+            const gb0 = riderDistance(R[i], tp) - riderDistance(R[ib], tp);
+            if (gb0 <= 0.045) { add(t, 'ba', i, 80, { behind: ib }); hold[i] = -9999; }
+          }
+        }
+      }
+    })();
+    /* ── 브릿지 성공: 150초 전 0.15km/15초 이상 뒤 → 지금 0.03km/4초 이내로 따라붙음 ── */
+    for (let t = 4; t <= TMAX; t += 2) {
+      const sn = commentarySnap(t);
+      const o = sn.order;
+      for (let k = 1; k < o.length; k++) {
+        const i = o[k].i; const g = sn.byIdx[i]; const r = R[i];
+        if (g.gapKm == null) continue;
+        if (t >= r.finishSec || t >= R[g.ahead].finishSec) continue;
+        if (g.gapKm <= 0.03 && g.gapSec <= 4) {
+          const g0 = commentarySnap(Math.max(0, t - 150)).byIdx[i];
+          if (g0 && g0.gapKm != null && (g0.gapKm >= 0.15 || g0.gapSec >= 15)) {
+            const g1 = commentarySnap(Math.max(0, t - 20)).byIdx[i];
+            if (g1 && g1.gapKm != null && g1.gapKm > g.gapKm + 0.02) add(t, 'bridge', i, 70, { ahead: g.ahead });
+          }
+        }
+      }
+    }
+    /* ── 업힐 어택: 오르막(구배 ≥2.4% · CORSO CLIMB 구간) 파워 +22%↑ 6초 유지 ── */
+    (function () {
+      const hold = new Array(R.length).fill(0);
+      for (let t = 0; t <= TMAX; t++) {
+        for (let i = 0; i < R.length; i++) {
+          const r = R[i];
+          if (t >= r.finishSec) { hold[i] = 0; continue; }
+          const d = riderDistance(r, t);
+          const km = ((d % LAP) + LAP) % LAP;
+          const gd = gradePctAt(Math.max(0.05, Math.min(KM - 0.05, d)));
+          const onClimb = gd >= 2.4 && km >= CLIMB.startKm && km <= CLIMB.endKm + 0.3;
+          if (onClimb && estimatePowerMult(r, t) >= 1.22) hold[i] += 1; else hold[i] = 0;
+          if (hold[i] === 6) add(t, 'climb', i, 60);
+        }
+      }
+    })();
+    /* ── 라스트 랩: 선두가 한 바퀴(lapKm)를 통과하는 순간 ── */
+    for (let t = 0; t <= TMAX; t++) {
+      const o = commentarySnap(t).order;
+      const lead = o[0].i;
+      const d = riderDistance(R[lead], t);
+      if (d >= LAP && (t === 0 || riderDistance(R[commentarySnap(t - 1).order[0].i], t - 1) < LAP)) add(t, 'lastlap', lead, 95);
+    }
+    /* ── 풀가스: 최대심박의 95%↑ 6초 유지 ── */
+    (function () {
+      const hold = new Array(R.length).fill(0);
+      for (let t = 0; t <= TMAX; t++) {
+        for (let i = 0; i < R.length; i++) {
+          const r = R[i];
+          if (t >= r.finishSec) { hold[i] = 0; continue; }
+          if (estimateHr(r, t) >= r.hrMax * 0.95) hold[i] += 1; else hold[i] = 0;
+          if (hold[i] === 6) add(t, 'fullgas', i, 40);
+        }
+      }
+    })();
+    /* ── 막판 스프린트: 골라인 0.8km 전 진입 + 평균 이상 속도로 전력 질주 ── */
+    (function () {
+      const done = {};
+      for (let t = 0; t <= TMAX; t++) {
+        for (let i = 0; i < R.length; i++) {
+          const r = R[i];
+          if (done[i] || t >= r.finishSec) continue;
+          const d = riderDistance(r, t);
+          if (d >= KM - 0.8 && riderSpeedKmh(r, t) >= VAVG[i]) { add(t, 'sprint', i, 90); done[i] = true; }
+        }
+      }
+    })();
+    /* ── 흐름주의: 앞 라이더와 0.15km/18초 이상 벌어짐 + 페이스 저하(파워 배율 <0.97) 6초 유지 ── */
+    (function () {
+      const hold = new Array(R.length).fill(0);
+      for (let t = 0; t <= TMAX; t++) {
+        const sn = commentarySnap(t);
+        for (let k = 0; k < sn.order.length; k++) {
+          const i = sn.order[k].i; const r = R[i]; const g = sn.byIdx[i];
+          if (k === 0 || t >= r.finishSec || g.gapKm == null) { hold[i] = 0; continue; }
+          const cond = (g.gapSec >= 18 || g.gapKm >= 0.15) && estimatePowerMult(r, t) < 0.97;
+          if (cond) hold[i] += 1; else hold[i] = 0;
+          if (hold[i] === 6) add(t, 'flow', i, 55, { gapKm: g.gapKm, gapSec: g.gapSec });
+        }
+      }
+    })();
+    /* ── 페달 놓나요: 케이던스(보유 라이더) 15rpm 미만 3초 이상 유지 = 활강 ── */
+    (function () {
+      const hold = new Array(R.length).fill(0);
+      for (let t = 0; t <= TMAX; t++) {
+        for (let i = 0; i < R.length; i++) {
+          const r = R[i];
+          if (t >= r.finishSec) { hold[i] = 0; continue; }
+          const cad = estimateCadence(r, t);
+          if (cad != null && cad < 15) hold[i] += 1; else hold[i] = 0;
+          if (hold[i] === 3) add(t, 'cadence', i, 45);
+        }
+      }
+    })();
+    /* ── 노찐 전용: 앞사람 추격/접근(≤0.03km 또는 ≤2.5초, 간격 줄어드는 중) ── */
+    if (NOH_IDX >= 0) {
+      for (let t = 8; t <= TMAX; t += 2) {
+        const i = NOH_IDX; const r = R[i];
+        if (t >= r.finishSec) continue;
+        const g = commentarySnap(t).byIdx[i];
+        if (!g || g.gapKm == null) continue;
+        if (g.gapKm <= 0.03 || g.gapSec <= 2.5) {
+          const g0 = commentarySnap(t - 8).byIdx[i];
+          if (g0 && g0.gapKm != null && g0.gapKm > g.gapKm + 0.004) add(t, 'nocat', i, 75);
+        }
+      }
+    }
+    cands.sort(function (a, b) { if (a.t !== b.t) return a.t - b.t; return b.pri - a.pri; });
+    /* 경주 시간 기준 전역 8초 · 유형별·라이더별 쿨다운으로 추리기 */
+    const TCD = { pack: 300, ba: 240, bridge: 150, climb: 300, lastlap: 99999, fullgas: 300, sprint: 400, flow: 140, cadence: 200, nocat: 260 };
+    const RCD = { flow: 300, cadence: 420, nocat: 300, bridge: 150, climb: 300, sprint: 400, fullgas: 300 };
+    const lastT = {}, lastRT = {};
+    const sel = []; let last = -999;
+    cands.forEach(function (c) {
+      if (c.t - last < 8) return;
+      const lt = lastT[c.type] === undefined ? -1000000 : lastT[c.type];
+      if (c.t - lt < TCD[c.type]) return;
+      const rk = c.type + ':' + c.i;
+      const lr = lastRT[rk] === undefined ? -9999 : lastRT[rk];
+      if (RCD[c.type] && c.t - lr < RCD[c.type]) return;
+      sel.push(c); last = c.t; lastT[c.type] = c.t; lastRT[rk] = c.t;
+    });
+    COMMENTARY_EVENTS = sel;
+    return sel;
+  }
+
+  /* ── 말풍선 DOM · 표시 스케줄러 (실시간 간격 2.2초 · 최대 2개 동시 · 겹침 회피) ── */
+  const SPEECH_CLOUD_SVG = '<svg class="sb-cloud" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
+    '<path class="sb-tail" d="M16,80 L11,99 L38,85 Z"/>' +
+    '<path d="M12,82 C2,78 0,62 9,55 C5,40 20,28 34,34 C40,18 60,12 73,23 C86,10 103,18 99,37 C108,44 104,62 94,67 C100,78 89,86 76,83 L18,83 C16,83 13,83 12,82 Z"/>' +
+    '</svg>';
+  const speechState = { queue: [], active: [], lastShownAt: 0, cursor: 0, lastT: -1 };
+  const SPEECH_MIN_GAP_MS = 2200;
+  const SPEECH_LIFE_MS = 2900;
+  const SPEECH_FOLLOW_MS = 2300;
+  const SPEECH_QUEUE_MAX = 3;
+
+  function bubbleContentFor(ev) {
+    const R = FLYBY_DATA.riders;
+    const r = R[ev.i];
+    const nm = r ? (r.shortName || r.name) : '';
+    switch (ev.type) {
+      case 'pack': {
+        const names = ev.grp.map(function (j) { return R[j].shortName || R[j].name; });
+        const label = names.length > 3 ? (names.slice(0, 3).join(' · ') + ' 외 ' + (names.length - 3) + '명') : names.join(' · ');
+        return { kicker: '🤝 팩 형성!', quote: label, follow: null };
+      }
+      case 'ba': return { kicker: '🚀 BA 결성!', quote: nm + ' 공격!', follow: null };
+      case 'bridge': return { kicker: '🔗 브릿지 성공!', quote: nm + ' 합류!', follow: null };
+      case 'climb': return { kicker: '🔥 업힐 어택!', quote: nm, follow: null };
+      case 'lastlap': return { kicker: '🛎️ 라스트 랩!', quote: '마지막 바퀴 진입!', follow: null };
+      case 'fullgas': return { kicker: '❤️‍🔥 풀가스!', quote: nm + ' 최대심박 돌파!', follow: null };
+      case 'sprint': return { kicker: '🌪️ 막판 스프린트!', quote: '🏠 "이거 다 밟으면 집에 간다!"', follow: null };
+      case 'flow':
+        if (ev.i === NOH_IDX) return { kicker: '😅 노찐', quote: '"아오~ 힘들어!"', follow: null };
+        return { kicker: '💧 흐름주의 · ' + nm, quote: '"먼저 가… 난 틀렸어"', follow: null };
+      case 'cadence':
+        return { kicker: '😅 ' + nm, quote: '"아, 페달을 놓나요?"', follow: { kicker: '💪 ' + nm, quote: '"이때 백 번만 더 굴려!"' } };
+      case 'nocat': return { kicker: '🐱 노찐', quote: '"야~옹!"', follow: null };
+    }
+    return null;
+  }
+
+  function hideSpeechBubble(rec) {
+    if (!rec || !rec.el) return;
+    const el = rec.el;
+    el.classList.remove('is-on');
+    el.classList.add('is-out');
+    const idx = speechState.active.indexOf(rec);
+    if (idx >= 0) speechState.active.splice(idx, 1);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 340);
+  }
+
+  function showSpeechBubble(ev) {
+    const content = bubbleContentFor(ev);
+    if (!content || !speechLayer) return;
+    const now = performance.now();
+    const rect = speechLayer.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    if (W < 4 || H < 4) return;
+    const bubble = document.createElement('div');
+    bubble.className = 'speech-bubble';
+    bubble.dataset.type = ev.type;
+    bubble.setAttribute('role', 'status');
+    bubble.innerHTML = SPEECH_CLOUD_SVG +
+      '<span class="sb-kicker"></span><span class="sb-quote"></span>';
+    bubble.querySelector('.sb-kicker').textContent = content.kicker;
+    bubble.querySelector('.sb-quote').textContent = content.quote;
+    speechLayer.appendChild(bubble);
+    if (W < 520 || H < 300) bubble.classList.add('is-short');
+    const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    /* 말하는 라이더 마커 위를 기준점으로 (안 보이면 캔버스 중앙 위) */
+    let ax = W * 0.5, ay = H * 0.36;
+    for (let i = 0; i < lastMarkerScreens.length; i++) {
+      const m = lastMarkerScreens[i];
+      if (m.i === ev.i) { ax = m.x; ay = m.y - m.r; break; }
+    }
+    const cands = [
+      { dx: 0, dy: -8 }, { dx: -bw * 0.36, dy: -4 }, { dx: bw * 0.36, dy: -4 },
+      { dx: 0, dy: bh + 34 }, { dx: bw * 0.4, dy: -bh * 0.5 }, { dx: -bw * 0.4, dy: -bh * 0.5 }
+    ];
+    /* 컨트롤·배지 예약 영역(좌상단 배지 · 중앙 방송칩 · 우상단 뷰/줌 버튼)은 겹침으로 계산해 피한다 */
+    const zones = [
+      { x: 0, y: 0, w: Math.min(320, W * 0.42), h: 66 },
+      { x: W * 0.5 - 130, y: 0, w: 260, h: 46 },
+      { x: W - 140, y: 0, w: 140, h: Math.min(210, H * 0.55) }
+    ];
+    function rectOverlap(x, y, w, h, r) {
+      const ox = Math.min(x + w, r.x + r.w) - Math.max(x, r.x);
+      const oy = Math.min(y + h, r.y + r.h) - Math.max(y, r.y);
+      return (ox > 0 && oy > 0) ? ox * oy : 0;
+    }
+    let chosen = null;
+    for (let ci = 0; ci < cands.length; ci++) {
+      const cd = cands[ci];
+      let x = ax + cd.dx - bw / 2;
+      let y = ay + cd.dy - bh;
+      if (ci === 3) y = ay + (lastMarkerScreens.length ? 22 : 20);
+      x = Math.max(6, Math.min(W - bw - 6, x));
+      y = Math.max(6, Math.min(H - bh - 6, y));
+      let overlap = 0;
+      for (let q = 0; q < speechState.active.length; q++) overlap += rectOverlap(x, y, bw, bh, speechState.active[q]);
+      for (let q = 0; q < zones.length; q++) overlap += rectOverlap(x, y, bw, bh, zones[q]) * 2;
+      if (!chosen || overlap < chosen.overlap) chosen = { x: x, y: y, overlap: overlap };
+      if (overlap === 0) break;
+    }
+    bubble.style.left = Math.round(chosen.x + bw / 2) + 'px';
+    bubble.style.top = Math.round(chosen.y + bh) + 'px';
+    const rec = { el: bubble, x: chosen.x, y: chosen.y, w: bw, h: bh, follow: content.follow };
+    speechState.active.push(rec);
+    requestAnimationFrame(function () { bubble.classList.add('is-on'); });
+    const total = content.follow ? (SPEECH_FOLLOW_MS + SPEECH_LIFE_MS) : SPEECH_LIFE_MS;
+    if (content.follow) {
+      setTimeout(function () {
+        if (!rec.el || !rec.el.parentNode) return;
+        rec.el.classList.remove('is-on');
+        void rec.el.offsetWidth;
+        rec.el.querySelector('.sb-kicker').textContent = content.follow.kicker;
+        rec.el.querySelector('.sb-quote').textContent = content.follow.quote;
+        rec.el.classList.add('is-on');
+      }, SPEECH_FOLLOW_MS);
+    }
+    setTimeout(function () { hideSpeechBubble(rec); }, total);
+  }
+
+  function pumpSpeech() {
+    if (!speechState.queue.length) return;
+    const now = performance.now();
+    if (now - speechState.lastShownAt < SPEECH_MIN_GAP_MS) return;
+    if (speechState.active.length >= 2) return;
+    const ev = speechState.queue.shift();
+    if (flybyState.time - ev.t > 65) return pumpSpeech();   /* 빠른 배속·일시정지로 밀린 오래된 멘트는 건너뜀 */
+    speechState.lastShownAt = now;
+    showSpeechBubble(ev);
+  }
+
+  function enqueueSpeech(ev) {
+    if (ev.i == null || ev.i < 0 || !flybyState.visible[ev.i]) return;
+    if (ev.type === 'pack' && ev.grp) {
+      const vis = ev.grp.filter(function (j) { return flybyState.visible[j]; });
+      if (vis.length < 2) return;
+      ev = Object.assign({}, ev, { grp: vis });
+    }
+    speechState.queue.push(ev);
+    if (speechState.queue.length > SPEECH_QUEUE_MAX) speechState.queue.splice(0, speechState.queue.length - SPEECH_QUEUE_MAX);
+  }
+
+  function commentaryResetCursor(t) {
+    const evs = buildCommentaryEvents();
+    let c = 0; while (c < evs.length && evs[c].t <= t) c++;
+    speechState.cursor = c;
+    speechState.queue.length = 0;   /* 타임라인 이동 시 밀려 있던 이전 멘트 큐는 비움 */
+  }
+
+  function commentaryStep(t) {
+    const evs = buildCommentaryEvents();
+    const scrubbing = speechState.lastT >= 0 && Math.abs(t - speechState.lastT) > 0.001 && !flybyState.playing;
+    if (speechState.lastT < 0 || scrubbing || t < speechState.lastT - 1 || t - speechState.lastT > 120) commentaryResetCursor(t);
+    while (speechState.cursor < evs.length && evs[speechState.cursor].t <= t) {
+      const ev = evs[speechState.cursor++];
+      if (t - ev.t <= 25) enqueueSpeech(ev);   /* 타임라인 점프로 한참 지난 이벤트는 건너뜀 */
+    }
+    speechState.lastT = t;
+    pumpSpeech();
+  }
+
   /* 현재 시각 기준으로 3D 씬·순위·시계·슬라이더 갱신 */
   function renderFlyby() {
     const t = flybyState.time;
-    /* v3.2.1 — 선택 라이더·카메라 주인공이 안 보이게 되면(그룹 필터·참여 해제) 정리 */
-    if (flybyState.pickIdx >= 0 && !flybyState.visible[flybyState.pickIdx]) {
-      flybyState.pickIdx = -1;
-      syncFocusChip();
+    /* v3.6 — 선택 라이더가 안 보이게 되면(그룹 필터·참여 해제) 현재 선두로 기본 선택 복귀 */
+    if (flybyState.visible.some(Boolean) && (flybyState.pickIdx < 0 || !flybyState.visible[flybyState.pickIdx])) {
+      selectLeaderPick();
     }
+    /* v3.6 — 만화 구름 말풍선 중계 멘트: 선택 라이더와 무관하게 전체 공통 자동 표시 */
+    commentaryStep(t);
     if (flybyState.focusIdx < 0 || !flybyState.visible[flybyState.focusIdx]) {
       flybyState.focusIdx = defaultFocusIdx();
       DIRECTOR.lastRank[flybyState.focusIdx] = currentRankOf(flybyState.focusIdx);
@@ -9305,6 +9993,10 @@ body.modal-open{overflow:hidden;}
       const hrVal = info.finished ? Math.round(avgHrOf(info.r)) : Math.round(estimateHr(info.r, t));
       setText(row.hr, '♥ ' + hrVal);
       if (row.hr) row.hr.setAttribute('title', (info.finished ? '평균 심박 ' : '현재 심박 ') + hrVal + 'bpm');
+      /* v3.6 — 현재 속도(km/h): 재생 중 시뮬 속도 · 완주 후 평균 속도 */
+      const kmhVal = speedKmhOf(info.r, t, info.finished);
+      setText(row.kmh, kmhVal.toFixed(1) + ' km/h');
+      if (row.kmh) row.kmh.setAttribute('title', (info.finished ? '평균 속도 ' : '현재 추정 속도 ') + kmhVal.toFixed(1) + ' km/h');
     });
 
     setText(flybyClock, fmtClock(t));
@@ -9376,7 +10068,7 @@ body.modal-open{overflow:hidden;}
     replayStartToken++;
     replayStartPending = false;
     if (replayStartTimer) { clearTimeout(replayStartTimer); replayStartTimer = 0; }
-    if (bgmAudio) { try { bgmAudio.pause(); bgmAudio.currentTime = 0; } catch (err) {} }
+    stopReplayBgm(true);
   }
 
   function beginFlybyPlayback(token) {
@@ -9397,13 +10089,16 @@ body.modal-open{overflow:hidden;}
     if (flybyState.playing || replayStartPending) return;
     if (flybyState.time >= FLYBY_MAX - 0.01) {
       flybyState.time = 0;
+      flybyState.pickUser = false;
       stopReplayBgm(true);
     }
+    /* v3.6 — 리플레이 시작(재생 클릭) 시 현재 선두(1위) 라이더 기본 선택 */
+    if (!flybyState.pickUser) selectLeaderPick();
     const token = ++replayStartToken;
-    /* 사용자 '재생' 클릭 안에서만 BGM play() 호출 (모바일 자동재생 정책 대응) */
-    if (replayAudio.soundOn && bgmAudio && bgmAudio.paused) {
+    /* 사용자 '재생' 클릭 안에서만 BGM 시작 (모바일 자동재생 정책 대응) — v3.6 Web Audio 루프 또는 <audio> 폴백 */
+    if (replayAudio.soundOn) {
       let p = null;
-      try { p = bgmAudio.play(); } catch (err) { p = null; }
+      try { p = startReplayBgm(); } catch (err) { p = null; }
       if (p && p.then) {
         replayStartPending = true;
         replayStartTimer = setTimeout(function () { beginFlybyPlayback(token); }, REPLAY_AUDIO_START_TIMEOUT_MS);
@@ -9518,7 +10213,7 @@ body.modal-open{overflow:hidden;}
     /* v3.2.1 — 🎯 선택 칩을 누르면 선택 해제 (전원 깔끔한 아바타만 모드로) */
     if (focusChip) {
       focusChip.addEventListener('click', function () {
-        if (flybyState.pickIdx >= 0) pickRiderForDetails(flybyState.pickIdx);
+        resetPickToLeader();   /* v3.6 — 선두 라이더 기본 선택으로 복귀 */
       });
     }
     /* 실시간 순위 행 클릭 — 해당 라이더를 중계 주인공으로 */
@@ -10322,6 +11017,7 @@ body.modal-open{overflow:hidden;}
 
   function openModal(id) {
     pausePlayerCardVideo();
+    if (id !== 'rosterModal' && typeof pauseRosterModalVideo === 'function') pauseRosterModalVideo();
     modalBackdrops.forEach(function (m) { if (m.id !== id) m.hidden = true; });
     const elm = document.getElementById(id);
     if (!elm) return;
@@ -10333,6 +11029,7 @@ body.modal-open{overflow:hidden;}
   }
   function closeModal(id) {
     if (id !== 'levelModal') pausePlayerCardVideo();   /* v3.4 — 레벨 모달이 닫혀도 뒤의 선수 카드 영상은 계속 */
+    if ((id === 'rosterModal' || !id) && typeof pauseRosterModalVideo === 'function') pauseRosterModalVideo();
     if (id) {
       const elm = document.getElementById(id);
       if (elm) elm.hidden = true;
@@ -10412,8 +11109,8 @@ body.modal-open{overflow:hidden;}
     const planned = SEASON_DATA.plannedRounds;
     const memberKey = st.member || st.name;
     const avKey = avatarKeyFor(memberKey) || avatarKeyFor(st.name);
-    /* v3.4 — 노찐(jrim) 카드 영상만 미세 비율 보정(대두감 완화) · 원본 파일은 손대지 않음 */
-    const jrimCls = (avKey === 'noh') ? ' pcf-media-jrim' : '';
+    /* v3.6 — 노찐 v4 윤광(212px 균형 비율 확정) 반영으로 임시 줌아웃(scale .86) 해제 */
+    const jrimCls = '';
     const lvl = riderLevelFor(memberKey) || riderLevelFor(st.name);
     const lvTier = lvl.tier;
 
@@ -11113,35 +11810,43 @@ body.modal-open{overflow:hidden;}
      · 이미지: roster/roster_NN.webp (400×533 · loading="lazy")
      ════════════════════════════════════════════════════════════════════ */
   const ROSTER_MEMBERS = [
-    { no: 1,  name: '이피디',       bike: 'S-Works Tarmac SL6',  brand: 'S-WORKS',    vk: 'lee' },
-    { no: 2,  name: '순프린트',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    vk: 'hong' },
-    { no: 3,  name: '그분',         bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'han' },
-    { no: 4,  name: '노찐',         bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'noh' },
-    { no: 5,  name: '장군님',       bike: 'Cannondale LAB71',   brand: 'CANNONDALE', vk: 'jeon' },
-    { no: 6,  name: '올리비아',     bike: 'S-Works Tarmac SL8', brand: 'S-WORKS' },
-    { no: 7,  name: 'Flame_eye',    bike: 'S-Works Tarmac SL8', brand: 'S-WORKS' },
-    { no: 8,  name: '지니렉카',     bike: 'WIAWIS Aero',        brand: 'WIAWIS',     vk: 'sj' },
-    { no: 9,  name: 'jaeil lee',    bike: 'Pinarello Dogma',    brand: 'PINARELLO' },
-    { no: 10, name: 'RCS Rider #1', bike: 'Pinarello Dogma',    brand: 'PINARELLO' },
-    { no: 11, name: 'Lee sangaRCS', bike: 'LOOK',               brand: 'LOOK' },
-    { no: 12, name: '조라이더',     bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'jo' },
-    { no: 13, name: 'RCS Rider #2', bike: 'Cervélo S5',         brand: 'CERVÉLO' },
-    { no: 14, name: '토니정',       bike: 'Giant Propel',       brand: 'GIANT',      vk: 'jh' },
-    { no: 15, name: 'RCS Rider #3', bike: 'Colnago V5Rs',       brand: 'COLNAGO' },
-    { no: 16, name: 'RCS Rider #4', bike: 'BMC Teammachine',    brand: 'BMC' },
-    { no: 17, name: '🌟나바리',     bike: 'Giant TCR Pro',      brand: 'GIANT' },
-    { no: 18, name: 'DH CHO[RCS]',  bike: 'Pinarello Dogma',    brand: 'PINARELLO' },
-    { no: 19, name: 'changkil son', bike: 'Giant TCR',          brand: 'GIANT' },
-    { no: 20, name: 'RCS hakmo',    bike: 'Pinarello Dogma',    brand: 'PINARELLO' },
-    { no: 21, name: 'JJ kang',      bike: 'Scott Addict',       brand: 'SCOTT' },
-    { no: 22, name: 'Seokhwan Ko',  bike: 'Canyon Aeroad',      brand: 'CANYON' },
-    { no: 23, name: 'Sungju Jung',  bike: 'Giant TCR Pro',      brand: 'GIANT' },
-    { no: 24, name: '나름온순',     bike: 'Cervélo S5',         brand: 'CERVÉLO' },
-    { no: 25, name: '쥐돌이',       bike: 'Scott RC',           brand: 'SCOTT' },
-    { no: 26, name: '넘버쓰리',     bike: 'Cervélo S5',         brand: 'CERVÉLO' },
-    { no: 27, name: 'RCS Rider #5', bike: 'FACTOR ONE',         brand: 'FACTOR' },
-    { no: 28, name: '서쪽이',       bike: 'Giant Liv Aero',     brand: 'GIANT' },
-    { no: 29, name: '흑곰',         bike: 'Giant TCR',          brand: 'GIANT' }
+    { no: 1,  name: '이피디',       bike: 'S-Works Tarmac SL6',  brand: 'S-WORKS',    vk: 'lee',  awards: ['봉사상'], exec: ['1기 운영진 스텝'], st: { km: 12483.7, el: 61444, ac: 198, mt: 100 } },
+    { no: 2,  name: '순프린트',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    vk: 'hong', exec: ['1기 운영진 회장'], st: { km: 9222.7,  el: 58936, ac: 238, mt: 97 } },
+    { no: 3,  name: '그분',         bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'han',  st: { km: null, el: null, ac: null, mt: 13 } },
+    { no: 4,  name: '노찐',         bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'noh',  awards: ['최다 이슈상'], st: { km: 5656.0,  el: 34422, ac: 115, mt: 60 } },
+    { no: 5,  name: '장군님',       bike: 'Cannondale LAB71',   brand: 'CANNONDALE', vk: 'jeon', awards: ['벙 최다 참가상'], st: { km: 12246.9, el: 69651, ac: 218, mt: 66 } },
+    { no: 6,  name: '올리비아',     bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'kw',   st: { km: 7480.2,  el: 44033, ac: 99,  mt: 53 } },
+    { no: 7,  name: 'Flame_eye',    bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'yh',   exec: ['2기 운영진 스텝'], st: { km: 8762.9, el: 57168, ac: 105, mt: 65 } },
+    { no: 8,  name: '지니렉카',     bike: 'WIAWIS Aero',        brand: 'WIAWIS',     vk: 'sj',   awards: ['헌신상'], exec: ['2기 운영진 스텝'], st: { km: 13965.1, el: 76492, ac: 297, mt: 78 } },
+    { no: 9,  name: 'jaeil lee',    bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 6925.4,  el: 24337, ac: 155, mt: 21 } },
+    { no: 10, name: 'RCS Rider #1', bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 5346.3,  el: 31713, ac: 118, mt: 24 } },
+    { no: 11, name: 'Lee sangaRCS', bike: 'LOOK',               brand: 'LOOK',       exec: ['1기 운영진 스텝'], st: { km: 5689.8, el: 27068, ac: 108, mt: 36 } },
+    { no: 12, name: '조라이더',     bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'jo',   awards: ['최다 벙장상'], exec: ['2기 운영진 회장'], st: { km: null, el: null, ac: null, mt: 96 } },
+    { no: 13, name: 'RCS Rider #2', bike: 'Cervélo S5',         brand: 'CERVÉLO',    st: { km: 7295.2,  el: 34558, ac: 161, mt: 46 } },
+    { no: 14, name: '토니정',       bike: 'Giant Propel',       brand: 'GIANT',      vk: 'jh',   exec: ['2기 운영진 스텝'], st: { km: 8545.0, el: 41232, ac: 265, mt: 25 } },
+    { no: 15, name: 'RCS Rider #3', bike: 'Colnago V5Rs',       brand: 'COLNAGO',    vk: 'gun',  st: { km: 7303.6,  el: 62349, ac: 141, mt: 30 } },
+    { no: 16, name: 'RCS Rider #4', bike: 'BMC Teammachine',    brand: 'BMC',        st: { km: 7518.7,  el: 45303, ac: 203, mt: 28 } },
+    { no: 17, name: '🌟나바리',     bike: 'Giant TCR Pro',      brand: 'GIANT',      exec: ['1기 운영진 스텝'], st: { km: 2298.5, el: 16449, ac: 74, mt: 16 } },
+    { no: 18, name: 'DH CHO[RCS]',  bike: 'Pinarello Dogma',    brand: 'PINARELLO',  exec: ['2기 운영진 스텝'], st: { km: 3713.5, el: 23599, ac: 125, mt: 5 } },
+    { no: 19, name: 'changkil son', bike: 'Giant TCR',          brand: 'GIANT',      st: { km: 2715.2,  el: 19759, ac: 67, mt: 28 } },
+    { no: 20, name: 'RCS hakmo',    bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 8966.4,  el: 29098, ac: 211, mt: 15 } },
+    { no: 21, name: 'JJ kang',      bike: 'Scott Addict',       brand: 'SCOTT',      st: { km: 9147.0,  el: 38497, ac: 155, mt: 14 } },
+    { no: 22, name: 'Seokhwan Ko',  bike: 'Canyon Aeroad',      brand: 'CANYON',     st: { km: 2636.2,  el: 8619,  ac: 112, mt: 4 } },
+    { no: 23, name: 'Sungju Jung',  bike: 'Giant TCR Pro',      brand: 'GIANT',      st: { km: 6281.1,  el: 41213, ac: 167, mt: 24 } },
+    { no: 24, name: '나름온순',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    exec: ['2기 운영진 스텝'], st: { km: 6257.1, el: 41076, ac: 174, mt: 16 } },
+    { no: 25, name: '쥐돌이',       bike: 'Scott RC',           brand: 'SCOTT',      st: { km: 6768.1,  el: 55637, ac: 392, mt: 40 } },
+    { no: 26, name: '넘버쓰리',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    awards: ['멀티플레이어상'], st: { km: 4634.7, el: 27960, ac: 38, mt: 24 } },
+    { no: 27, name: 'RCS Rider #5', bike: 'FACTOR ONE',         brand: 'FACTOR',     vk: 'san',  exec: ['1기 운영진 스텝'], st: { km: 4239.2, el: 23400, ac: 82, mt: 51 } },
+    { no: 28, name: '서쪽이',       bike: 'Giant Liv Aero',     brand: 'GIANT',      exec: ['2기 운영진 스텝'], st: { km: 2755.7, el: 13183, ac: 72, mt: 31 } },
+    { no: 29, name: '흑곰',         bike: 'Giant TCR',          brand: 'GIANT',      st: { km: 10635.3, el: 43855, ac: 141, mt: 11 } },
+    { no: 30, name: 'RCS Rider #6', bike: '프로필 준비 중',     brand: '', pending: true, st: { km: null, el: null, ac: null, mt: 55 } },
+    { no: 31, name: '승권 박',      bike: '프로필 준비 중',     brand: '', pending: true, st: { km: 901.2,  el: 6255,  ac: 20,  mt: 7 } },
+    { no: 32, name: 'RCS Rider #7', bike: '프로필 준비 중',     brand: '', pending: true, st: { km: 7480.4, el: 53111, ac: 133, mt: 30 } },
+    { no: 33, name: '지우 SB.85.RCS.', bike: '프로필 준비 중', brand: '', pending: true, st: { km: 5713.7, el: 21843, ac: 106, mt: 4 } },
+    { no: 34, name: '지 노기 🕊',   bike: '프로필 준비 중',     brand: '', pending: true, awards: ['RCS 장금이상', '김밥상'], st: { km: 2383.2, el: 11908, ac: 41, mt: 4 } },
+    { no: 35, name: 'RCS Rider #8', bike: '프로필 준비 중',     brand: '', pending: true, st: { km: 5915.9, el: 56824, ac: 78, mt: 1 } },
+    { no: 36, name: '종민 김',      bike: '프로필 준비 중',     brand: '', pending: true, st: { km: 0,      el: 0,     ac: 0,   mt: 53 } },
+    { no: 37, name: '형식 Yoon',    bike: '프로필 준비 중',     brand: '', pending: true, st: { km: 7324.0, el: 57790, ac: 129, mt: 14 } }
   ];
   const ROSTER_BRAND_FILTERS = ['S-WORKS', 'CERVÉLO', 'PINARELLO', 'GIANT', 'CANYON', 'SCOTT'];
   const rosterState = { filter: 'all', brand: null, view: [] };
@@ -11151,6 +11856,37 @@ body.modal-open{overflow:hidden;}
   function rosterHasVideo(m) {
     return !!(m && m.vk && RIDER_FINISH_VIDEOS[m.vk] && RIDER_FINISH_VIDEOS[m.vk].video);
   }
+  function rosterVideoOf(m) { return rosterHasVideo(m) ? RIDER_FINISH_VIDEOS[m.vk] : null; }
+  function rosterAwards(m) { return (m && m.awards && m.awards.length) ? m.awards : []; }
+  function rosterExec(m) { return (m && m.exec && m.exec.length) ? m.exec : []; }
+  function rosterStats(m) { return (m && m.st) ? m.st : null; }
+  function rosterHasStats(m) {
+    const st = rosterStats(m);
+    return !!(st && (st.km != null || st.el != null || st.ac != null || st.mt != null));
+  }
+  function rosterExecShort(s) { return String(s || '').replace('운영진 ', ''); }
+  function fmtRosterNum(n, dec) {
+    if (n == null || !isFinite(n)) return '—';
+    if (dec != null) return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+  /* 아바타 미제작(준비 중) 회원용 실루엣 플레이스홀더 — 순수 인라인 SVG (외부 파일 0 · 실명 0) */
+  const ROSTER_PLACEHOLDER_SVG = (function () {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533">' +
+      '<defs><radialGradient id="g" cx="50%" cy="32%" r="72%"><stop offset="0" stop-color="#22364f"/><stop offset="1" stop-color="#0c1320"/></radialGradient></defs>' +
+      '<rect width="400" height="533" fill="url(#g)"/>' +
+      '<g fill="none" stroke="#3b5674" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".92">' +
+      '<circle cx="124" cy="446" r="48"/><circle cx="278" cy="446" r="48"/>' +
+      '<path d="M124 446 L176 356 L262 356 L278 446 M176 356 L206 398 L262 356 M206 398 L196 446 M254 300 L310 320 L258 330"/>' +
+      '<path d="M168 310 C168 270 186 250 218 250 C250 250 268 270 268 310" fill="#1b2c42"/>' +
+      '<circle cx="218" cy="206" r="44" fill="#1b2c42"/>' +
+      '<path d="M176 200 C178 168 196 152 218 152 C240 152 258 168 260 200" fill="#243b57"/>' +
+      '<path d="M184 208 C198 220 238 220 252 208" stroke-width="7"/>' +
+      '</g>' +
+      '<text x="200" y="500" text-anchor="middle" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="800" fill="#8fa8c4" letter-spacing="2">AVATAR COMING SOON</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  })();
   function rosterBrandGroup(m) {
     return ROSTER_BRAND_FILTERS.indexOf(m.brand) >= 0 ? m.brand : 'ETC';
   }
@@ -11174,14 +11910,14 @@ body.modal-open{overflow:hidden;}
       list.forEach(function (m) {
         const item = el('div', 'roster-item');
         item.setAttribute('role', 'listitem');
-        const btn = el('button', 'roster-card');
+        const btn = el('button', 'roster-card' + (m.pending ? ' is-pending' : ''));
         btn.type = 'button';
         btn.dataset.no = String(m.no);
         btn.setAttribute('aria-label', m.name + ' — ' + m.bike + ', 아바타 크게 보기');
-        const thumb = el('span', 'roster-thumb');
+        const thumb = el('span', 'roster-thumb' + (m.pending ? ' is-pending' : ''));
         const img = document.createElement('img');
-        img.src = 'roster/roster_' + rosterPad2(m.no) + '.webp';
-        img.alt = m.name + ' 3D 아바타';
+        img.src = m.pending ? ROSTER_PLACEHOLDER_SVG : ('roster/roster_' + rosterPad2(m.no) + '.webp');
+        img.alt = m.pending ? (m.name + ' 아바타 준비 중') : (m.name + ' 3D 아바타');
         img.width = 400;
         img.height = 533;
         img.loading = 'lazy';
@@ -11196,6 +11932,10 @@ body.modal-open{overflow:hidden;}
           vb.textContent = '🎬 세리머니';
           vb.title = '동작 영상 완성';
           thumb.appendChild(vb);
+        } else if (m.pending) {
+          const pb = el('span', 'roster-pending-badge');
+          pb.textContent = '⏳ 아바타 준비 중';
+          thumb.appendChild(pb);
         }
         const meta = el('span', 'roster-meta');
         const nm = el('span', 'roster-name');
@@ -11204,6 +11944,24 @@ body.modal-open{overflow:hidden;}
         bk.textContent = m.bike;
         meta.appendChild(nm);
         meta.appendChild(bk);
+        /* v3.6 — 2026 RCS 이력 배지 (시상 · 운영진 · 결산 기록) */
+        const badges = el('span', 'roster-badges');
+        rosterAwards(m).forEach(function (aw) {
+          const c = el('span', 'roster-badge is-award');
+          c.textContent = '🏆 ' + aw;
+          badges.appendChild(c);
+        });
+        rosterExec(m).forEach(function (ex) {
+          const c = el('span', 'roster-badge is-exec');
+          c.textContent = '🎖 ' + rosterExecShort(ex);
+          badges.appendChild(c);
+        });
+        if (rosterHasStats(m)) {
+          const c = el('span', 'roster-badge is-record');
+          c.textContent = '📊 2026 기록';
+          badges.appendChild(c);
+        }
+        if (badges.childNodes.length) meta.appendChild(badges);
         btn.appendChild(thumb);
         btn.appendChild(meta);
         btn.addEventListener('click', function () { openRosterModal(m.no); });
@@ -11222,6 +11980,37 @@ body.modal-open{overflow:hidden;}
     }
   }
 
+  /* v3.6 — 도감 모달 동작 영상 재생 정지 (닫거나 다른 모달 열 때) */
+  function pauseRosterModalVideo() {
+    const v = document.getElementById('rosterModalPlayer');
+    if (!v) return;
+    try { v.pause(); } catch (err) {}
+  }
+  function buildRosterHistoryHtml(m) {
+    const awards = rosterAwards(m), exec = rosterExec(m), st = rosterStats(m);
+    let html = '<section class="roster-hcard" aria-label="2026 RCS 시상 내역"><h4>🏆 2026 RCS 시상 내역</h4>';
+    if (awards.length) {
+      html += '<div class="rh-awards">' + awards.map(function (a) { return '<span class="rh-award">🏆 ' + escHtml(a) + '</span>'; }).join('') + '</div>';
+    } else html += '<p class="rh-none">확정된 2026 시상 내역이 없어요.</p>';
+    html += '</section>';
+    html += '<section class="roster-hcard" aria-label="2026 연말 결산 기록"><h4>📊 2026 연말 결산 기록</h4>';
+    if (rosterHasStats(m)) {
+      html += '<div class="rh-stats">' +
+        '<div class="rh-stat"><b>' + fmtRosterNum(st.km, 1) + '</b><small>마일리지 km</small></div>' +
+        '<div class="rh-stat"><b>' + fmtRosterNum(st.el) + '</b><small>획득고도 m</small></div>' +
+        '<div class="rh-stat"><b>' + fmtRosterNum(st.ac) + '</b><small>활동 횟수</small></div>' +
+        '<div class="rh-stat"><b>' + fmtRosterNum(st.mt) + '</b><small>벙 참석</small></div>' +
+        '</div>';
+    } else html += '<p class="rh-none">공개된 2026 스트라바 기록이 없어요.</p>';
+    html += '</section>';
+    html += '<section class="roster-hcard" aria-label="2026 운영진 활동 이력"><h4>🎖 2026 운영진 활동 이력</h4>';
+    if (exec.length) {
+      html += '<ul class="rh-list">' + exec.map(function (x) { return '<li><span aria-hidden="true">🎖</span>' + escHtml(x) + '</li>'; }).join('') + '</ul>';
+    } else html += '<p class="rh-none">2026 운영진 활동 이력이 없어요.</p>';
+    html += '</section>';
+    return html;
+  }
+
   function rosterModalList() {
     return (rosterState.view && rosterState.view.length) ? rosterState.view : ROSTER_MEMBERS;
   }
@@ -11230,8 +12019,32 @@ body.modal-open{overflow:hidden;}
     const i = list.indexOf(m);
     rosterModalState.idx = i;
     const img = document.getElementById('rosterModalImg');
+    const player = document.getElementById('rosterModalPlayer');
+    const chip = document.getElementById('rosterModalAvatarChip');
+    const chipImg = document.getElementById('rosterModalChipImg');
+    const pend = document.getElementById('rosterModalPending');
     const src = 'roster/roster_' + rosterPad2(m.no) + '.webp';
-    if (img) { img.src = src; img.alt = m.name + ' 3D 아바타'; }
+    const fv = rosterVideoOf(m);
+    if (player) { try { player.pause(); } catch (err) {} player.hidden = true; player.removeAttribute('src'); player.removeAttribute('poster'); }
+    if (chip) chip.hidden = true;
+    if (pend) pend.hidden = true;
+    if (img) { img.hidden = false; img.src = src; img.alt = m.name + ' 3D 아바타'; }
+    if (m.pending) {
+      if (img) { img.hidden = true; img.removeAttribute('src'); }
+      if (pend) pend.hidden = false;
+    } else if (fv && player) {
+      /* 실제 아바타(우하단 칩) + 세리머니 동작 영상(mp4 · poster 0.0s) — mp4 차단 환경은 anim.webp → poster 폴백 */
+      if (img) img.hidden = true;
+      player.hidden = false;
+      player.poster = fv.poster || '';
+      player.src = fv.video || fv.anim || '';
+      player.dataset.anim = fv.anim || '';
+      player.dataset.poster = fv.poster || '';
+      if (chip && chipImg) { chipImg.src = src; chipImg.alt = m.name + ' 3D 아바타'; chip.hidden = false; }
+      try { player.load(); } catch (err) {}
+      try { player.currentTime = 0; } catch (err) {}
+      const p = player.play(); if (p && p.catch) p.catch(function () {});
+    }
     const set = function (id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; };
     set('rosterModalNo', '#' + rosterPad2(m.no) + ' · RCS 3D ROSTER');
     set('rosterModalName', m.name);
@@ -11239,7 +12052,43 @@ body.modal-open{overflow:hidden;}
     set('rosterModalBike', m.bike);
     set('rosterModalPos', (i + 1) + ' / ' + list.length);
     const v = document.getElementById('rosterModalVideo');
-    if (v) v.hidden = !rosterHasVideo(m);
+    if (v) v.hidden = !fv;
+    const hist = document.getElementById('rosterHistory');
+    if (hist) hist.innerHTML = buildRosterHistoryHtml(m);
+  }
+  function initRosterModalVideoFallback() {
+    const player = document.getElementById('rosterModalPlayer');
+    const media = document.getElementById('rosterModalMedia');
+    if (!player || !media) return;
+    let stage = 0, fallbackImg = null;
+    player.addEventListener('error', function () {
+      if (player.hidden || !player.getAttribute('src')) return;
+      const anim = player.dataset.anim || '', poster = player.dataset.poster || '';
+      if (!fallbackImg) {
+        fallbackImg = document.createElement('img');
+        fallbackImg.id = 'rosterModalFallbackImg';
+        fallbackImg.alt = '';
+        fallbackImg.style.cssText = 'display:block;width:100%;max-height:min(52vh,440px);object-fit:contain;background:#0c1320;';
+        fallbackImg.addEventListener('error', function () {
+          if (poster && fallbackImg.src.indexOf(poster) < 0) fallbackImg.src = poster;
+        });
+        media.appendChild(fallbackImg);
+      }
+      const chip = document.getElementById('rosterModalAvatarChip');
+      if (chip) media.insertBefore(fallbackImg, chip); else media.appendChild(fallbackImg);
+      if (stage === 0 && anim && !prefersReducedMotion()) { stage = 1; fallbackImg.src = anim; }
+      else { stage = 2; fallbackImg.src = poster || ''; if (!poster) fallbackImg.hidden = true; }
+      fallbackImg.hidden = !fallbackImg.src;
+      player.hidden = true;
+    });
+    /* 다음 선수로 넘어갈 때 폴백 이미지 초기화 */
+    const origFill = fillRosterModal;
+    fillRosterModal = function (m) {
+      stage = 0;
+      if (fallbackImg) { fallbackImg.hidden = true; fallbackImg.removeAttribute('src'); }
+      player.style.visibility = '';
+      origFill(m);
+    };
   }
   function openRosterModal(no) {
     const list = rosterModalList();
@@ -11328,7 +12177,210 @@ body.modal-open{overflow:hidden;}
       else if (e.key === 'ArrowRight') { e.preventDefault(); stepRosterModal(1); }
     });
 
+    initRosterModalVideoFallback();
     renderRoster();
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     v3.6 — 경기 상태 오버레이 스위치 (window.RACE_STATUS · ?status=live|aggregating)
+     · 'idle' (기본) : 보드·도감·리플레이 정상 열람
+     · 'live'        : 🏁 지금 레이스 경기 진행 중! + 에어로 아바타 줄지어 달리는 루프
+     · 'aggregating' : 경기 종료 · 경기 결과 집계 중! + 3D 회전 모래시계(모래 낙하)
+     · URL 미리보기: ?status=live / ?status=aggregating
+     ════════════════════════════════════════════════════════════════════ */
+  const RACE_STATUS_VALUES = ['idle', 'live', 'aggregating'];
+  const raceStatusState = { value: 'idle', hgRaf: 0, hgStart: 0 };
+
+  function readRaceStatusFromUrl() {
+    try {
+      const q = new URLSearchParams(window.location.search || '');
+      const st = (q.get('status') || '').toLowerCase();
+      return RACE_STATUS_VALUES.indexOf(st) >= 0 ? st : null;
+    } catch (err) { return null; }
+  }
+  function stopLiveRiders() {
+    const stage = document.getElementById('rsoLiveStage');
+    if (!stage) return;
+    Array.prototype.forEach.call(stage.querySelectorAll('.rso-rider'), function (n) { n.remove(); });
+    stage.dataset.filled = '';
+  }
+  function fillLiveRiders() {
+    const stage = document.getElementById('rsoLiveStage');
+    if (!stage || stage.dataset.filled === '1' || typeof AVATAR_IMG_DATA === 'undefined') return;
+    stage.dataset.filled = '1';
+    ['hong', 'han', 'jeon', 'lee', 'noh', 'sj', 'jo', 'jh'].forEach(function (k, idx) {
+      if (!AVATAR_IMG_DATA[k]) return;
+      const lane = idx % 3;
+      const rider = document.createElement('div');
+      rider.className = 'rso-rider' + (idx === 2 ? ' is-lead' : '');
+      rider.style.bottom = 'calc(26% + ' + (lane * 6 - 4) + 'px)';
+      rider.style.height = 'clamp(' + (74 + (2 - lane) * 10) + 'px, ' + (11 + (2 - lane) * 2) + 'vw, ' + (118 + (2 - lane) * 14) + 'px)';
+      rider.style.animationDelay = '-' + (idx * 1.06).toFixed(2) + 's';
+      rider.style.zIndex = String(12 - idx);
+      const bob = document.createElement('div');
+      bob.className = 'rso-bob';
+      bob.style.animationDelay = '-' + ((idx * 0.37) % 1.02).toFixed(2) + 's';
+      const img = document.createElement('img');
+      img.src = AVATAR_IMG_DATA[k]; img.alt = ''; img.draggable = false;
+      img.style.animationDelay = '-' + ((idx * 0.13) % 0.46).toFixed(2) + 's';
+      bob.appendChild(img); rider.appendChild(bob); stage.appendChild(rider);
+    });
+  }
+  function stopHourglass() {
+    if (raceStatusState.hgRaf) { cancelAnimationFrame(raceStatusState.hgRaf); raceStatusState.hgRaf = 0; }
+  }
+  /* 3D 입체 모래시계 캔버스 — 위·아래 유리구(원뿔대) + 금속 캡 + 모래 낙하 스트림 (CSS 3D rotateY 회전과 결합) */
+  function drawHourglass(nowMs) {
+    const cv = document.getElementById('rsoHourglass');
+    if (!cv || !cv.getContext) return;
+    const c = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    c.clearRect(0, 0, W, H);
+    const cx = W / 2, topY = 128, neckY = 350, botY = 572, R = 166, rimRy = 36, neckR = 14;
+    const t = (nowMs - raceStatusState.hgStart) / 1000;
+    const p = ((t % 5.2) / 5.2);   /* 0..1 : 위 모래가 줄고 아래 모래가 쌓이는 주기 */
+    const topSandY = topY + 46 + (neckY - 24 - (topY + 46)) * p;
+    const pileTopY = botY - 26 - (botY - 26 - (neckY + 92)) * p;
+    function topBulb() {
+      c.beginPath();
+      c.moveTo(cx - R, topY);
+      c.bezierCurveTo(cx - R * 0.5, topY + 70, cx - neckR, neckY - 96, cx - neckR, neckY);
+      c.lineTo(cx + neckR, neckY);
+      c.bezierCurveTo(cx + neckR, neckY - 96, cx + R * 0.5, topY + 70, cx + R, topY);
+      c.ellipse(cx, topY, R, rimRy, 0, 0, Math.PI, true);
+      c.closePath();
+    }
+    function botBulb() {
+      c.beginPath();
+      c.moveTo(cx - R, botY);
+      c.bezierCurveTo(cx - R * 0.5, botY - 70, cx - neckR, neckY + 96, cx - neckR, neckY);
+      c.lineTo(cx + neckR, neckY);
+      c.bezierCurveTo(cx + neckR, neckY + 96, cx + R * 0.5, botY - 70, cx + R, botY);
+      c.ellipse(cx, botY, R, rimRy, 0, 0, Math.PI, false);
+      c.closePath();
+    }
+    /* 유리 몸체 */
+    const glassGrad = c.createLinearGradient(cx - R, 0, cx + R, 0);
+    glassGrad.addColorStop(0, 'rgba(140,190,240,.07)');
+    glassGrad.addColorStop(0.28, 'rgba(190,225,255,.20)');
+    glassGrad.addColorStop(0.42, 'rgba(255,255,255,.06)');
+    glassGrad.addColorStop(0.72, 'rgba(120,170,225,.10)');
+    glassGrad.addColorStop(1, 'rgba(90,140,200,.05)');
+    topBulb(); c.fillStyle = glassGrad; c.fill();
+    botBulb(); c.fillStyle = glassGrad; c.fill();
+    /* 위 모래 (유리 안쪽 클립) */
+    c.save(); topBulb(); c.clip();
+    const sandGrad = c.createLinearGradient(0, topY, 0, neckY);
+    sandGrad.addColorStop(0, '#FFE28A'); sandGrad.addColorStop(0.55, '#F5B73B'); sandGrad.addColorStop(1, '#C98A1E');
+    c.fillStyle = sandGrad;
+    c.beginPath(); c.moveTo(cx - R, topSandY); c.lineTo(cx + R, topSandY); c.lineTo(cx + neckR, neckY); c.lineTo(cx - neckR, neckY); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,246,205,.82)';
+    c.beginPath(); c.ellipse(cx, topSandY, Math.max(neckR + 4, (R - neckR) * (1 - (topSandY - topY) / (neckY - topY)) + 10), 12, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+    /* 아래 모래 + 쌓인 언덕 */
+    c.save(); botBulb(); c.clip();
+    const sandGrad2 = c.createLinearGradient(0, botY, 0, neckY);
+    sandGrad2.addColorStop(0, '#B87C1A'); sandGrad2.addColorStop(0.6, '#F5B73B'); sandGrad2.addColorStop(1, '#FFE28A');
+    c.fillStyle = sandGrad2;
+    c.beginPath(); c.moveTo(cx - R, botY); c.lineTo(cx - R, pileTopY + 16);
+    c.quadraticCurveTo(cx, pileTopY - 26, cx + R, pileTopY + 16);
+    c.lineTo(cx + R, botY); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(255,240,190,.65)';
+    c.beginPath(); c.ellipse(cx, pileTopY + 2, R * 0.34, 10, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+    /* 떨어지는 모래 스트림 + 입자 */
+    const streamLen = Math.max(8, pileTopY - neckY);
+    const sg = c.createLinearGradient(0, neckY, 0, pileTopY);
+    sg.addColorStop(0, 'rgba(255,235,170,.95)'); sg.addColorStop(1, 'rgba(245,183,59,.55)');
+    c.strokeStyle = sg; c.lineWidth = 3; c.beginPath();
+    c.moveTo(cx, neckY - 2); c.quadraticCurveTo(cx + 2.5, neckY + streamLen * 0.5, cx, neckY + streamLen); c.stroke();
+    for (let k = 0; k < 12; k++) {
+      const yy = neckY + ((t * 300 + k * 47) % streamLen);
+      const a = Math.max(0.15, 1 - (yy - neckY) / streamLen * 0.8);
+      c.fillStyle = 'rgba(255,230,150,' + a.toFixed(2) + ')';
+      c.beginPath(); c.arc(cx + Math.sin(yy * 0.07 + k * 1.7 + t * 7) * 2.4, yy, 2.3, 0, Math.PI * 2); c.fill();
+    }
+    /* 유리 테두리·목 링·하이라이트 */
+    c.lineJoin = 'round';
+    c.strokeStyle = 'rgba(196,222,248,.78)'; c.lineWidth = 4;
+    topBulb(); c.stroke(); botBulb(); c.stroke();
+    c.strokeStyle = 'rgba(240,248,255,.35)'; c.lineWidth = 7;
+    c.beginPath(); c.moveTo(cx - R * 0.72, topY + 28); c.quadraticCurveTo(cx - R * 0.52, topY + 110, cx - R * 0.22, neckY - 56); c.stroke();
+    c.beginPath(); c.moveTo(cx - R * 0.66, botY - 30); c.quadraticCurveTo(cx - R * 0.5, botY - 100, cx - R * 0.24, neckY + 66); c.stroke();
+    c.strokeStyle = '#D8B25E'; c.lineWidth = 6;
+    c.beginPath(); c.ellipse(cx, neckY, neckR + 10, 7, 0, 0, Math.PI * 2); c.stroke();
+    /* 금속 캡 (위·아래) */
+    function cap(y, flip) {
+      const g = c.createLinearGradient(cx - R - 14, 0, cx + R + 14, 0);
+      g.addColorStop(0, '#7A5A1E'); g.addColorStop(0.25, '#FFE9A6'); g.addColorStop(0.5, '#F5B73B'); g.addColorStop(0.75, '#C98A1E'); g.addColorStop(1, '#6E4F18');
+      c.fillStyle = g;
+      c.beginPath();
+      const w = R + 16, h = 30;
+      rrPath(c, cx - w, flip ? y : y - h, w * 2, h, 9);
+      c.fill();
+      c.fillStyle = 'rgba(255,255,255,.34)';
+      c.fillRect(cx - w + 14, flip ? y + 5 : y - h + 5, w * 2 - 28, 4);
+    }
+    cap(topY + 2, true);
+    cap(botY - 2, false);
+    /* 받침 그림자 */
+    const sh = c.createRadialGradient(cx, botY + 46, 4, cx, botY + 46, R + 30);
+    sh.addColorStop(0, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = sh; c.beginPath(); c.ellipse(cx, botY + 46, R + 32, 20, 0, 0, Math.PI * 2); c.fill();
+  }
+  function startHourglass() {
+    stopHourglass();
+    raceStatusState.hgStart = performance.now();
+    const reduced = prefersReducedMotion();
+    function step(ts) {
+      drawHourglass(ts);
+      if (!reduced && raceStatusState.value === 'aggregating') raceStatusState.hgRaf = requestAnimationFrame(step);
+      else raceStatusState.hgRaf = 0;
+    }
+    raceStatusState.hgRaf = requestAnimationFrame(step);
+  }
+  function applyRaceStatus(next) {
+    let st = String(next == null ? '' : next).toLowerCase();
+    if (RACE_STATUS_VALUES.indexOf(st) < 0) st = readRaceStatusFromUrl() || 'idle';
+    raceStatusState.value = st;
+    document.documentElement.setAttribute('data-race-status', st);
+    const ov = document.getElementById('raceStatusOverlay');
+    if (!ov) return;
+    document.body.classList.toggle('race-status-open', st !== 'idle');
+    if (st === 'idle') { ov.hidden = true; stopHourglass(); stopLiveRiders(); return; }
+    ov.hidden = false;
+    const title = document.getElementById('rsoTitle'), sub = document.getElementById('rsoSub'), flag = document.getElementById('rsoFlag');
+    const liveStage = document.getElementById('rsoLiveStage'), hgWrap = document.getElementById('rsoHourglassWrap'), prog = document.getElementById('rsoProgress');
+    if (st === 'live') {
+      if (title) title.textContent = '지금 레이스 경기 진행 중!';
+      if (sub) sub.textContent = '경기 종료 후 결과가 집계됩니다';
+      if (flag) flag.hidden = false;
+      if (liveStage) liveStage.hidden = false;
+      if (hgWrap) hgWrap.hidden = true;
+      if (prog) prog.hidden = true;
+      stopHourglass();
+      fillLiveRiders();
+    } else {
+      if (title) title.textContent = '경기 종료 · 경기 결과 집계 중!';
+      if (sub) sub.textContent = '잠시만 기다려 주세요 — 곧 결과가 공개됩니다';
+      if (flag) flag.hidden = true;
+      if (liveStage) liveStage.hidden = true;
+      if (hgWrap) hgWrap.hidden = false;
+      if (prog) prog.hidden = false;
+      stopLiveRiders();
+      startHourglass();
+    }
+  }
+  function initRaceStatus() {
+    const initial = readRaceStatusFromUrl() || 'idle';
+    try {
+      Object.defineProperty(window, 'RACE_STATUS', {
+        configurable: true,
+        get: function () { return raceStatusState.value; },
+        set: function (v) { applyRaceStatus(v); }
+      });
+    } catch (err) { window.RACE_STATUS = initial; }
+    applyRaceStatus(initial);
   }
 
   /* ════════════════════════════════════════════════════════════════════
@@ -11356,12 +12408,15 @@ body.modal-open{overflow:hidden;}
      v3.2.1 — 초기 진입은 아무도 선택하지 않은 깔끔한 상태(아바타만 달리는 모드, pickIdx = -1) */
   setDirectorFocus(defaultFocusIdx());
   setDirectorAuto(true);
+  selectLeaderPick();   /* v3.6 — 첫 진입부터 현재 선두(1위) 기본 선택 (ID·⚡W·♥심박·km/h HUD 즉시 표시) */
+  flybyState.pickUser = false;
   renderFlyby();
 
   /* v2.4 모달 · 공유 이미지 */
   initModals();
   initShareModal();
   initRoster();   /* v3.5 — 🪪 RCS 선수단 도감 탭 */
+  initRaceStatus();   /* v3.6 — window.RACE_STATUS (?status=live|aggregating 미리보기) */
   /* v3.4 — 선수 카드 우상단 메탈 레벨 배지 클릭 → 레벨 구성도 & XP 기여도 모달 */
   document.addEventListener('click', function (e) {
     const btn = e.target && e.target.closest ? e.target.closest('.pcf-badge-btn') : null;
