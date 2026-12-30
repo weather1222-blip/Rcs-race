@@ -11,6 +11,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RCS 레이스">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RCS 마이우쉬 레이스 보드">
+<meta property="og:description" content="2027.01.01 새해 첫 벙 · 3D 레이스리플레이 &amp; 나만의 메탈 레벨 배지">
+<meta property="og:image" content="https://weather1222-blip.github.io/Rcs-race/og-banner.jpg">
+<meta property="og:url" content="https://weather1222-blip.github.io/Rcs-race/">
+<meta name="twitter:card" content="summary_large_image">
 <title>RCS 마이우쉬 레이스 보드</title>
 <style>
 /* ─────────────────────────────────────────────────────────────────────────
@@ -3521,7 +3528,7 @@ body.modal-open{overflow:hidden;}
 }
 .board-toast[hidden]{display:none !important;}
 
-/* ── v3.3.3 피니쉬 덱 — 최대 3명 동시 표시(중앙 / 좌우 3슬롯) · 슬롯별 독립 동작 영상(mp4 → anim.webp → poster) ── */
+/* ── v3.4.3 피니쉬 덱 — 화면 폭 반응형 동시 표시(PC ≥1024px 최대 5슬롯 / 모바일 <1024px 최대 3슬롯) · 슬롯별 독립 동작 영상(mp4 → anim.webp → poster) ── */
 .finisher-deck{
   position:absolute; inset:0; z-index:6;
   display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:center;
@@ -4291,7 +4298,7 @@ body.modal-open{overflow:hidden;}
         <div class="card live-card">
           <div class="live-head">
             <h3><span>실시간 순위</span><span class="live-power-tag"> &amp; 파워(W)</span></h3>
-            <span class="pill-sample small">예시 레이스리플레이</span>
+            <span class="pill-sample small">예시 화면</span>
           </div>
           <p class="live-caption">선두와의 격차 · ⚡ 파워(W) · ♥ 심박(bpm)</p>
           <ol class="live-list" id="liveList" aria-label="재생 위치 기준 실시간 순위"></ol>
@@ -7010,7 +7017,7 @@ body.modal-open{overflow:hidden;}
   const broadcastChipText = document.getElementById('broadcastChipText');
   const boardToast = document.getElementById('boardToast');
   const rotateTip = document.getElementById('rotateTip');
-  /* v3.3.3 피니쉬 덱 — 최대 3명 동시 표시(슬롯별 독립 동작 영상) */
+  /* v3.4.3 피니쉬 덱 — PC(≥1024px) 최대 5명 · 모바일(<1024px) 최대 3명 동시 표시(슬롯별 독립 동작 영상) */
   const finisherDeck = document.getElementById('finisherDeck');
   const finisherSlots = [];
   let finisherSlotSeq = 0;
@@ -7474,10 +7481,16 @@ body.modal-open{overflow:hidden;}
     if (finishFireworks.active) requestReplayDraw();
   }
 
-  /* 골라인 통과 — v3.3.3 피니쉬 덱: 최대 3명이 각자 독립 슬롯에서 동작 영상을 끝까지 재생
-     · 1명=중앙 · 2명=왼쪽/오른쪽 · 3명=왼쪽/가운데/오른쪽 (flex 가운데 정렬, 겹침 0)
-     · 4명째부터는 가장 오래된(먼저 들어온) 슬롯만 교체하고 나머지 슬롯은 유지
+  /* 골라인 통과 — v3.4.3 피니쉬 덱: 화면 폭 반응형으로 PC(≥1024px) 최대 5명 · 모바일(<1024px) 최대 3명이
+     각자 독립 슬롯에서 동작 영상을 끝까지 재생 (flex 가운데 정렬, 왼쪽→오른쪽 도착 순, 겹침 0)
+     · 1명=중앙 · 2명=왼쪽/오른쪽 · 3명=왼쪽/가운데/오른쪽 · PC 4~5명=나란히 4~5슬롯
+     · 한도(PC 5 · 모바일 3)를 넘는 새 슬롯이 들어오면 가장 오래된(먼저 들어온) 슬롯만 교체하고 나머지 슬롯은 유지
+     · 리사이즈로 화면 폭 한도가 줄면(PC→모바일) 넘치는 오래된 슬롯을 정리
      · 슬롯 수명 = 영상 1회 재생 + 페이드아웃 0.35초 (4.5~5.2초), 슬롯마다 독립 타이머 */
+  const FINISHER_PC_MIN_WIDTH = 1024;
+  function finisherMaxSlots() {
+    return window.innerWidth >= FINISHER_PC_MIN_WIDTH ? 5 : 3;
+  }
   function finisherDeckMetrics() {
     const n = finisherSlots.length;
     const dw = finisherDeck ? finisherDeck.clientWidth : 0;
@@ -7492,7 +7505,8 @@ body.modal-open{overflow:hidden;}
     const maxByWidth = (availW / Math.max(1, n)) * 16 / 9;
     let fh = Math.min(dh * frac, cap, maxByWidth);
     fh = Math.max(64, Math.floor(fh));
-    const fw = Math.round(fh * 9 / 16);
+    /* 한 장 폭은 가용 폭을 n등분한 값을 넘지 않게(반올림 넘침 방지) — 5슬롯에서도 캔버스 안에 정확히 들어온다 */
+    const fw = Math.min(Math.round(fh * 9 / 16), Math.floor(availW / Math.max(1, n)));
     return { n: n, gap: gap, padX: padX, fh: fh, fw: fw };
   }
   function layoutFinisherDeck() {
@@ -7507,6 +7521,7 @@ body.modal-open{overflow:hidden;}
     finisherDeck.style.setProperty('--fp-gap', m.gap + 'px');
     finisherDeck.style.setProperty('--fp-pad-x', m.padX + 'px');
     finisherDeck.dataset.count = String(n);
+    finisherDeck.dataset.max = String(finisherMaxSlots());
   }
   function removeFinisherSlot(slot) {
     if (!slot) return;
@@ -7533,8 +7548,9 @@ body.modal-open{overflow:hidden;}
   function showFinisherPop(idx) {
     const r = FLYBY_DATA.riders[idx];
     if (!r || !finisherDeck) return;
-    /* 4명째가 들어오면 가장 오래된(먼저 들어온) 슬롯만 즉시 교체 — 나머지 슬롯은 끊지 않는다 */
-    while (finisherSlots.length >= 3) removeFinisherSlot(finisherSlots[0]);
+    /* 한도(PC 5 · 모바일 3)를 넘는 새 슬롯이 들어오면 가장 오래된(먼저 들어온) 슬롯만 즉시 교체 — 나머지 슬롯은 끊지 않는다 */
+    const maxSlots = finisherMaxSlots();
+    while (finisherSlots.length >= maxSlots) removeFinisherSlot(finisherSlots[0]);
     const slot = {
       seq: ++finisherSlotSeq,
       idx: idx,
@@ -7650,7 +7666,16 @@ body.modal-open{overflow:hidden;}
     el.classList.add('is-in');
     arm(slot.lifeMs);      /* 영상 메타데이터 전 임시 최대 수명(5.2초) — 메타데이터 도착 시 정확값으로 재설정 */
   }
-  window.addEventListener('resize', function () { if (finisherSlots.length) layoutFinisherDeck(); });
+  function pruneFinisherSlotsToLimit() {
+    const maxSlots = finisherMaxSlots();
+    while (finisherSlots.length > maxSlots) removeFinisherSlot(finisherSlots[0]);
+  }
+  window.addEventListener('resize', function () {
+    if (!finisherSlots.length) return;
+    /* 화면 폭 기준 한도가 줄면(PC → 모바일 등) 넘치는 오래된 슬롯을 정리한 뒤 다시 배치 */
+    pruneFinisherSlotsToLimit();
+    if (finisherSlots.length) layoutFinisherDeck();
+  });
   function triggerFinisher(idx) {
     if (idx < 0) return;
     showFinisherPop(idx);
@@ -7671,7 +7696,7 @@ body.modal-open{overflow:hidden;}
     live.forEach(function (s) { spotAlpha = Math.max(spotAlpha, Math.min(1, (now - s.startedAt) / 1000 / 0.40)); });
     c.save();
     c.translate(cx, cy);
-    c.scale(live.length >= 3 ? 1.7 : (live.length === 2 ? 1.15 : 1), 1);
+    c.scale(live.length >= 5 ? 2.45 : (live.length === 4 ? 2.05 : (live.length >= 3 ? 1.7 : (live.length === 2 ? 1.15 : 1))), 1);
     c.globalAlpha = spotAlpha;
     const spot = c.createRadialGradient(0, 0, 8, 0, 0, H * 0.52);
     spot.addColorStop(0, 'rgba(6,11,18,.82)');
