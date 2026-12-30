@@ -3716,6 +3716,313 @@ body.modal-open{overflow:hidden;}
   body.is-replay-tab .live-wkg{font-size:10.5px;}
   body.is-replay-tab .live-hr{font-size:10px;}
 }
+
+/* ═════════════════════════════════════════════════════════════════════════
+   v3.4 — 메탈 레벨 배지(Lv.1~50) · XP 진행 바 · 5칩 · 레벨 구성도 모달 ·
+          모바일 가로 컴팩트 · jQuery 0, 순수 CSS
+   ═════════════════════════════════════════════════════════════════════════ */
+/* 풀블리드 선수 카드 우상단 — 사각 명함형 메탈 레벨 배지 (닫기 버튼 아래) */
+.pcf-badge-btn{
+  position:absolute; top:56px; right:9px; z-index:6;
+  width:104px; margin:0; padding:0; border:0; background:none;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  cursor:pointer; -webkit-tap-highlight-color:transparent; font-family:inherit;
+  border-radius:12px;
+}
+.pcf-badge-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:3px;}
+.pcf-badge-btn .badge-svg{display:block; width:100%; height:auto; filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)); transition:transform .16s ease;}
+.pcf-badge-btn:hover .badge-svg{transform:scale(1.045);}
+.pcf-badge-btn:active .badge-svg{transform:scale(.98);}
+.pcf-badge-pill{
+  display:inline-flex; align-items:center; gap:4px;
+  padding:2px 8px 2px 7px; border-radius:999px;
+  background:rgba(7,11,20,.9); border:1px solid var(--lv-accent, #F0D194);
+  box-shadow:0 3px 10px rgba(0,0,0,.5), 0 0 10px var(--lv-glow, rgba(231,194,122,.35));
+  white-space:nowrap;
+}
+.pcf-badge-pill b{font-family:var(--font-display); font-size:12px; font-weight:700; font-style:italic; letter-spacing:.03em; line-height:1.15; color:var(--lv-accent, #FFE9A6);}
+.pcf-badge-pill span{font-size:10.5px; font-weight:800; line-height:1.15; color:#F1F6FF;}
+@container (max-width: 360px){
+  .pcf-badge-btn{width:88px; top:50px; right:8px;}
+  .pcf-badge-pill{padding:1px 6px; gap:3px;}
+  .pcf-badge-pill b{font-size:10.5px;}
+  .pcf-badge-pill span{font-size:9.5px;}
+}
+@container (max-width: 310px){
+  .pcf-badge-btn{width:80px; top:46px; right:7px;}
+  .pcf-badge-pill b{font-size:9.5px;}
+  .pcf-badge-pill span{font-size:8.5px;}
+}
+/* 카드 하단 — 슬림 '다음 레벨까지 XP' 진행 바 + 5대 기여도 칩 (각 20%) */
+.pcf-level{display:flex; flex-direction:column; gap:3px; min-width:0;}
+.pcf-level-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px; min-width:0;}
+.pcf-level-k{font-size:clamp(10px, 3.2cqw, 12.5px); font-weight:800; color:#DCE7F5; letter-spacing:.01em; white-space:nowrap;}
+.pcf-level-v{font-family:var(--font-display); font-size:clamp(11.5px, 3.6cqw, 14px); font-weight:700; letter-spacing:.04em; color:#B9C9E0; white-space:nowrap;}
+.pcf-level-v b{color:#fff; font-weight:700;}
+.pcf-level-row{display:flex; align-items:center; gap:7px; min-width:0;}
+.pcf-level-bar{position:relative; flex:1 1 auto; min-width:0; height:clamp(6px, 2.1cqw, 9px); border-radius:999px; background:rgba(255,255,255,.13); box-shadow:inset 0 1px 2px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.09); overflow:hidden;}
+.pcf-level-fill{position:absolute; left:0; top:0; bottom:0; border-radius:999px; background:var(--lv-fill, linear-gradient(90deg,#8a682e,#e7c27a 55%,#fff3d6)); box-shadow:0 0 10px var(--lv-glow, rgba(231,194,122,.55));}
+.pcf-level-fill::after{content:''; position:absolute; right:0; top:0; bottom:0; width:4px; background:#fff; opacity:.85; border-radius:999px; box-shadow:0 0 6px #fff;}
+.pcf-level-pct{font-family:var(--font-display); font-size:clamp(12px, 3.9cqw, 15px); font-weight:800; font-style:italic; letter-spacing:.03em; color:var(--lv-accent, #FFE9A6); min-width:34px; text-align:right; line-height:1;}
+.pcf-contrib{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:4px; min-width:0;}
+.pcf-contrib .pcf-cchip{display:flex; align-items:center; justify-content:center; gap:3px; min-width:0; height:clamp(19px, 5.9cqw, 24px); padding:0 2px; border-radius:7px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); font-size:clamp(8px, 2.65cqw, 10px); font-weight:700; color:#C9D6E8; white-space:nowrap; overflow:hidden;}
+.pcf-contrib .pcf-cchip i{width:5px; height:5px; border-radius:50%; background:var(--c); box-shadow:0 0 5px var(--c); flex:0 0 5px;}
+.pcf-contrib .pcf-cchip b{font-family:var(--font-display); font-size:1.08em; font-weight:700; letter-spacing:.02em; color:#fff;}
+@container (max-width: 310px){
+  .pcf-contrib{gap:3px;}
+  .pcf-contrib .pcf-cchip i{display:none;}
+  .pcf-contrib .pcf-cchip{font-size:7.5px; gap:2px; padding:0 1px;}
+  .pcf-bottom{gap:6px; padding:38px 9px 9px;}
+}
+/* 노찐(jrim) 카드 영상만 미세 비율 보정 — 대두감 완화 (원본 파일은 그대로, 배경색 동일) */
+.pcf-media-jrim{background:#090e18 !important;}
+.pcf-media-jrim video, .pcf-media-jrim img{transform:scale(.86); transform-origin:center 72%; background:#090e18 !important;}
+
+/* ── 레벨 구성도 & XP 기여도 모달 ───────────────────────────────────────── */
+.modal-card.level-card{
+  max-width:600px; padding:22px 22px 16px; overflow:hidden;
+  background:linear-gradient(180deg, rgba(17,26,45,.985), rgba(8,13,24,.995));
+  border:1px solid rgba(150,185,235,.26);
+  box-shadow:0 30px 80px rgba(0,0,0,.68), 0 0 60px rgba(70,120,200,.14), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.modal-card.level-card::before{height:2px; width:44%; background:linear-gradient(90deg,#8fc4ff,rgba(143,196,255,0));}
+.lvl-head{display:flex; align-items:center; gap:14px; position:relative; z-index:2; padding-right:34px;}
+.lvl-badge{flex:0 0 112px; width:112px;}
+.lvl-badge svg{width:100%; height:auto; display:block; filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));}
+.lvl-kicker{font-family:var(--font-display); font-size:11px; font-weight:700; letter-spacing:.22em; color:#8fc4ff;}
+.lvl-title{margin:4px 0 0; font-size:clamp(19px, 4.6vw, 24px); font-weight:800; letter-spacing:-.01em; line-height:1.2; color:#F4F8FF;}
+.lvl-sub{margin:6px 0 0; font-size:12.5px; font-weight:600; color:#9FB2CD; line-height:1.5;}
+.lvl-sub b{color:#F0D194; font-weight:800;}
+.lvl-xp{margin-top:12px; padding:10px 13px 12px; border-radius:14px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1);}
+.lvl-xp-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+.lvl-xp-label{font-size:12.5px; font-weight:700; color:#C9D8EC;}
+.lvl-xp-val{font-family:var(--font-display); font-size:15px; font-weight:700; letter-spacing:.05em; color:#A9BCD8; white-space:nowrap;}
+.lvl-xp-val b{color:#fff; font-weight:800;}
+.lvl-xp-row{display:flex; align-items:center; gap:10px; margin-top:8px;}
+.lvl-bar{position:relative; flex:1; height:12px; border-radius:999px; background:rgba(255,255,255,.1); box-shadow:inset 0 1px 3px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.08); overflow:hidden;}
+.lvl-fill{position:absolute; left:0; top:0; bottom:0; border-radius:999px;}
+.lvl-fill::after{content:''; position:absolute; right:0; top:0; bottom:0; width:5px; background:#fff; opacity:.85; border-radius:999px; box-shadow:0 0 8px #fff;}
+.lvl-pct{font-family:var(--font-display); font-size:24px; font-weight:800; font-style:italic; letter-spacing:.03em; min-width:54px; text-align:right; line-height:1;}
+.lvl-sec{display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-top:14px;}
+.lvl-sec-h{font-size:14px; font-weight:800; color:#E8F0FB; letter-spacing:.01em;}
+.lvl-sec-h::before{content:''; display:inline-block; width:4px; height:13px; border-radius:2px; background:#8fc4ff; margin-right:7px; vertical-align:-1px;}
+.lvl-sec-s{font-family:var(--font-display); font-size:11.5px; font-weight:700; letter-spacing:.14em; color:#7B93B6; white-space:nowrap;}
+.lvl-track{display:grid; grid-template-columns:repeat(25, minmax(0,1fr)); gap:3px; margin-top:8px;}
+.lvl-cell{height:22px; border-radius:5px; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:9.5px; font-weight:700; letter-spacing:.01em; position:relative; min-width:0;}
+.lvl-cell.light{color:#1A2230;}
+.lvl-cell.dark{color:#F6ECD2;}
+.lvl-cell.now{z-index:2; box-shadow:0 0 0 2px #fff, 0 0 12px rgba(255,255,255,.6); transform:scale(1.14); border-radius:6px; font-weight:800;}
+.lvl-tiers{display:grid; grid-template-columns:1fr 1fr; gap:6px 9px; margin-top:9px;}
+.lvl-tier{display:flex; align-items:center; gap:7px; padding:6px 8px; border-radius:9px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.08); min-width:0;}
+.lvl-tier.is-cur{border-color:rgba(245,183,59,.62); background:rgba(245,183,59,.1);}
+.lvl-sw{width:11px; height:11px; border-radius:3px; flex:0 0 11px; box-shadow:0 0 7px var(--swg);}
+.lvl-tier-nm{font-size:12px; font-weight:800; color:#E9F0FB; white-space:nowrap;}
+.lvl-tier-en{font-family:var(--font-display); font-size:9px; font-weight:700; letter-spacing:.1em; color:#7D92B0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+.lvl-tier-rng{margin-left:auto; font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.04em; color:#BFD1E8; white-space:nowrap;}
+.lvl-next{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px; padding:8px 12px; border-radius:10px; background:linear-gradient(90deg, rgba(231,194,122,.14), rgba(200,130,255,.14)); border:1px solid rgba(231,194,122,.32); font-size:12px; font-weight:600; color:#CDD9EA;}
+.lvl-next b{color:#fff; font-weight:800;}
+.lvl-nx-arrow{color:#8EA2BD;}
+.lvl-nx-r b{color:#FFB4EA;}
+.lvl-nx-step{font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.06em; color:#F0D194; background:rgba(0,0,0,.28); border:1px solid rgba(240,209,148,.35); border-radius:999px; padding:4px 9px; white-space:nowrap;}
+.lvl-contrib{display:flex; flex-direction:column; gap:4px; margin-top:8px;}
+.lvl-ct{display:grid; grid-template-columns:14px 56px minmax(0,1fr) 84px 34px; align-items:center; gap:8px; height:28px;}
+.lvl-ct-dot{width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 7px var(--c); margin-left:3px;}
+.lvl-ct-nm{font-size:12.5px; font-weight:800; color:#E6EFFC; white-space:nowrap;}
+.lvl-ct-desc{font-size:11.5px; font-weight:500; color:#8397B3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.lvl-ct-bar{height:6px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; box-shadow:inset 0 1px 2px rgba(0,0,0,.55);}
+.lvl-ct-bar i{display:block; width:20%; height:100%; border-radius:999px; background:var(--c); box-shadow:0 0 8px var(--c);}
+.lvl-ct-pct{font-family:var(--font-display); font-size:15px; font-weight:800; letter-spacing:.02em; color:var(--c); text-align:right;}
+.lvl-foot{margin-top:12px; padding-top:10px; border-top:1px dashed rgba(150,185,235,.22); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;}
+.lvl-foot-1{font-size:11.5px; font-weight:600; color:#8EA2BD;}
+.lvl-foot-2{font-family:var(--font-display); font-size:12px; font-weight:700; letter-spacing:.08em; color:#CFE0F7; background:rgba(92,200,255,.08); border:1px solid rgba(92,200,255,.22); border-radius:8px; padding:5px 9px; white-space:nowrap;}
+.lvl-foot-2 sup{font-size:9px;}
+@media (max-width:560px){
+  .modal-card.level-card{padding:18px 14px 14px;}
+  .lvl-head{gap:10px;}
+  .lvl-badge{flex:0 0 86px; width:86px;}
+  .lvl-track{grid-template-columns:repeat(10, minmax(0,1fr)); gap:2px;}
+  .lvl-cell{height:20px; font-size:9px;}
+  .lvl-tiers{grid-template-columns:1fr;}
+  .lvl-ct{grid-template-columns:12px 46px minmax(0,1fr) 32px; height:26px;}
+  .lvl-ct-bar{display:none;}
+  .lvl-ct-desc{font-size:11px;}
+  .lvl-pct{font-size:20px; min-width:44px;}
+}
+
+/* ── 모바일 가로(≤560px 높이) 레이스리플레이 — 컴팩트 & 하단 컨트롤 온전히 노출 ── */
+@media (max-width:1023px) and (orientation:landscape) and (max-height:560px){
+  body.is-replay-tab .cat-filter.flyby-cat{margin:0 0 4px; display:flex; align-items:center; gap:6px; overflow:hidden;}
+  body.is-replay-tab .flyby-cat .cat-bar{flex-wrap:nowrap; gap:4px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; flex:1 1 auto; min-width:0;}
+  body.is-replay-tab .flyby-cat .cat-bar::-webkit-scrollbar{display:none;}
+  body.is-replay-tab .flyby-cat .cat-chip{min-height:26px; padding:2px 9px; font-size:11.5px; flex:none;}
+  body.is-replay-tab .flyby-cat .cat-note{display:none;}
+  body.is-replay-tab .map-card{padding:6px 8px 5px;}
+  body.is-replay-tab .map-card .board-head{padding:0 2px; line-height:1.1;}
+  body.is-replay-tab .board-title-en{font-size:14px;}
+  body.is-replay-tab .board-title-kr{font-size:10.5px;}
+  body.is-replay-tab .map-card .pill-sample{display:none;}
+  body.is-replay-tab .map-wrap{margin-top:3px; border-radius:10px;}
+  body.is-replay-tab .replay-canvas{height:clamp(140px, calc(100dvh - 166px), 300px);}
+  body.is-replay-tab .map-badges{top:4px; left:5px; gap:3px;}
+  body.is-replay-tab .map-meta{font-size:10.5px; padding:2px 6px; letter-spacing:.03em;}
+  body.is-replay-tab .map-lap{font-size:10.5px; padding:2px 6px;}
+  body.is-replay-tab .focus-chip{font-size:10.5px; padding:2px 7px 2px 7px;}
+  body.is-replay-tab .focus-chip .fc-ico{font-size:10px;}
+  body.is-replay-tab .view-toggle{top:4px; right:4px; padding:2px; gap:1px;}
+  body.is-replay-tab .view-btn{min-height:22px; padding:0 6px; font-size:10px;}
+  body.is-replay-tab .zoom-toggle{top:29px; right:4px; padding:2px; gap:1px;}
+  body.is-replay-tab .zoom-btn{width:22px; height:22px; font-size:13px;}
+  body.is-replay-tab .director-toggle{top:55px; right:4px; min-height:22px; padding:0 6px; font-size:10px; gap:3px;}
+  body.is-replay-tab .director-toggle .dt-ico{font-size:10px;}
+  body.is-replay-tab .replay-controls{margin-top:4px; padding:0 2px;}
+  body.is-replay-tab .control-top{gap:6px; grid-template-columns:auto auto auto minmax(0,1fr); grid-template-areas:"clock play mute speed";}
+  body.is-replay-tab .clock-box{gap:0;}
+  body.is-replay-tab .clock-label{font-size:9.5px;}
+  body.is-replay-tab .clock-value{gap:4px;}
+  body.is-replay-tab .clock-value b{font-size:22px;}
+  body.is-replay-tab .clock-value small{font-size:11px;}
+  body.is-replay-tab .play-btn{min-height:28px; min-width:68px; padding:0 10px; font-size:12px; gap:3px;}
+  body.is-replay-tab .play-btn .ico{width:14px; height:14px;}
+  body.is-replay-tab .mute-btn{width:28px; height:28px; min-height:28px; font-size:13px;}
+  body.is-replay-tab .speed-group{gap:3px; max-width:176px;}
+  body.is-replay-tab .speed-btn{min-height:26px; font-size:11px; padding:0 2px; border-radius:8px;}
+  body.is-replay-tab .replay-controls .timeline-wrap{margin-top:0;}
+  body.is-replay-tab .replay-controls .timeline{height:20px;}
+  body.is-replay-tab .replay-controls .timeline-ends{margin-top:-10px; font-size:9.5px;}
+  body.is-replay-tab .map-legend{margin-top:4px; flex-wrap:nowrap; overflow-x:auto; gap:3px; scrollbar-width:none; padding-bottom:1px;}
+  body.is-replay-tab .map-legend::-webkit-scrollbar{display:none;}
+  body.is-replay-tab .legend-item{padding:1px 5px 1px 4px; font-size:10px; gap:3px; flex:none;}
+  body.is-replay-tab .legend-dot{width:6px; height:6px;}
+  body.is-replay-tab .legend-line{width:10px; height:2px;}
+  body.is-replay-tab .map-hint{display:none;}
+  body.is-replay-tab .broadcast-chip{top:auto; bottom:6px; max-width:calc(100% - 16px); font-size:11.5px; padding:5px 10px 5px 8px; gap:5px;}
+  body.is-replay-tab .slow-badge{right:5px; bottom:5px; font-size:10px; padding:2px 7px 2px 6px;}
+  body.is-replay-tab .slow-badge span{font-size:9.5px;}
+}
+
+/* ── v3.4 추가 UI — 시즌 누적 행 컴팩트 버튼 2개 (`카드` · `세부 기록 ▾` / `접기 ▴`) ── */
+.rider-toggle{
+  grid-template-columns:30px minmax(0,1fr) auto;
+  grid-template-areas:
+    "rank name animal"
+    "stats stats stats"
+    "actions actions actions";
+}
+.season-row.is-filtered .rider-toggle{grid-template-columns:auto minmax(0,1fr) auto;}
+.sr-actions{grid-area:actions; display:inline-flex; align-items:center; justify-content:flex-end; gap:5px; justify-self:end;}
+.sr-act{
+  appearance:none; -webkit-appearance:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:3px;
+  min-height:30px; padding:0 10px; border-radius:999px;
+  border:1px solid rgba(94,128,170,.5);
+  background:rgba(13,21,33,.72);
+  color:var(--ink-2);
+  font-family:var(--font-body); font-size:11.5px; font-weight:800; letter-spacing:-.01em;
+  line-height:1; white-space:nowrap; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+.sr-act-card{border-color:rgba(56,189,248,.6); color:var(--cyan-l); background:rgba(56,189,248,.1);}
+.sr-act-log{border-color:rgba(245,183,59,.6); color:var(--gold-l); background:rgba(245,183,59,.1);}
+.sr-act:active{transform:scale(.96);}
+.sr-act:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.sr-act-log[aria-expanded="true"]{background:linear-gradient(180deg, rgba(245,183,59,.32), rgba(245,183,59,.12)); border-color:rgba(245,183,59,.9); color:#FFE9A6; box-shadow:0 0 0 1px rgba(245,183,59,.25);}
+.sr-act-chev{font-size:10.5px; line-height:1; display:inline-block;}
+@media (min-width:780px){
+  .rider-toggle{
+    grid-template-columns:42px auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"rank name animal . stats actions";
+    column-gap:12px; row-gap:0; padding:13px 16px; min-height:62px;
+  }
+  .season-row.is-filtered .rider-toggle{
+    grid-template-columns:auto auto auto minmax(0,1fr) auto auto;
+  }
+  .sr-act{min-height:32px; padding:0 12px; font-size:12.5px;}
+  .sr-actions{gap:6px;}
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   v3.4 — PC 마우스(hover: hover) 호버 색상 반전 강화
+   클릭 가능한 요소는 어두운 톤 → 밝은 골드(#F5B73B) + 진한 글자(#0B1020)로 확실히 반전 (0.15s)
+   ═════════════════════════════════════════════════════════════════════════ */
+@media (hover: hover){
+  .tab, .cat-chip, .round-chip, .race-replay-btn, .share-open-btn, .animal-guide-toggle,
+  .view-btn, .zoom-btn, .director-toggle, .focus-chip, .play-btn, .mute-btn, .speed-btn,
+  .riders-all, .live-row, .racer-tap, .pod-tap, .sr-act, .rider-toggle, .modal-close,
+  .share-tab, .share-download, .share-native, .rp-toggle, .pcf-badge-btn .badge-svg, .pcf-badge-btn .pcf-badge-pill{
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease, filter .15s ease;
+  }
+  /* 탭 */
+  .tab:hover{background:linear-gradient(180deg, #FFE08F 0%, #F5B73B 62%, #E0A127 100%) !important; color:#0B1020 !important; border-color:#FFF0BE !important; box-shadow:0 5px 0 #8A5D0B, 0 10px 24px rgba(245,183,59,.42), inset 0 1px 0 rgba(255,255,255,.75) !important;}
+  .tab:hover .tab-ico{filter:none !important;}
+  .tab.is-active:hover{background:linear-gradient(180deg, #22344F 0%, #0B1020 100%) !important; color:#FFDC82 !important; border-color:#F5B73B !important; box-shadow:0 5px 0 #05080E, 0 10px 24px rgba(245,183,59,.3), inset 0 1px 0 rgba(255,220,130,.35) !important;}
+  .tab.is-active:hover .tab-txt{text-shadow:none !important;}
+  .tab.is-active:hover .tab-ico{filter:none !important;}
+  /* 그룹 필터 칩 · 회차 칩 */
+  .cat-chip:hover, .round-chip:not(.is-upcoming):hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127) !important; color:#0B1020 !important; border-color:#FFF0BE !important; box-shadow:0 4px 16px rgba(245,183,59,.36), inset 0 1px 0 rgba(255,255,255,.65) !important;}
+  .cat-chip.is-active:hover, .round-chip.is-active:hover{background:linear-gradient(180deg,#22344F,#0B1020) !important; color:#FFDC82 !important; border-color:#F5B73B !important; box-shadow:0 4px 16px rgba(245,183,59,.3), inset 0 1px 0 rgba(255,220,130,.3) !important;}
+  /* 3D 레이스리플레이 보기 · 결과 저장 · 동물 안내 · 전체 선택 */
+  .race-replay-btn:hover, .share-open-btn:hover, .animal-guide-toggle:hover, .riders-all:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127) !important; color:#0B1020 !important; border-color:#FFF0BE !important; box-shadow:0 4px 16px rgba(245,183,59,.36), inset 0 1px 0 rgba(255,255,255,.6) !important;}
+  .animal-guide-toggle:hover .animal-guide-title,
+  .animal-guide-toggle:hover .animal-guide-sub,
+  .animal-guide-toggle:hover .animal-guide-more-txt,
+  .animal-guide-toggle:hover .animal-guide-chev,
+  .animal-guide-toggle:hover .animal-guide-paw,
+  .riders-all:hover .riders-all-txt{color:#0B1020 !important;}
+  .riders-all:hover .riders-all-box{border-color:#0B1020 !important;}
+  /* 캔버스 컨트롤 */
+  .view-btn:hover, .zoom-btn:hover, .director-toggle:hover, .focus-chip:hover, .mute-btn:hover, .speed-btn:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127) !important; color:#0B1020 !important; border-color:#FFF0BE !important; box-shadow:0 3px 12px rgba(245,183,59,.36) !important;}
+  .view-btn.is-active:hover, .speed-btn.is-active:hover{background:linear-gradient(180deg,#22344F,#0B1020) !important; color:#FFDC82 !important; border-color:#F5B73B !important;}
+  .focus-chip:hover .fc-x{color:#0B1020 !important;}
+  .director-toggle:hover .dt-ico{filter:none;}
+  /* 재생 버튼(이미 골드) → 어두운 반전 */
+  .play-btn:hover{background:linear-gradient(180deg,#22344F,#0B1020) !important; color:#FFDC82 !important; box-shadow:0 0 0 2px #F5B73B, 0 6px 20px rgba(245,183,59,.32) !important;}
+  .play-btn.is-playing:hover{color:#7DD3FC !important; box-shadow:0 0 0 2px #38BDF8, 0 6px 20px rgba(56,189,248,.3) !important;}
+  /* 실시간 순위 행 */
+  .live-row:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 70%,#E0A127) !important; border-color:#FFF0BE !important; box-shadow:0 4px 16px rgba(245,183,59,.34) !important;}
+  .live-row:hover .live-name, .live-row:hover .live-name .team, .live-row:hover .live-status, .live-row:hover .live-dist, .live-row:hover .live-wkg, .live-row:hover .live-hr, .live-row:hover .live-rank{color:#0B1020 !important;}
+  .live-row:hover .live-rank{background:rgba(11,16,32,.14) !important; border-color:rgba(11,16,32,.45) !important;}
+  .live-row:hover .live-dot{box-shadow:0 0 0 2px rgba(11,16,32,.35) !important;}
+  /* 참여자 선택 체크 */
+  .rp-toggle:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 70%,#E0A127) !important;}
+  .rp-toggle:hover .rp-name{color:#0B1020 !important;}
+  /* 이름·헬멧 버튼(선수 카드) — 회차별 기록 단독 */
+  .racer-tap:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 70%,#E0A127) !important; color:#0B1020 !important;}
+  .racer-tap:hover .racer-name-line, .racer-tap:hover .sr-name-line, .racer-tap:hover .sr-allrank, .racer-tap:hover .team{color:#0B1020 !important;}
+  .racer-tap:hover .title-badge{background:rgba(11,16,32,.92) !important; color:#FFE9A6 !important; border-color:#0B1020 !important;}
+  .pod-tap:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 70%,#E0A127) !important; color:#0B1020 !important;}
+  .pod-tap:hover .pod-name{color:#0B1020 !important;}
+  /* 시즌 누적 행 — 행 전체 골드 반전 + 내부 글자 진하게, 내부 버튼은 어두운 반전 */
+  .rider-toggle:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 70%,#E0A127) !important;}
+  .rider-toggle:hover .sr-name, .rider-toggle:hover .sr-name-line, .rider-toggle:hover .sr-name-txt,
+  .rider-toggle:hover .sr-rank b, .rider-toggle:hover .sr-rank small, .rider-toggle:hover .sr-rank-cat,
+  .rider-toggle:hover .sr-stat b, .rider-toggle:hover .sr-stat i, .rider-toggle:hover .sr-k,
+  .rider-toggle:hover .sr-animal, .rider-toggle:hover .sr-animal-txt{color:#0B1020 !important;}
+  .rider-toggle:hover .sr-allrank{border-color:rgba(11,16,32,.45) !important; background:rgba(11,16,32,.1) !important;}
+  .rider-toggle:hover .sr-animal{border-color:rgba(11,16,32,.45) !important; background:rgba(11,16,32,.1) !important;}
+  .rider-toggle:hover .title-badge{background:rgba(11,16,32,.92) !important; color:#FFE9A6 !important; border-color:#0B1020 !important;}
+  .rider-toggle:hover .sr-act{background:rgba(11,16,32,.9) !important; color:#FFE9A6 !important; border-color:rgba(11,16,32,.9) !important; box-shadow:none !important;}
+  .rider-toggle:hover .sr-act:hover{background:#0B1020 !important; color:#FFFFFF !important; box-shadow:0 0 0 2px #FFF7D6 !important;}
+  .rider-toggle:hover .racer-tap:hover{background:rgba(11,16,32,.94) !important; color:#FFE9A6 !important;}
+  .rider-toggle:hover .racer-tap:hover .sr-name-line{color:#FFE9A6 !important;}
+  .rider-toggle:hover .racer-tap:hover .title-badge{color:#FFE9A6 !important; border-color:#FFE9A6 !important; background:rgba(11,16,32,.6) !important;}
+  /* 메탈 레벨 배지 버튼 */
+  .pcf-badge-btn:hover .badge-svg{transform:scale(1.05); filter:drop-shadow(0 0 12px rgba(245,183,59,.95)) drop-shadow(0 6px 10px rgba(0,0,0,.6)) brightness(1.12);}
+  .pcf-badge-btn:hover .pcf-badge-pill{background:#F5B73B !important; border-color:#FFF0BE !important; box-shadow:0 0 12px rgba(245,183,59,.6) !important;}
+  .pcf-badge-btn:hover .pcf-badge-pill b, .pcf-badge-btn:hover .pcf-badge-pill span{color:#0B1020 !important;}
+  /* 모달 */
+  .modal-close:hover, .pc-fullbleed .modal-close:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127) !important; color:#0B1020 !important; border-color:#FFF0BE !important; box-shadow:0 3px 12px rgba(245,183,59,.4) !important;}
+  .share-tab:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127) !important; color:#0B1020 !important; border-color:#FFF0BE !important;}
+  .share-tab:hover .share-tab-name, .share-tab:hover .share-tab-dim{color:#0B1020 !important;}
+  .share-tab.is-active:hover{background:linear-gradient(180deg,#22344F,#0B1020) !important; color:#FFDC82 !important; border-color:#F5B73B !important;}
+  .share-tab.is-active:hover .share-tab-name, .share-tab.is-active:hover .share-tab-dim{color:#FFDC82 !important;}
+  .share-download:hover{background:linear-gradient(180deg,#22344F,#0B1020) !important; color:#FFDC82 !important; box-shadow:0 0 0 2px #F5B73B, 0 6px 20px rgba(245,183,59,.3) !important;}
+  .share-native:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127) !important; color:#0B1020 !important; border-color:#FFF0BE !important;}
+  /* 가로 전체화면 버튼(세로 휴대폰) */
+  .rotate-tip:hover{filter:brightness(1.08); transform:translateY(-2px);}
+}
+
 </style>
 </head>
 <body>
@@ -3801,7 +4108,7 @@ body.modal-open{overflow:hidden;}
 
       <div class="cat-filter" role="group" aria-label="회차별 기록 카테고리 필터">
         <div class="cat-bar" id="recordCatBar"></div>
-        <p class="cat-note">오픈 30대 이하 · 마스터 40대 · 그랜드마스터 50대 이상 · 우먼스 여성</p>
+        <p class="cat-note">2027년 기준 연나이 · 오픈 39세 이하(88년생~) · 마스터 40~49세(78~87년생) · 그랜드마스터 50세 이상(77년생~) · 우먼스 여성</p>
       </div>
 
       <div class="kpi-head">
@@ -4004,7 +4311,7 @@ body.modal-open{overflow:hidden;}
     <section id="panel-season" class="tab-panel" role="tabpanel" aria-labelledby="tab-season" hidden>
       <div class="cat-filter" role="group" aria-label="겨울 시즌 누적 카테고리 필터">
         <div class="cat-bar" id="seasonCatBar"></div>
-        <p class="cat-note">오픈 30대 이하 · 마스터 40대 · 그랜드마스터 50대 이상 · 우먼스 여성</p>
+        <p class="cat-note">2027년 기준 연나이 · 오픈 39세 이하(88년생~) · 마스터 40~49세(78~87년생) · 그랜드마스터 50세 이상(77년생~) · 우먼스 여성</p>
         <p class="board-filter-note" id="seasonFilterNote" hidden></p>
       </div>
 
@@ -4022,7 +4329,7 @@ body.modal-open{overflow:hidden;}
         <p id="seasonMeta" class="season-meta"></p>
       </div>
 
-      <p class="season-hint">※ 회원 이름·헬멧을 누르면 개인 선수 카드가 열리고, 줄의 다른 곳을 누르면 세부 기록이 펼쳐집니다.</p>
+      <p class="season-hint">※ 회원 이름·헬멧 또는 <b>카드</b> 버튼 → 개인 선수 카드 · <b>세부 기록</b> 버튼(또는 줄의 다른 곳) → 세부 기록 펼치기</p>
       <div id="seasonRiders" class="season-list" role="list" aria-label="회원별 겨울 시즌 누적 기록"></div>
       <p id="seasonScale" class="season-scale"></p>
       <p class="season-note">※ 실제 회차가 쌓이면 회원별 누적 기록과 그날 만난 훈련 동물이 자동으로 채워집니다.</p>
@@ -4072,6 +4379,22 @@ body.modal-open{overflow:hidden;}
   </div>
 </div>
 
+<!-- v3.4 — 메탈 레벨 배지 그라인 필터(전역) + 레벨 구성도 & XP 기여도 모달 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="rcsGrain" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.85" numOctaves="2" seed="7" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 0 1" result="g"/>
+    <feComponentTransfer in="g"><feFuncR type="linear" slope="2.1" intercept="-0.55"/><feFuncG type="linear" slope="2.1" intercept="-0.55"/><feFuncB type="linear" slope="2.1" intercept="-0.55"/></feComponentTransfer>
+  </filter>
+</defs></svg>
+
+<div class="modal-backdrop" id="levelModal" hidden>
+  <div class="modal-card level-card" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
+    <button type="button" class="modal-close" data-close-modal aria-label="레벨 구성도 닫기">✕</button>
+    <div id="levelCardBody"></div>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -4105,11 +4428,12 @@ body.modal-open{overflow:hidden;}
 
   /* 성별·연령대 카테고리 — 순위는 전체 순위를 그대로 두고, 고른 카테고리 안에서도 따로 보여 줍니다.
      · 라이더마다 category 값 하나를 붙입니다 (RACE_DATA.results[].category, SEASON_DATA.riders[].category). */
+  /* v3.4 — 2027년 기준 연나이. 77년생(50세)부터 그랜드마스터 · 78~87년생(40~49세) 마스터 · 88년생~(39세 이하) 오픈 */
   const CATEGORIES = [
     { id: 'all',         label: '전체',         desc: '전체 순위' },
-    { id: 'open',        label: '오픈',         desc: '30대 이하' },
-    { id: 'master',      label: '마스터',       desc: '40대' },
-    { id: 'grandmaster', label: '그랜드마스터', desc: '50대 이상' },
+    { id: 'open',        label: '오픈',         desc: '39세 이하 (88년생~)' },
+    { id: 'master',      label: '마스터',       desc: '40~49세 (78~87년생)' },
+    { id: 'grandmaster', label: '그랜드마스터', desc: '50세 이상 (77년생~)' },
     { id: 'womens',      label: '우먼스',       desc: '여성' }
   ];
   const catState = { records: 'all', season: 'all', flyby: 'all' };
@@ -4205,6 +4529,372 @@ body.modal-open{overflow:hidden;}
     }
     return null;
   }
+
+  /* ════════════════════════════════════════════════════════════════════
+     v3.4 — 사각 명함형 메탈 레벨 배지 (Lv.1 ~ Lv.50 · 6단계)
+     · 시안(work/rcs/badge_mockup_20261230)을 활성 구간 Lv.1~50으로 맞춰
+       순수 인라인 SVG로 그린다. 외부 라이브러리 0.
+     · 배지 클릭 → `레벨 구성도 & XP 기여도` 모달
+     ════════════════════════════════════════════════════════════════════ */
+  const LEVEL_TIERS = [
+    {
+      key: 'bronze', idx: 1, min: 1, max: 5, range: 'Lv.1 – 5', en: 'BRONZE', kr: '브론즈', note: '구리빛 브러시드 메탈',
+      rim: [[0, '#f8d2ac'], [.25, '#c6824c'], [.55, '#7a4523'], [.8, '#b06b3c'], [1, '#3a2010']],
+      plate: [[0, '#7a4726'], [.13, '#bd7d4c'], [.29, '#6e3f21'], [.45, '#a8683a'], [.6, '#5e3419'], [.77, '#90562f'], [.92, '#6b3d1f'], [1, '#4c2b13']],
+      ink: [[0, '#fff3e2'], [.5, '#f6cfa8'], [1, '#c08a5c']], inkDark: false, accent: '#ffe2c4',
+      glow: 'rgba(198,124,72,.40)', sw: 'linear-gradient(135deg,#e0a273,#8a5530)', swg: 'rgba(198,124,72,.5)',
+      fill: 'linear-gradient(90deg,#8a5a30 0%,#c98a58 55%,#ffe1c2 100%)',
+      shimmer: .18, grain: .62, gloss: .14, streak: .09, guil: false, guilOp: .2,
+      chip: [[0, '#ffe1c2'], [.45, '#c98a58'], [1, '#7a4827']], stars: 0, crown: 0, gem: false, wing: false
+    },
+    {
+      key: 'silver', idx: 2, min: 6, max: 12, range: 'Lv.6 – 12', en: 'SILVER', kr: '실버', note: '은빛 스테인리스 크롬',
+      rim: [[0, '#ffffff'], [.22, '#dbe3ec'], [.5, '#8f9cab'], [.74, '#e6ecf2'], [1, '#4b5561']],
+      plate: [[0, '#f8fbfe'], [.14, '#b9c4d0'], [.3, '#ffffff'], [.46, '#94a1b0'], [.62, '#e9eff5'], [.78, '#a3b0be'], [.92, '#d5dee7'], [1, '#7d8a97']],
+      ink: [[0, '#101b27'], [.5, '#2f4256'], [1, '#5c7187']], inkDark: true, accent: '#e3edf7',
+      glow: 'rgba(170,196,224,.38)', sw: 'linear-gradient(135deg,#f2f6fa,#8e9aa7)', swg: 'rgba(180,200,225,.5)',
+      fill: 'linear-gradient(90deg,#6f7c8b 0%,#c3ceda 55%,#ffffff 100%)',
+      shimmer: .46, grain: .55, gloss: .3, streak: .2, guil: true, guilOp: .26,
+      chip: [[0, '#ffffff'], [.45, '#c3ceda'], [1, '#7f8c9a']], stars: 0, crown: 0, gem: false, wing: false
+    },
+    {
+      key: 'gold', idx: 3, min: 13, max: 20, range: 'Lv.13 – 20', en: 'GOLD', kr: '골드', note: '금빛 광택 · 올겨울 개근 목표',
+      rim: [[0, '#fff8d6'], [.22, '#ffd24d'], [.5, '#b97a10'], [.76, '#ffe07a'], [1, '#5e3c04']],
+      plate: [[0, '#8a5a08'], [.12, '#e0aa26'], [.26, '#fff0a8'], [.4, '#c48c18'], [.54, '#7e5208'], [.68, '#f2c84a'], [.82, '#d9a122'], [.94, '#a87410'], [1, '#6b4606']],
+      ink: [[0, '#1a0e00'], [.55, '#452a04'], [1, '#6e4508']], inkDark: true, accent: '#ffe9a6',
+      glow: 'rgba(255,196,64,.44)', sw: 'linear-gradient(135deg,#ffe98c,#c08414)', swg: 'rgba(255,196,64,.55)',
+      fill: 'linear-gradient(90deg,#a2680c 0%,#ffd24d 55%,#fff3b0 100%)',
+      shimmer: .54, grain: .34, gloss: .32, streak: .22, guil: true, guilOp: .34,
+      chip: [[0, '#fff6c9'], [.45, '#d9a62b'], [1, '#8a5a08']], stars: 1, crown: 1, gem: false, wing: false
+    },
+    {
+      key: 'platinum', idx: 4, min: 21, max: 30, range: 'Lv.21 – 30', en: 'PLATINUM', kr: '플래티넘', note: '백금·아이스블루 크롬',
+      rim: [[0, '#ffffff'], [.22, '#cfeaff'], [.5, '#5f9cd8'], [.76, '#e2f6ff'], [1, '#2f5c92']],
+      plate: [[0, '#ffffff'], [.13, '#a9d3f5'], [.28, '#f6fcff'], [.44, '#6fa6dc'], [.6, '#e2f4ff'], [.76, '#8dbbe8'], [.9, '#d4ecff'], [1, '#4d80b8']],
+      ink: [[0, '#06203a'], [.55, '#0f3b60'], [1, '#2a6696']], inkDark: true, accent: '#aee2ff',
+      glow: 'rgba(110,190,255,.46)', sw: 'linear-gradient(135deg,#eaf7ff,#6fa9e2)', swg: 'rgba(110,190,255,.55)',
+      fill: 'linear-gradient(90deg,#3f7cb8 0%,#8fd0ff 55%,#f0fbff 100%)',
+      shimmer: .56, grain: .32, gloss: .4, streak: .22, guil: true, guilOp: .28,
+      chip: [[0, '#ffffff'], [.45, '#a9d3f5'], [1, '#4f84bd']], stars: 2, crown: 0, gem: false, wing: true,
+      wingA: [[0, '#ffffff'], [.4, '#bfe4ff'], [.75, '#5b9ee0'], [1, '#24548c']],
+      wingB: [[0, '#ffffff'], [.45, '#e3f4ff'], [.8, '#8dc3f2'], [1, '#3f75b0']]
+    },
+    {
+      key: 'titanium', idx: 5, min: 31, max: 42, range: 'Lv.31 – 42', en: 'BLACK TITANIUM', kr: '블랙 티타늄', note: '옵시디언 + 샴페인 골드 림',
+      rim: [[0, '#fff2d4'], [.22, '#e9c580'], [.5, '#8f6a2c'], [.78, '#f4d79a'], [1, '#4e3712']],
+      plate: [[0, '#2b313a'], [.13, '#0c0f13'], [.27, '#181c22'], [.42, '#050608'], [.55, '#171b21'], [.68, '#030405'], [.82, '#1e232a'], [.93, '#0a0c10'], [1, '#040506']],
+      ink: [[0, '#fff8e6'], [.5, '#f2d59c'], [1, '#c79d58']], inkDark: false, accent: '#f0d194',
+      glow: 'rgba(231,194,122,.38)', sw: 'linear-gradient(135deg,#3a4049,#12151a)', swg: 'rgba(231,194,122,.45)',
+      fill: 'linear-gradient(90deg,#8a682e 0%,#e7c27a 55%,#fff3d6 100%)',
+      shimmer: .2, grain: .4, gloss: .16, streak: .11, guil: false, guilOp: .2,
+      chip: [[0, '#fff3d4'], [.45, '#d9b673'], [1, '#7f5d28']], stars: 0, crown: 0, gem: true, wing: false, goldHair: true
+    },
+    {
+      key: 'prism', idx: 6, min: 43, max: 50, range: 'Lv.43 – 50 MAX', en: 'PRISM', kr: '레인보우 프리즘', note: '홀로그램 메탈릭 · MAX',
+      rim: [[0, '#ff8ad8'], [.18, '#ffd166'], [.38, '#7dffb2'], [.58, '#64d8ff'], [.78, '#a98bff'], [1, '#ff7ad0']],
+      plate: [[0, '#d9f1ff'], [.14, '#e3d2ff'], [.28, '#ffd6ec'], [.42, '#d0ffea'], [.56, '#fff0c2'], [.7, '#cfe6ff'], [.84, '#e6d4ff'], [1, '#ffd9ef']],
+      ink: [[0, '#160838'], [.55, '#38186e'], [1, '#6a2fa8']], inkDark: true, accent: '#ffb4ea',
+      glow: 'rgba(200,130,255,.46)', sw: 'linear-gradient(135deg,#ff8ad8,#64d8ff,#7dffb2)', swg: 'rgba(200,130,255,.55)',
+      fill: 'linear-gradient(90deg,#ff8ad8 0%,#64d8ff 50%,#7dffb2 100%)',
+      shimmer: .66, grain: .28, gloss: .42, streak: .24, guil: true, guilOp: .24,
+      chip: [[0, '#ffffff'], [.3, '#ffd6ec'], [.55, '#b6ffd9'], [.8, '#8fe8ff'], [1, '#cdb8ff']], stars: 3, crown: 2, gem: false, wing: false, holo: true
+    }
+  ];
+  function levelTierFor(level) {
+    const lv = Math.max(1, Math.min(50, Number(level) || 1));
+    for (let i = 0; i < LEVEL_TIERS.length; i++) {
+      if (lv >= LEVEL_TIERS[i].min && lv <= LEVEL_TIERS[i].max) return LEVEL_TIERS[i];
+    }
+    return LEVEL_TIERS[LEVEL_TIERS.length - 1];
+  }
+  /* 비선형 성장 곡선 — 다음 레벨까지 필요한 XP = 100 × Lv^1.45 */
+  function xpNeedForLevel(level) { return Math.round(100 * Math.pow(Math.max(1, level), 1.45)); }
+  /* 예시 데이터 라이더 8명의 예시 레벨 (올겨울 시작~중반: 골드 ~ 브론즈) */
+  const RIDER_LEVEL_SAMPLE = {
+    '그분': { level: 20, cur: 5830 },
+    '순프린트': { level: 19, cur: 6120 },
+    '이피디': { level: 16, cur: 4090 },
+    '장군님': { level: 13, cur: 3260 },
+    '노찐': { level: 12, cur: 2880 },
+    '지니렉카': { level: 11, cur: 2420 },
+    '조라이더': { level: 9, cur: 1590 },
+    '토니정': { level: 4, cur: 430 }
+  };
+  const LEVEL_CONTRIB = [
+    { k: '참석', d: '출석한 경기', c: '#5cc8ff' },
+    { k: '결과', d: '순위·기록 성과', c: '#ffd166' },
+    { k: '완주', d: '완주 여부', c: '#63e6a5' },
+    { k: '연속', d: '연속 참석 스트릭', c: '#ff8f6b' },
+    { k: '보너스', d: 'PR·후기·Flyby 등', c: '#c59bff' }
+  ];
+  function riderLevelFor(memberOrName) {
+    let key = memberOrName;
+    if (memberOrName && typeof memberOrName === 'object') key = memberOrName.member || memberOrName.name || '';
+    key = String(key || '').trim();
+    const rec = RIDER_LEVEL_SAMPLE[key] || { level: 1, cur: 0 };
+    const level = Math.max(1, Math.min(50, rec.level));
+    const req = xpNeedForLevel(level);
+    const cur = Math.max(0, Math.min(req, rec.cur));
+    const rawPct = req > 0 ? (cur / req) * 100 : 100;
+    const tier = levelTierFor(level);
+    let nextTier = null;
+    for (let i = 0; i < LEVEL_TIERS.length; i++) {
+      if (LEVEL_TIERS[i].min > level) { nextTier = LEVEL_TIERS[i]; break; }
+    }
+    return {
+      level: level, cur: cur, req: req, pct: Math.round(rawPct), pctW: rawPct.toFixed(1),
+      tier: tier, nextTier: nextTier, toNextTier: nextTier ? (nextTier.min - level) : 0, maxed: level >= 50
+    };
+  }
+
+  let levelBadgeSeq = 0;
+  function levelStarPath(cx, cy, r, inner) {
+    inner = (inner == null) ? 0.44 : inner;
+    const pts = [];
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / 5;
+      const rr = (i % 2 === 0) ? r : r * inner;
+      pts.push((cx + Math.cos(a) * rr).toFixed(2) + ',' + (cy + Math.sin(a) * rr).toFixed(2));
+    }
+    return 'M' + pts.join(' L') + ' Z';
+  }
+  function levelCrownGroup(t, cx, cy, scale, P) {
+    const royal = t.crown === 2;
+    const body = 'M-78 10 L-86 -22 L-60 -3 L-42 -32 L-26 -6 L0 -44 L26 -6 L42 -32 L60 -3 L86 -22 L78 10 Z';
+    const band = '<rect x="-76" y="2" width="152" height="16" rx="5" fill="url(#' + P + '-crownBand)" stroke="rgba(0,0,0,.35)" stroke-width="1.4"/>';
+    const gems = royal
+      ? '<circle cx="-48" cy="10" r="5" fill="#ff7ad0" stroke="#fff" stroke-width="1.1"/>' +
+        '<circle cx="0" cy="10" r="6" fill="#64d8ff" stroke="#fff" stroke-width="1.1"/>' +
+        '<circle cx="48" cy="10" r="5" fill="#ffe066" stroke="#fff" stroke-width="1.1"/>' +
+        '<circle cx="-86" cy="-22" r="5" fill="#fff"/><circle cx="0" cy="-44" r="7" fill="#fff"/><circle cx="86" cy="-22" r="5" fill="#fff"/>'
+      : '<circle cx="-40" cy="10" r="4" fill="#5cc8ff" stroke="#fff" stroke-width=".8"/>' +
+        '<circle cx="0" cy="10" r="4.6" fill="#ff7a7a" stroke="#fff" stroke-width=".8"/>' +
+        '<circle cx="40" cy="10" r="4" fill="#5cc8ff" stroke="#fff" stroke-width=".8"/>' +
+        '<circle cx="-86" cy="-22" r="4.4" fill="#fff8d6"/><circle cx="0" cy="-44" r="6" fill="#fff8d6"/><circle cx="86" cy="-22" r="4.4" fill="#fff8d6"/>';
+    return '<g transform="translate(' + cx + ' ' + cy + ') scale(' + scale + ')">' +
+      '<path d="' + body + '" fill="url(#' + P + '-crown)" stroke="rgba(0,0,0,.3)" stroke-width="1.4" stroke-linejoin="round"/>' + band + gems + '</g>';
+  }
+  function levelGemGroup(cx, cy, scale) {
+    return '<g transform="translate(' + cx + ' ' + cy + ') scale(' + scale + ')">' +
+      '<polygon points="-11,-26 11,-26 15,-12 -15,-12" fill="#f2fbff"/>' +
+      '<polygon points="-11,-26 -15,-12 -27,-12" fill="#d7f1ff"/>' +
+      '<polygon points="11,-26 27,-12 15,-12" fill="#a7dbfa"/>' +
+      '<polygon points="-27,-12 -15,-12 0,32" fill="#7fc4ee"/>' +
+      '<polygon points="-15,-12 0,-12 0,32" fill="#c9ecff"/>' +
+      '<polygon points="0,-12 15,-12 0,32" fill="#5aa7dc"/>' +
+      '<polygon points="15,-12 27,-12 0,32" fill="#2f76ad"/>' +
+      '<path d="M-11 -26 L11 -26 L15 -12 L-15 -12 Z" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.1"/>' +
+      '<path d="M-15 -12 L0 32 L15 -12" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1"/>' +
+      '<path d="M-11 -26 L-15 -12 M11 -26 L15 -12 M0 -12 L0 32" stroke="rgba(255,255,255,.6)" stroke-width=".9"/>' +
+      '<path d="M-4 -42 L-2.4 -34.5 L5 -33 L-2.4 -31.5 L-4 -24 L-5.6 -31.5 L-13 -33 L-5.6 -34.5 Z" fill="#ffffff" opacity=".95"/>' +
+      '</g>';
+  }
+  function levelWingMini(t, cx, cy, P) {
+    const left = '<g>' +
+      '<path d="M-2 -2 C-14 -5 -30 -12 -44 -25 C-28 -20 -12 -15 -2 -9 Z" fill="url(#' + P + '-wingA)" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>' +
+      '<path d="M-2 2 C-12 0 -26 -4 -40 -13 C-26 -11 -12 -8 -2 -4 Z" fill="url(#' + P + '-wingA)" stroke="#fff" stroke-opacity=".4" stroke-width=".7"/>' +
+      '<path d="M-2 5 C-10 4 -20 2 -30 -4 C-20 -3 -10 -1 -2 0 Z" fill="url(#' + P + '-wingB)" stroke="#fff" stroke-opacity=".5" stroke-width=".7"/>' +
+      '</g>';
+    return '<g transform="translate(' + cx + ' ' + cy + ')">' + left + '<g transform="scale(-1 1)">' + left + '</g></g>';
+  }
+  function levelOrnamentSVG(t, P) {
+    const k = t.key;
+    let s = '';
+    if (k === 'bronze') {
+      s += '<path d="M286 22 L295 32 L286 42 L277 32 Z" fill="url(#' + P + '-rim)" stroke="rgba(0,0,0,.4)" stroke-width="1"/>';
+      s += '<path d="M286 27 L291 32 L286 37 L281 32 Z" fill="url(#' + P + '-plate)"/>';
+    } else if (k === 'silver') {
+      s += '<path d="M286 20 L289 29 L298 32 L289 35 L286 44 L283 35 L274 32 L283 29 Z" fill="url(#' + P + '-rim)" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>';
+      s += '<circle cx="286" cy="32" r="2.6" fill="#ffffff"/>';
+    } else if (k === 'gold') {
+      s += levelCrownGroup(t, 272, 33, 0.29, P);
+      s += '<path d="' + levelStarPath(231, 34, 10) + '" fill="rgba(0,0,0,.45)"/>';
+      s += '<path d="' + levelStarPath(231, 32.5, 10) + '" fill="url(#' + P + '-star)" stroke="rgba(0,0,0,.35)" stroke-width=".8"/>';
+      s += '<path d="' + levelStarPath(231, 32.5, 4.2) + '" fill="#fff" opacity=".5"/>';
+    } else if (k === 'platinum') {
+      s += levelWingMini(t, 262, 37, P);
+      [[250, 31], [271, 31]].forEach(function (pt) {
+        s += '<path d="' + levelStarPath(pt[0], pt[1] + 1.8, 10) + '" fill="rgba(0,0,0,.45)"/>';
+        s += '<path d="' + levelStarPath(pt[0], pt[1], 10) + '" fill="url(#' + P + '-star)" stroke="rgba(0,0,0,.3)" stroke-width=".8"/>';
+        s += '<path d="' + levelStarPath(pt[0], pt[1], 4.2) + '" fill="#fff" opacity=".55"/>';
+      });
+    } else if (k === 'titanium') {
+      s += levelGemGroup(279, 31, 0.62);
+    } else if (k === 'prism') {
+      s += levelCrownGroup(t, 276, 31, 0.34, P);
+      [205, 220, 235].forEach(function (x) {
+        s += '<path d="' + levelStarPath(x, 37 + 1.6, 7.8) + '" fill="rgba(0,0,0,.35)"/>';
+        s += '<path d="' + levelStarPath(x, 37, 7.8) + '" fill="url(#' + P + '-star)" stroke="rgba(0,0,0,.25)" stroke-width=".7"/>';
+      });
+    }
+    return s;
+  }
+  /* 사각 명함형 메탈 배지 한 장 — compact: 카드·모달용(브랜드/하단 미세문구 생략) */
+  function levelBadgeSVG(t, opts) {
+    opts = opts || {};
+    const compact = !!opts.compact;
+    const lvNum = (opts.lv != null) ? opts.lv : t.min;
+    const P = 'lvb' + (++levelBadgeSeq);
+    const k = t.key;
+    const defs = [];
+    function lin(name, stops, x1, y1, x2, y2) {
+      defs.push('<linearGradient id="' + P + '-' + name + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '">' +
+        stops.map(function (s) { return '<stop offset="' + s[0] + '" stop-color="' + s[1] + '"' + (s.length > 2 ? ' stop-opacity="' + s[2] + '"' : '') + '/>'; }).join('') +
+        '</linearGradient>');
+    }
+    lin('rim', t.rim, 0.05, 0.0, 0.95, 1);
+    lin('plate', t.plate, 0.0, 0.05, 1.0, 0.95);
+    lin('ink', t.ink, 0.15, 0, 0.85, 1);
+    lin('bevel', [[0, '#ffffff', .95], [.28, '#ffffff', .28], [.52, '#000000', 0], [.78, '#000000', .42], [1, '#000000', .82]], 0.08, 0, 0.92, 1);
+    lin('shimmer', [[0, '#ffffff', 0], [.27, '#ffffff', 0], [.38, '#ffffff', t.shimmer], [.44, '#ffffff', 0], [.55, '#ffffff', 0], [.64, '#ffffff', t.shimmer * 0.6], [.69, '#ffffff', 0], [1, '#ffffff', 0]], 0, 0, 1, 1);
+    lin('gloss', [[0, '#ffffff', t.gloss], [.42, '#ffffff', 0], [1, '#000000', 0]], 0.2, 0, 0.8, 1);
+    lin('chip', t.chip, 0.1, 0, 0.9, 1);
+    lin('streak', [[0, '#ffffff', 0], [.35, '#ffffff', t.streak == null ? .1 : t.streak], [.7, '#ffffff', 0], [1, '#ffffff', 0]], 0, 0, 1, 1);
+    defs.push('<clipPath id="' + P + '-clip"><rect x="8" y="8" width="304" height="184" rx="13"/></clipPath>');
+    const starStops = k === 'prism' ? [[0, '#ffffff'], [.3, '#ffe27a'], [.55, '#ff8ad8'], [.8, '#64d8ff'], [1, '#a98bff']]
+      : k === 'platinum' ? [[0, '#ffffff'], [.45, '#d6f1ff'], [1, '#5d9fdd']]
+      : [[0, '#fffbe0'], [.45, '#ffd44d'], [1, '#a2680c']];
+    lin('star', starStops, 0.1, 0, 0.9, 1);
+    if (t.wing) { lin('wingA', t.wingA, 0, 0.1, 1, 0.9); lin('wingB', t.wingB, 0, 0.1, 1, 0.9); }
+    if (t.crown) {
+      if (t.crown === 2) {
+        lin('crown', [[0, '#ffd7f2'], [.22, '#ffe98a'], [.45, '#b6ffd9'], [.67, '#8fe8ff'], [.86, '#cdb8ff'], [1, '#ff9ae0']], 0.1, 0, 0.9, 1);
+        lin('crownBand', [[0, '#fff2fb'], [.5, '#b9a5ff'], [1, '#5fd4ff']], 0.1, 0, 0.9, 1);
+      } else {
+        lin('crown', [[0, '#fff6c2'], [.35, '#ffd44d'], [.65, '#c1851a'], [1, '#6b4606']], 0.15, 0, 0.85, 1);
+        lin('crownBand', [[0, '#ffe27a'], [.5, '#d29a26'], [1, '#7c520a']], 0.1, 0, 0.9, 1);
+      }
+    }
+    if (t.goldHair) lin('hair', [[0, '#fff0cf'], [.5, '#e9c580'], [1, '#8a682e']], 0.1, 0, 0.9, 1);
+    if (t.holo) {
+      lin('holo', [[0, '#ff8ad8', .0], [.22, '#ffd166', .34], [.4, '#7dffb2', .34], [.58, '#64d8ff', .4], [.76, '#b08bff', .36], [1, '#ff8ad8', .1]], 0, 0, 1, 1);
+      defs.push('<pattern id="' + P + '-stripes" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(114)"><rect x="0" y="0" width="5" height="16" fill="#ffffff" fill-opacity=".22"/><rect x="8" y="0" width="1.6" height="16" fill="#ffffff" fill-opacity=".22"/></pattern>');
+    }
+    if (t.guil) {
+      const gcol = k === 'gold' ? '#fff3b0' : '#ffffff';
+      defs.push('<pattern id="' + P + '-guil" width="5.2" height="5.2" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><line x1="0" y1="0" x2="0" y2="5.2" stroke="' + gcol + '" stroke-opacity="' + t.guilOp + '" stroke-width="1"/></pattern>');
+    }
+    let s = '<svg class="badge-svg" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>' + defs.join('') + '</defs>';
+    s += '<rect x="2" y="5" width="316" height="196" rx="20" fill="#000" opacity=".55"/>';
+    s += '<rect x="1" y="1" width="318" height="198" rx="19" fill="url(#' + P + '-rim)"/>';
+    s += '<rect x="4.5" y="4.5" width="311" height="191" rx="16" fill="none" stroke="url(#' + P + '-bevel)" stroke-width="1.2" opacity=".7"/>';
+    s += '<rect x="8" y="8" width="304" height="184" rx="13" fill="url(#' + P + '-plate)"/>';
+    const CP = 'clip-path="url(#' + P + '-clip)"';
+    s += '<rect x="8" y="8" width="304" height="184" ' + CP + ' filter="url(#rcsGrain)" opacity="' + t.grain + '" style="mix-blend-mode:overlay"/>';
+    s += '<rect x="8" y="8" width="304" height="184" ' + CP + ' fill="url(#' + P + '-gloss)" style="mix-blend-mode:soft-light"/>';
+    if (t.guil) s += '<rect x="8" y="8" width="304" height="184" ' + CP + ' fill="url(#' + P + '-guil)" opacity=".8"/>';
+    if (t.holo) {
+      s += '<rect x="8" y="8" width="304" height="184" ' + CP + ' fill="url(#' + P + '-holo)" style="mix-blend-mode:overlay"/>';
+      s += '<rect x="8" y="8" width="304" height="184" ' + CP + ' fill="url(#' + P + '-stripes)" style="mix-blend-mode:soft-light"/>';
+    }
+    s += '<rect x="8" y="8" width="304" height="184" ' + CP + ' fill="url(#' + P + '-shimmer)" style="mix-blend-mode:screen"/>';
+    s += '<path d="M78 8 L118 8 L50 192 L10 192 Z" ' + CP + ' fill="url(#' + P + '-streak)" style="mix-blend-mode:screen"/>';
+    s += '<rect x="8" y="8" width="304" height="184" rx="13" fill="none" stroke="url(#' + P + '-bevel)" stroke-width="2.2"/>';
+    if (t.goldHair) {
+      s += '<rect x="11.5" y="11.5" width="297" height="177" rx="10.5" fill="none" stroke="url(#' + P + '-hair)" stroke-width="1.3" opacity=".95"/>';
+    } else if (t.idx >= 2) {
+      s += '<rect x="11.5" y="11.5" width="297" height="177" rx="10.5" fill="none" stroke="url(#' + P + '-bevel)" stroke-width="1.1" opacity=".7"/>';
+    }
+    s += '<g><rect x="22" y="19" width="36" height="26" rx="5" fill="url(#' + P + '-chip)" stroke="rgba(0,0,0,.45)" stroke-width="1"/>' +
+      '<rect x="22" y="19" width="36" height="26" rx="5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".7" opacity=".7"/>' +
+      '<path d="M22 32 H58 M33 19 V45 M47 19 V45" fill="none" stroke="rgba(0,0,0,.42)" stroke-width="1.1"/>' +
+      '<rect x="33" y="26.5" width="14" height="11" rx="2.6" fill="none" stroke="rgba(0,0,0,.42)" stroke-width="1.1"/>' +
+      '<path d="M24 22 H56" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/></g>';
+    const shCol = t.inkDark ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.62)';
+    const shDy = t.inkDark ? 1.15 : 2.2;
+    const microCol = t.inkDark ? 'rgba(10,18,28,.72)' : 'rgba(255,255,255,.72)';
+    const lvFont = 'font-family="Barlow Condensed, Pretendard, sans-serif" font-weight="900" font-style="italic" letter-spacing=".3"';
+    const enFont = 'font-family="Cinzel, Barlow Condensed, serif" font-weight="800" letter-spacing="1.1"';
+    if (!compact) {
+      s += '<text x="68" y="35.5" font-family="Cinzel, Barlow Condensed, serif" font-weight="800" font-size="9.2" letter-spacing="1.9" fill="' + microCol + '">RCS · MYWOOSH</text>';
+    }
+    s += levelOrnamentSVG(t, P);
+    const lvTxt = 'Lv.' + lvNum;
+    s += '<text x="18" y="' + (140 + shDy) + '" ' + lvFont + ' font-size="77" fill="' + shCol + '">' + lvTxt + '</text>';
+    s += '<text x="18" y="140" ' + lvFont + ' font-size="77" fill="url(#' + P + '-ink)">' + lvTxt + '</text>';
+    const enLines = t.en.split(' ');
+    const enYs = enLines.length === 1 ? [120] : [100, 122];
+    enLines.forEach(function (ln, i) {
+      s += '<text x="300" y="' + (enYs[i] + shDy * 0.7) + '" text-anchor="end" ' + enFont + ' font-size="19" fill="' + shCol + '">' + ln + '</text>';
+      s += '<text x="300" y="' + enYs[i] + '" text-anchor="end" ' + enFont + ' font-size="19" fill="url(#' + P + '-ink)">' + ln + '</text>';
+    });
+    if (!compact) {
+      const krY = enLines.length === 1 ? 145 : 147;
+      const krSize = t.kr.length >= 6 ? 12.5 : 15;
+      s += '<text x="300" y="' + (krY + shDy * 0.6) + '" text-anchor="end" font-family="Pretendard, Noto Sans KR, sans-serif" font-weight="800" font-size="' + krSize + '" letter-spacing=".3" fill="' + shCol + '">' + t.kr + '</text>';
+      s += '<text x="300" y="' + krY + '" text-anchor="end" font-family="Pretendard, Noto Sans KR, sans-serif" font-weight="800" font-size="' + krSize + '" letter-spacing=".3" fill="url(#' + P + '-ink)">' + t.kr + '</text>';
+      s += '<text x="22" y="180" font-family="Cinzel, Barlow Condensed, serif" font-weight="700" font-size="7.2" letter-spacing="1.6" fill="' + microCol + '">PLAYER LEVEL CARD</text>';
+      s += '<text x="300" y="180.5" text-anchor="end" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="11" letter-spacing="1.4" fill="' + microCol + '">' + t.range.toUpperCase() + '</text>';
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  /* 레벨 구성도 & XP 기여도 모달 내용 */
+  function buildLevelModalHtml(memberOrName) {
+    const profile = playerProfileFor(memberOrName);
+    if (!profile) return '';
+    const st = profile.stat;
+    const name = st.name || String(memberOrName || '');
+    const key = st.member || st.name;
+    const lv = riderLevelFor(key);
+    const t = lv.tier;
+    let cells = '';
+    for (let n = 1; n <= 50; n++) {
+      const tt = levelTierFor(n);
+      const light = (tt.key === 'silver' || tt.key === 'gold' || tt.key === 'platinum' || tt.key === 'prism');
+      cells += '<span class="lvl-cell ' + (light ? 'light' : 'dark') + (n === lv.level ? ' now' : '') + '" style="background:' + tt.sw + '">' + n + '</span>';
+    }
+    const tierRows = LEVEL_TIERS.map(function (x) {
+      const cur = x.key === t.key;
+      return '<div class="lvl-tier' + (cur ? ' is-cur' : '') + '"><span class="lvl-sw" style="background:' + x.sw + ';--swg:' + x.swg + '"></span>' +
+        '<span class="lvl-tier-nm">' + x.kr + '</span><span class="lvl-tier-en">' + x.en + '</span><span class="lvl-tier-rng">' + x.range + '</span></div>';
+    }).join('');
+    const nextHtml = lv.maxed
+      ? '<span>현재 <b>Lv.50</b> 레인보우 프리즘</span><span class="lvl-nx-arrow">★</span><span class="lvl-nx-r"><b>MAX 레벨 달성!</b></span><span class="lvl-nx-step">Lv.50 MAX</span>'
+      : '<span>현재 <b>Lv.' + lv.level + '</b> ' + t.kr + '</span><span class="lvl-nx-arrow">→</span>' +
+        '<span class="lvl-nx-r">다음 티어 <b>Lv.' + lv.nextTier.min + ' ' + lv.nextTier.kr + '</b>까지</span>' +
+        '<span class="lvl-nx-step">' + lv.toNextTier + ' 레벨 남음</span>';
+    const contrib = LEVEL_CONTRIB.map(function (x) {
+      return '<div class="lvl-ct" style="--c:' + x.c + '"><span class="lvl-ct-dot"></span><span class="lvl-ct-nm">' + x.k + '</span>' +
+        '<span class="lvl-ct-desc">' + x.d + '</span><span class="lvl-ct-bar"><i></i></span><span class="lvl-ct-pct">20%</span></div>';
+    }).join('');
+    return '' +
+      '<div class="lvl-head">' +
+        '<div class="lvl-badge">' + levelBadgeSVG(t, { compact: true, lv: lv.level }) + '</div>' +
+        '<div class="lvl-head-txt">' +
+          '<div class="lvl-kicker">BADGE INFO · METAL LEVEL CARD</div>' +
+          '<h3 class="lvl-title" id="levelModalTitle">레벨 구성도 &amp; XP 기여도</h3>' +
+          '<p class="lvl-sub">' + escHtml(name) + ' · <b>Lv.' + lv.level + '</b> ' + t.kr + ' — 다음 레벨까지 ' + lv.pct + '%</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="lvl-xp">' +
+        '<div class="lvl-xp-top"><span class="lvl-xp-label">' + (lv.maxed ? '최고 레벨 달성' : '다음 레벨(Lv.' + (lv.level + 1) + ')까지') + '</span>' +
+          '<span class="lvl-xp-val"><b>' + fmtNum(lv.cur) + '</b> / ' + fmtNum(lv.req) + ' XP</span></div>' +
+        '<div class="lvl-xp-row"><div class="lvl-bar"><i class="lvl-fill" style="width:' + lv.pctW + '%;background:' + t.fill + ';box-shadow:0 0 12px ' + t.glow + '"></i></div>' +
+          '<span class="lvl-pct" style="color:' + t.accent + '">' + lv.pct + '%</span></div>' +
+      '</div>' +
+      '<div class="lvl-sec"><span class="lvl-sec-h">티어 구성도</span><span class="lvl-sec-s">Lv.1 – Lv.50 MAX</span></div>' +
+      '<div class="lvl-track" role="img" aria-label="Lv.1부터 Lv.50까지 6단계 티어 구성도 — 현재 Lv.' + lv.level + '">' + cells + '</div>' +
+      '<div class="lvl-tiers">' + tierRows + '</div>' +
+      '<div class="lvl-next">' + nextHtml + '</div>' +
+      '<div class="lvl-sec"><span class="lvl-sec-h">XP 기여도</span><span class="lvl-sec-s">4대 항목 + 보너스 · 각 20%</span></div>' +
+      '<div class="lvl-contrib">' + contrib + '</div>' +
+      '<div class="lvl-foot"><span class="lvl-foot-1">레벨이 오를수록 비선형 성장 곡선 · Lv.50 MAX</span><span class="lvl-foot-2">필요 XP = 100 × Lv<sup>1.45</sup></span></div>';
+  }
+  function openLevelModal(memberOrName) {
+    const body = document.getElementById('levelCardBody');
+    const modal = document.getElementById('levelModal');
+    if (!body || !modal) return;
+    const html = buildLevelModalHtml(memberOrName);
+    if (!html) return;
+    body.innerHTML = html;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    const closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn && closeBtn.focus) { try { closeBtn.focus({ preventScroll: true }); } catch (err) {} }
+  }
+
   /* 좁은 카드·칩용 짧은 라벨 — 순위표·선수 카드 등은 풀 아이디, 포디엄 열처럼 좁은 곳만 축약 */
   const SHORT_NAME_BY_FULL = { '순프린트': '순프린트', '장군님': '장군님', '이피디': '이피디', '지니렉카': '지니렉카', '조라이더': '조라이더', '토니정': '토니정' };
   function shortNameFor(memberOrName) {
@@ -4444,13 +5134,13 @@ body.modal-open{overflow:hidden;}
       elevationM: 280,
       results: [
         { rank: 1, name: '순프린트', team: '', member: '순프린트', category: 'master', time: '45:42', powerW: 248, wkg: 4.0, overall: 1, animal: 'lion', animalNote: '막판 스퍼트로 선두 지켜' },
-        { rank: 2, name: '그분', team: '', member: '그분', category: 'master', time: '47:18', powerW: 231, wkg: 3.8, overall: 2, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
+        { rank: 2, name: '그분', team: '', member: '그분', category: 'grandmaster', time: '47:18', powerW: 231, wkg: 3.8, overall: 2, animal: 'boar', animalNote: '업힐에서 스위트스팟 페이스로 추월' },
         { rank: 3, name: '장군님', team: '', member: '장군님', category: 'womens', time: '49:05', powerW: 215, wkg: 3.5, overall: 3, animal: 'cheetah', animalNote: '초반 고강도 인터벌로 치고 나가' },
-        { rank: 4, name: '이피디', team: '', member: '이피디', category: 'master', time: '50:30', powerW: 224, wkg: 3.6, overall: 5, animal: 'boar', animalNote: '꾸준한 스위트스팟 페이스로 추격조 선두' },
+        { rank: 4, name: '이피디', team: '', member: '이피디', category: 'grandmaster', time: '50:30', powerW: 224, wkg: 3.6, overall: 5, animal: 'boar', animalNote: '꾸준한 스위트스팟 페이스로 추격조 선두' },
         { rank: 5, name: '노찐', team: '', member: '노찐', category: 'womens', time: '52:30', powerW: 190, wkg: 3.1, overall: 8, animal: 'cheetah', animalNote: '꾸준한 페이스 속 고강도 구간 돌파' },
         { rank: 6, name: '지니렉카', team: '', member: '지니렉카', category: 'grandmaster', time: '53:10', powerW: 196, wkg: 3.2, overall: 10, animal: 'wolf', animalNote: '업힐에서 페이스를 끌어올려 추격' },
-        { rank: 7, name: '조라이더', team: '', member: '조라이더', category: 'open', time: '53:50', powerW: 182, wkg: 2.8, overall: 12, animal: 'cow', animalNote: '꾸준한 베이스 페이스로 완주' },
-        { rank: 8, name: '토니정', team: '', member: '토니정', category: 'womens', time: '55:20', powerW: 168, wkg: 2.7, overall: 14, animal: 'pig', animalNote: '템포 페이스로 끝까지 완주' }
+        { rank: 7, name: '조라이더', team: '', member: '조라이더', category: 'master', time: '53:50', powerW: 182, wkg: 2.8, overall: 12, animal: 'cow', animalNote: '꾸준한 베이스 페이스로 완주' },
+        { rank: 8, name: '토니정', team: '', member: '토니정', category: 'grandmaster', time: '55:20', powerW: 168, wkg: 2.7, overall: 14, animal: 'pig', animalNote: '템포 페이스로 끝까지 완주' }
       ]
     },
     {
@@ -4486,7 +5176,7 @@ body.modal-open{overflow:hidden;}
         ]
       },
       {
-        name: '그분', team: '', member: '그분', category: 'master',
+        name: '그분', team: '', member: '그분', category: 'grandmaster',
         rounds: [
           { rank: 2, overall: 2, time: '47:18', powerW: 231, wkg: 3.8, animal: 'boar', memo: '업힐에서 스위트스팟 페이스로 추월' },
           { rank: 2, overall: 4, time: '46:50', powerW: 235, wkg: 3.8, animal: 'boar', memo: '업힐에서 같은 페이스로 다시 추월' },
@@ -4519,7 +5209,7 @@ body.modal-open{overflow:hidden;}
         ]
       },
       {
-        name: '이피디', team: '', member: '이피디', category: 'master',
+        name: '이피디', team: '', member: '이피디', category: 'grandmaster',
         rounds: [
           { rank: 4, overall: 5, time: '50:30', powerW: 224, wkg: 3.6, animal: 'boar', memo: '꾸준한 스위트스팟 페이스로 추격조 선두' },
           { rank: 4, overall: 5, time: '50:40', powerW: 226, wkg: 3.6, animal: 'boar', memo: '지난주보다 조금 더 빠르게 완주' },
@@ -4541,7 +5231,7 @@ body.modal-open{overflow:hidden;}
         ]
       },
       {
-        name: '조라이더', team: '', member: '조라이더', category: 'open',
+        name: '조라이더', team: '', member: '조라이더', category: 'master',
         rounds: [
           { rank: 7, overall: 12, time: '53:50', powerW: 182, wkg: 2.8, animal: 'cow', memo: '꾸준한 베이스 페이스로 완주' },
           { rank: 5, overall: 8, time: '53:20', powerW: 184, wkg: 2.9, animal: 'cow', memo: '매번 같은 페이스, 오늘도 흔들림 없이' },
@@ -4552,7 +5242,7 @@ body.modal-open{overflow:hidden;}
         ]
       },
       {
-        name: '토니정', team: '', member: '토니정', category: 'womens',
+        name: '토니정', team: '', member: '토니정', category: 'grandmaster',
         rounds: [
           { rank: 8, overall: 14, time: '55:20', powerW: 168, wkg: 2.7, animal: 'pig', memo: '템포 페이스로 끝까지 완주' },
           { rank: 7, overall: 12, time: '54:50', powerW: 170, wkg: 2.7, animal: 'cow', memo: '회복 페이스로 꾸준히 완주' },
@@ -4594,7 +5284,7 @@ body.modal-open{overflow:hidden;}
           [18.5, 1622], [21, 1849], [24, 2104], [26, 2295], [28.5, 2519], [31.1, 2742]]
       },
       {
-        id: 'han', name: '그분', shortName: '그분', team: '', member: '그분', initial: 'H', color: '#38BDF8', category: 'master',
+        id: 'han', name: '그분', shortName: '그분', team: '', member: '그분', initial: 'H', color: '#38BDF8', category: 'grandmaster',
         avgWkg: 3.8, avgPowerW: 231, avgHr: 156, hrMax: 176, finishSec: 2838, finishLabel: '47:18',
         splits: [[0, 0], [2, 173], [4, 352], [5.8, 514], [9.6, 896], [12.5, 1155], [15.55, 1427],
           [18.5, 1687], [21, 1922], [24, 2187], [26, 2386], [28.5, 2623], [31.1, 2838]]
@@ -4606,7 +5296,7 @@ body.modal-open{overflow:hidden;}
           [18.5, 1757], [21, 2001], [24, 2273], [26, 2481], [28.5, 2726], [31.1, 2945]]
       },
       {
-        id: 'lee', name: '이피디', shortName: '이피디', team: '', member: '이피디', initial: 'L', color: '#A78BFA', category: 'master',
+        id: 'lee', name: '이피디', shortName: '이피디', team: '', member: '이피디', initial: 'L', color: '#A78BFA', category: 'grandmaster',
         avgWkg: 3.6, avgPowerW: 224, avgHr: 159, hrMax: 178, finishSec: 3030, finishLabel: '50:30',
         splits: [[0, 0], [2, 203], [4, 398], [5.8, 577], [9.6, 942], [12.5, 1220], [15.55, 1512],
           [18.5, 1793], [21, 2046], [24, 2331], [26, 2543], [28.5, 2794], [31.1, 3030]]
@@ -4624,13 +5314,13 @@ body.modal-open{overflow:hidden;}
           [18.5, 1918], [21, 2178], [24, 2477], [26, 2702], [28.5, 2967], [31.1, 3190]]
       },
       {
-        id: 'jo', name: '조라이더', shortName: '조라이더', team: '', member: '조라이더', initial: 'J', color: '#FB923C', category: 'open',
+        id: 'jo', name: '조라이더', shortName: '조라이더', team: '', member: '조라이더', initial: 'J', color: '#FB923C', category: 'master',
         avgWkg: 2.8, avgPowerW: 182, avgHr: 148, hrMax: 168, finishSec: 3230, finishLabel: '53:50',
         splits: [[0, 0], [2, 216], [4, 425], [5.8, 616], [9.6, 1062], [12.5, 1351], [15.55, 1656],
           [18.5, 1948], [21, 2210], [24, 2512], [26, 2739], [28.5, 3007], [31.1, 3230]]
       },
       {
-        id: 'jh', name: '토니정', shortName: '토니정', team: '', member: '토니정', initial: 'J', color: '#22D3EE', category: 'womens',
+        id: 'jh', name: '토니정', shortName: '토니정', team: '', member: '토니정', initial: 'J', color: '#22D3EE', category: 'grandmaster',
         avgWkg: 2.7, avgPowerW: 168, avgHr: 147, hrMax: 167, finishSec: 3320, finishLabel: '55:20',
         splits: [[0, 0], [2, 112], [4, 330], [5.8, 556], [9.6, 1059], [12.5, 1403], [15.55, 1728],
           [18.5, 2025], [21, 2280], [24, 2552], [26, 2759], [28.5, 3020], [31.1, 3320]]
@@ -5319,9 +6009,10 @@ body.modal-open{overflow:hidden;}
     if (seasonOpen.index < 0) return;
     const ref = seasonRows[seasonOpen.index];
     if (ref) {
-      if (ref.chev) ref.chev.setAttribute('aria-expanded', 'false');
       ref.panel.hidden = true;
       ref.row.classList.remove('is-open');
+      if (ref.syncLog) ref.syncLog();
+      else if (ref.chev) ref.chev.setAttribute('aria-expanded', 'false');
     }
     seasonOpen.index = -1;
   }
@@ -5400,13 +6091,24 @@ body.modal-open{overflow:hidden;}
     stats.appendChild(wkgStat);
     head.appendChild(stats);
 
-    const chev = el('button', 'sr-chev sr-expand');
+    /* v3.4 — 작은 ▾ 화살표 대신 누구나 한눈에 보이는 컴팩트 버튼 2개: `카드` · `세부 기록 ▾`
+       (기존 헬멧·이름 클릭 = 선수 카드, 줄(가운데 빈 곳) 클릭 = 세부 로그 펼치기도 그대로 호환) */
+    const actions = el('span', 'sr-actions');
+    const cardBtn = el('button', 'sr-act sr-act-card');
+    cardBtn.type = 'button';
+    cardBtn.setAttribute('aria-label', st.name + ' 개인 선수 카드 열기');
+    cardBtn.textContent = '카드';
+    cardBtn.addEventListener('click', function (ev) { ev.stopPropagation(); openPlayerCard(st.member || st.name); });
+    actions.appendChild(cardBtn);
+    const chev = el('button', 'sr-act sr-act-log');
     chev.type = 'button';
     chev.setAttribute('aria-expanded', 'false');
     chev.setAttribute('aria-controls', 'seasonPanel-' + idx);
-    chev.setAttribute('aria-label', st.name + ' 상세 기록 펼치기');
-    chev.textContent = '▾';
-    head.appendChild(chev);
+    chev.setAttribute('aria-label', st.name + ' 세부 기록 펼치기');
+    chev.innerHTML = '세부 기록 <span class="sr-act-chev" aria-hidden="true">▾</span>';
+    chev.addEventListener('click', function (ev) { ev.stopPropagation(); togglePanel(); });
+    actions.appendChild(chev);
+    head.appendChild(actions);
 
     row.appendChild(head);
 
@@ -5529,20 +6231,25 @@ body.modal-open{overflow:hidden;}
 
     row.appendChild(panel);
 
+    function syncLogBtn() {
+      const open = panel.hidden === false;
+      chev.setAttribute('aria-expanded', open ? 'true' : 'false');
+      chev.setAttribute('aria-label', st.name + (open ? ' 세부 기록 접기' : ' 세부 기록 펼치기'));
+      chev.innerHTML = open ? '접기 <span class="sr-act-chev" aria-hidden="true">▴</span>' : '세부 기록 <span class="sr-act-chev" aria-hidden="true">▾</span>';
+    }
     function togglePanel() {
       const wasOpen = panel.hidden === false;
       closeOpenSeasonRow();
       if (!wasOpen) {
         panel.hidden = false;
         row.classList.add('is-open');
-        chev.setAttribute('aria-expanded', 'true');
         seasonOpen.index = idx;
       }
+      syncLogBtn();
     }
     head.addEventListener('click', togglePanel);
-    chev.addEventListener('click', function (ev) { ev.stopPropagation(); togglePanel(); });
 
-    return { row: row, btn: head, chev: chev, panel: panel };
+    return { row: row, btn: head, chev: chev, syncLog: syncLogBtn, panel: panel };
   }
 
   function renderSeason() {
@@ -5880,6 +6587,7 @@ body.modal-open{overflow:hidden;}
     FLYBY_DATA.riders.forEach(function (r, i) {
       flybyState.visible[i] = !!flybyState.selected[i] && flybyRiderInGroup(r);
     });
+    if (typeof DIRECTOR !== 'undefined') DIRECTOR.prevOrder = null;
   }
 
   /* ── 자동 슬로 모션 — 피니쉬라인 88~100% 구간 · DNF 발생 시점 ─────────────
@@ -5995,6 +6703,7 @@ body.modal-open{overflow:hidden;}
     cam: { yaw: 0, pitch: 0.62, zoom: 1, cx: 0, cy: 0, init: false },  /* 현재 자동 카메라 (lerp) */
     overZoom: 0,                                  /* 추월 슬로우 중 자동 줌인 0→1 */
     lastRank: {},                                 /* 주인공 직전 순위 */
+    prevOrder: null,                              /* v3.4 — 직전 프레임 전체 순위 스냅샷 (추월 상대 판정) */
     cooldownUntil: 0,                             /* 자막 연속 깜빔임 방지 (4초) */
     visibleChipUntil: 0
   };
@@ -6012,6 +6721,7 @@ body.modal-open{overflow:hidden;}
     if (idx == null || idx < 0) return;
     flybyState.focusIdx = idx;
     DIRECTOR.lastRank[idx] = currentRankOf(idx);
+    DIRECTOR.prevOrder = null;
     syncDirectorUI();
     requestReplayDraw();
   }
@@ -6032,6 +6742,7 @@ body.modal-open{overflow:hidden;}
       flybyState.focusIdx = idx;
       DIRECTOR.lastRank[idx] = currentRankOf(idx);
     }
+    DIRECTOR.prevOrder = null;
     syncFocusChip();
     syncDirectorUI();
     requestReplayDraw();
@@ -6065,43 +6776,62 @@ body.modal-open{overflow:hidden;}
     return rank;
   }
 
-  /* 추월 판정 — 주인공 순위 변화 → 자막 + 슬로우 + 줌인 */
+  /* 현재 시각 기준 보이는 라이더 순위 스냅샷 — 추월 판정용 (거리 내림차순, 같으면 완주 시간이 빠른 순) */
+  function directorRankSnapshot() {
+    const list = [];
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      if (!flybyState.visible[i]) return;
+      list.push({ i: i, d: flybyDistAt(r, Math.min(r.finishSec, flybyState.time)) });
+    });
+    list.sort(function (a, b) {
+      if (Math.abs(b.d - a.d) > 1e-9) return b.d - a.d;
+      return FLYBY_DATA.riders[a.i].finishSec - FLYBY_DATA.riders[b.i].finishSec;
+    });
+    return list;
+  }
+
+  /* 추월 판정 — 주인공 순위 변화 → 자막 + 슬로우 + 줌인
+     v3.4 — 직전 프레임의 전체 순위 스냅샷과 비교해 '실제로 자리를 바꾼 상대'를 찾는다.
+            (기존: 순위 변동 시 첫 번째 다른 라이더를 집어 엉뚱한 이름이 자막에 뜨던 버그 수정) */
   function directorCheckOvertake() {
     const f = flybyState.focusIdx;
-    if (f < 0) return;
-    const r = FLYBY_DATA.riders[f];
-    const prev = DIRECTOR.lastRank[f];
-    const now = currentRankOf(f);
-    DIRECTOR.lastRank[f] = now;
-    if (!prev || prev === now) return;
+    const order = directorRankSnapshot();
+    const prev = DIRECTOR.prevOrder;
+    if (f < 0 || !flybyState.visible[f]) { DIRECTOR.prevOrder = order; return; }
+    if (!prev || prev.length !== order.length) { DIRECTOR.prevOrder = order; return; }
+    const prevPos = {}, nowPos = {};
+    prev.forEach(function (v, k) { prevPos[v.i] = k; });
+    order.forEach(function (v, k) { nowPos[v.i] = k; });
+    DIRECTOR.prevOrder = order;
+    if (prevPos[f] === undefined || nowPos[f] === undefined) return;
+    const from = prevPos[f], to = nowPos[f];
+    if (from === to) return;
     const nowMs = performance.now();
     if (nowMs < DIRECTOR.cooldownUntil) return;
+    const r = FLYBY_DATA.riders[f];
     const fin = flybyState.time >= r.finishSec;
-    let ico, txt;
-    if (now < prev) {
-      /* 추월 성공 — 바로 앞 라이더 찾기 */
-      let ahead = null;
-      FLYBY_DATA.riders.forEach(function (o, j) {
-        if (j === f || !flybyState.visible[j]) return;
-        if (!ahead) { ahead = o; return; }
-        const da = flybyDistAt(ahead, Math.min(ahead.finishSec, flybyState.time));
-        const dO = flybyDistAt(o, Math.min(o.finishSec, flybyState.time));
-        const dMe = flybyDistAt(r, Math.min(r.finishSec, flybyState.time));
-        if (dO > dMe && dO < da) ahead = o;
-      });
+    let ico, other = null, txt;
+    if (to < from) {
+      /* 추월 성공 — 새 순서에서 f 바로 뒤에 있고, 직전에는 f보다 앞섰던 라이더 = f가 앞지른 상대 */
+      for (let k = to + 1; k <= from && k < order.length; k++) {
+        const idx = order[k].i;
+        if (prevPos[idx] !== undefined && prevPos[idx] < from) { other = FLYBY_DATA.riders[idx]; break; }
+      }
+      if (!other && order[to + 1]) other = FLYBY_DATA.riders[order[to + 1].i];
+      if (!other) return;
       ico = fin ? '🏁' : '🔥';
-      txt = '<b class="bc-name">' + escHtml(r.shortName || r.name) + '</b> → ' + escHtml((ahead && (ahead.shortName || ahead.name)) || '') + ((ahead && subjectParticle(ahead.shortName || ahead.name)) || '') + ' 추월!';
+      txt = '<b class="bc-name">' + escHtml(r.shortName || r.name) + '</b> → ' + escHtml(other.shortName || other.name) + subjectParticle(other.shortName || other.name) + ' 추월!';
     } else {
-      /* 추월당함 — 바로 뒤 라이더 찾기 */
-      let behind = null;
-      FLYBY_DATA.riders.forEach(function (o, j) {
-        if (j === f || !flybyState.visible[j]) return;
-        const dMe = flybyDistAt(r, Math.min(r.finishSec, flybyState.time));
-        const dO = flybyDistAt(o, Math.min(o.finishSec, flybyState.time));
-        if (dO <= dMe && (!behind || dO > flybyDistAt(behind, Math.min(behind.finishSec, flybyState.time)))) behind = o;
-      });
+      /* 추월당함 — 새 순서에서 f 바로 앞에 있고, 직전에는 f보다 뒤에 있던 라이더 = f를 앞지른 상대 */
+      for (let k = to - 1; k >= from && k >= 0; k--) {
+        const idx = order[k].i;
+        if (prevPos[idx] !== undefined && prevPos[idx] > from) { other = FLYBY_DATA.riders[idx]; break; }
+      }
+      if (!other && order[to - 1]) other = FLYBY_DATA.riders[order[to - 1].i];
+      if (!other) return;
       ico = fin ? '🏁' : '⚡';
-      txt = '<b class="bc-name">' + escHtml((behind && (behind.shortName || behind.name)) || '') + '</b>' + ((behind && subjectParticle(behind.shortName || behind.name)) || '') + ' ' + escHtml(r.shortName || r.name) + (subjectParticle(r.shortName || r.name) === '가' ? '를' : '을') + ' 추월!';
+      txt = '<b class="bc-name">' + escHtml(other.shortName || other.name) + '</b>' + subjectParticle(other.shortName || other.name) + ' ' +
+        escHtml(r.shortName || r.name) + (subjectParticle(r.shortName || r.name) === '가' ? '를' : '을') + ' 추월!';
     }
     broadcastChip.hidden = false;
     setText(broadcastChipIco, ico);
@@ -6112,6 +6842,7 @@ body.modal-open{overflow:hidden;}
     DIRECTOR.overZoom = 1;
     overtakeBoostUntil = flybyState.time + 2.2;   /* 슬로우 8x + 줌인 구간 */
   }
+
   function escHtml(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -6163,6 +6894,7 @@ body.modal-open{overflow:hidden;}
       zoom = 1.16;
     }
     if (DIRECTOR.overZoom > 0) zoom = Math.max(zoom, 1 + (OVERTAKE_ZOOM - 1) * Math.min(1, DIRECTOR.overZoom));
+    if (isShortLandscapeReplay()) zoom *= 0.86;   /* v3.4 — 모바일 가로는 줌을 살짝 완화해 머리 위 잘림 0 */
     return { yaw: yaw, pitch: pitch, zoom: zoom, wx: wx, wy: wy, wz: wz, cx: wx * 0.82, cy: wy * 0.82 };
   }
 
@@ -7423,8 +8155,16 @@ body.modal-open{overflow:hidden;}
     });
   }
 
+  /* v3.4 — 모바일 가로(landscape · 높이 ≤520px) 재생 전용 판정 */
+  function isShortLandscapeReplay() {
+    try {
+      return window.matchMedia('(orientation: landscape) and (max-height: 520px) and (max-width: 1023px)').matches;
+    } catch (err) { return false; }
+  }
+
   /* 카메라: yaw 좌우 회전 → pitch 기울기 → 원근 투영
-     v3.2 자동 중계 — 카메라 원점을 주인공 근처로 옮겨 트래킹 촬영 (수동 시점은 중앙 고정) */
+     v3.2 자동 중계 — 카메라 원점을 주인공 근처로 옮겨 트래킹 촬영 (수동 시점은 중앙 고정)
+     v3.4 — 모바일 가로에서는 주인공 아바타 기준점(발밑)을 캔버스 중하단(y≈61%)에 고정 → 머리 위 잘림 0 */
   function makeReplayCamera() {
     const autoCam = flybyState.auto && flybyState.focusIdx >= 0 && DIRECTOR.cam;
     const yaw = autoCam ? DIRECTOR.cam.yaw : replayView.yaw;
@@ -7462,6 +8202,21 @@ body.modal-open{overflow:hidden;}
         y: oy - (ry * sp + wz * cp) * f * S,
         d: d, f: f
       };
+    }
+    if (autoCam && isShortLandscapeReplay()) {
+      /* v3.4 — 주인공 발밑(트랙 위 점)을 캔버스 중하단(가로 50% · 세로 61%)에 정확히 고정 */
+      const fr = FLYBY_DATA.riders[flybyState.focusIdx];
+      if (fr) {
+        const tt = Math.min(fr.finishSec, flybyState.time);
+        const fd = flybyDistAt(fr, tt);
+        const fu = ((fd / FLYBY_DATA.lapKm) % 1 + 1) % 1;
+        const fp = Track.pointAt(fu);
+        const fe = elevationAt(fd);
+        const fwx = fp[0] - R3D.cx, fwy = R3D.cy - fp[1], fwz = (fe - R3D.elevMin) * R3D.zScale;
+        const ap = proj(fwx, fwy, fwz);
+        ox += replayW * 0.50 - ap.x;
+        oy += replayH * 0.61 - ap.y;
+      }
     }
     return { proj: proj, S: S, D: D, ox: ox, oy: oy, pitch: pitch, yaw: yaw, cp: cp, sp: sp, padTop: padTop, auto: !!autoCam };
   }
@@ -7509,24 +8264,100 @@ body.modal-open{overflow:hidden;}
     c.setLineDash([]);
   }
 
-  /* 공중 플로팅 라벨 · 체커 · 최고점 마커 · 라이더 이름 라벨 */
+  /* 공중 플로팅 라벨 · 체커 · 최고점 마커 · 라이더 이름 라벨
+     v3.4 — 실제 HUD DOM(맵 배지·시점/줌/자동 버튼)의 화면 위치를 재서 라벨이 겹치지 않게 배치하고,
+            선택한 1명의 이름 라벨 바로 위에 `⚡ 248W  ♥ 158` 실시간 파워·심박 1줄을 붙인다. */
   function drawReplayOverlays(cam, c, markers, trackW) {
     const proj = cam.proj;
     const W = replayW, H = replayH;
-    const reserved = [
-      { x: 0, y: 0, w: 170, h: 44 },                 /* 좌상단 메타 칩 */
-      { x: W - 168, y: 0, w: 168, h: 52 },           /* 우상단 시점 토글 */
-      { x: W - 84, y: 44, w: 84, h: 56 },            /* 우상단 −/＋ 줌 버튼 */
-      { x: 0, y: H - 48, w: Math.min(220, W * 0.62), h: 48 } /* 좌하단 드래그·줌 힌트 */
-    ];
+    const shortLand = isShortLandscapeReplay();
+    const reserved = [];
+    (function collectReserved() {
+      if (!replayCanvas) return;
+      const cr = replayCanvas.getBoundingClientRect();
+      function pushRect(el, pad) {
+        if (!el) return;
+        const cs = window.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return;
+        const r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) return;
+        const x = r.left - cr.left - pad, y = r.top - cr.top - pad;
+        reserved.push({ x: x, y: y, w: r.width + pad * 2, h: r.height + pad * 2 });
+      }
+      const badges = document.querySelector('#mapWrap .map-badges');
+      if (badges) Array.prototype.forEach.call(badges.children, function (ch) { pushRect(ch, 3); });
+      ['.view-toggle', '.zoom-toggle', '.director-toggle'].forEach(function (sel) {
+        pushRect(document.querySelector('#mapWrap ' + sel), 3);
+      });
+      pushRect(document.getElementById('slowBadge'), 3);
+      pushRect(document.querySelector('#mapWrap .map-drag-hint'), 2);
+      pushRect(document.getElementById('boardToast'), 2);
+    })();
+    /* 아바타가 차지하는 화면 영역 — 고정 라벨(START·FINISH·CORSO CLIMB·정상 고도)이 아바타를 가리지 않게 */
+    const avatarBoxes = [];
+    (markers || []).forEach(function (mm) {
+      avatarBoxes.push({ x: mm.x - mm.r * 0.78, y: mm.y - mm.r, w: mm.r * 1.56, h: mm.r * 2 });
+    });
     const fs = W < 520 ? 0.88 : 1;
-    const topSafe = W < 520 ? 54 : 18;
+    let topSafe = W < 520 ? 54 : 18;
+    if (shortLand) {
+      /* v3.4 — 모바일 가로에서는 좌상단 맵 배지(메타·랩·🎯 칩) 바로 아래부터 라벨을 그린다 */
+      let bottom = 0;
+      const badges = document.querySelector('#mapWrap .map-badges');
+      const cr = replayCanvas.getBoundingClientRect();
+      if (badges) Array.prototype.forEach.call(badges.children, function (ch) {
+        const cs = window.getComputedStyle(ch);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return;
+        const r = ch.getBoundingClientRect();
+        if (r.height < 1) return;
+        bottom = Math.max(bottom, r.bottom - cr.top);
+      });
+      topSafe = Math.max(18, bottom + 7);
+    }
     function clampX(x, half, pad) { return Math.max(pad + half, Math.min(W - pad - half, x)); }
     function reserveBox(text, x, y, font, padX, h, align) {
       c.font = font;
       const tw = c.measureText(text).width;
       const bx = align === 'left' ? x : x - tw / 2;
       reserved.push({ x: bx - padX, y: y - h / 2, w: tw + padX * 2, h: h });
+    }
+    function overlapArea(box, withAvatars) {
+      let area = 0;
+      for (let q = 0; q < reserved.length; q++) {
+        const p = reserved[q];
+        const ox = Math.min(box.x + box.w, p.x + p.w) - Math.max(box.x, p.x);
+        const oy = Math.min(box.y + box.h, p.y + p.h) - Math.max(box.y, p.y);
+        if (ox > 0 && oy > 0) area += ox * oy;
+      }
+      if (withAvatars) {
+        for (let q = 0; q < avatarBoxes.length; q++) {
+          const p = avatarBoxes[q];
+          const ox = Math.min(box.x + box.w, p.x + p.w) - Math.max(box.x, p.x);
+          const oy = Math.min(box.y + box.h, p.y + p.h) - Math.max(box.y, p.y);
+          if (ox > 0 && oy > 0) area += ox * oy;
+        }
+      }
+      return area;
+    }
+    /* 라벨 중심 좌표를 HUD·배지(·아바타)와 겹치지 않는 가까운 자리로 살짝 민다 */
+    function nudgeCenter(cx, cy, w, h, withAvatars) {
+      const stepX = Math.round(26 * fs), stepY = Math.round(15 * fs);
+      const offs = [
+        [0, 0], [0, -stepY], [0, stepY], [-stepX, 0], [stepX, 0],
+        [0, -stepY * 2], [0, stepY * 2], [-stepX, -stepY], [stepX, -stepY],
+        [-stepX, stepY], [stepX, stepY], [0, -stepY * 3], [0, stepY * 3]
+      ];
+      let best = null, bestScore = Infinity;
+      for (let k = 0; k < offs.length; k++) {
+        let x = cx + offs[k][0], y = cy + offs[k][1];
+        x = Math.max(4 + w / 2, Math.min(W - 4 - w / 2, x));
+        y = Math.max(topSafe, Math.min(H - 10 - h / 2, y));
+        const box = { x: x - w / 2, y: y - h / 2, w: w, h: h };
+        const score = overlapArea(box, withAvatars) + k * 0.01;
+        if (score < bestScore) { bestScore = score; best = { x: x, y: y }; }
+        if (score < 0.02) break;
+      }
+      return best;
     }
     function floatLabel(text, x, y, font, fill) {
       c.font = font;
@@ -7555,28 +8386,38 @@ body.modal-open{overflow:hidden;}
       }
     }
     c.restore();
-    const startLblX = Math.min(clampX(ps0.x, 52, 6), Math.max(52, W - 130));
-    const startLblY = Math.max(topSafe, Math.min(H - 12, ps0.y - 30 - (finishGantryH || 0)));
     const startFont = '700 ' + Math.round(13 * fs) + 'px "Barlow Condensed", Pretendard, sans-serif';
+    const startH = Math.round(17 * fs);
+    c.font = startFont;
+    const startTw = c.measureText('START · FINISH').width;
+    let startLblX = Math.min(clampX(ps0.x, 52, 6), Math.max(52, W - 130));
+    let startLblY = Math.max(topSafe, Math.min(H - 12, ps0.y - 30 - (finishGantryH || 0)));
+    const startN = nudgeCenter(startLblX, startLblY, startTw + 8, startH + 4, true);
+    startLblX = startN.x; startLblY = startN.y;
     c.strokeStyle = 'rgba(217,229,243,.45)';
     c.lineWidth = 1;
     c.beginPath(); c.moveTo(ps0.x, ps0.y - 5); c.lineTo(startLblX, startLblY + 8); c.stroke();
     floatLabel('START · FINISH', startLblX, startLblY, startFont, '#D9E5F3');
-    reserveBox('START · FINISH', startLblX, startLblY, startFont, 6, Math.round(17 * fs));
+    reserveBox('START · FINISH', startLblX, startLblY, startFont, 6, startH);
 
     /* CORSO CLIMB — 업힐 중간점 위 플로팅 라벨 */
     const cm = track3d[climbMidIdx];
     const pc = proj(cm.wx, cm.wy, cm.wz);
-    const climbLblX = Math.min(clampX(pc.x - 6, 56, 6), Math.max(56, W - 130));
-    const climbLblY = Math.max(topSafe, Math.min(H - 16, pc.y - 50));
     const climbFont = '700 ' + Math.round(16 * fs) + 'px "Barlow Condensed", Pretendard, sans-serif';
+    const climbH = Math.round(20 * fs);
+    c.font = climbFont;
+    const climbTw = c.measureText(FLYBY_DATA.climb.label).width;
+    let climbLblX = Math.min(clampX(pc.x - 6, 56, 6), Math.max(56, W - 130));
+    let climbLblY = Math.max(topSafe, Math.min(H - 16, pc.y - 50));
+    const climbN = nudgeCenter(climbLblX, climbLblY, climbTw + 10, climbH + 4, true);
+    climbLblX = climbN.x; climbLblY = climbN.y;
     c.strokeStyle = 'rgba(255,220,130,.55)';
     c.lineWidth = 1.2;
     c.beginPath(); c.moveTo(pc.x, pc.y - 6); c.lineTo(climbLblX, climbLblY + 9); c.stroke();
     c.fillStyle = '#FFDC82';
     c.beginPath(); c.arc(pc.x, pc.y, 2.6, 0, Math.PI * 2); c.fill();
     floatLabel(FLYBY_DATA.climb.label, climbLblX, climbLblY, climbFont, '#FFDC82');
-    reserveBox(FLYBY_DATA.climb.label, climbLblX, climbLblY, climbFont, 6, Math.round(20 * fs));
+    reserveBox(FLYBY_DATA.climb.label, climbLblX, climbLblY, climbFont, 6, climbH);
 
     /* 최고점(정상) 고도 마커 */
     const pk = track3d[peakIdx];
@@ -7592,53 +8433,73 @@ body.modal-open{overflow:hidden;}
     c.restore();
     const peakFont = '700 ' + Math.round(12 * fs) + 'px "Barlow Condensed", Pretendard, sans-serif';
     const pkTxt = Math.round(pk.elev) + 'm';
-    const pkY = Math.max(topSafe, pp.y - 12);
+    const peakH = Math.round(16 * fs);
     c.font = peakFont;
+    const pkTw = c.measureText(pkTxt).width;
+    const pkN = nudgeCenter(pp.x + 10 + pkTw / 2, Math.max(topSafe, pp.y - 12), pkTw + 6, peakH + 2, true);
+    const pkLeftX = pkN.x - pkTw / 2, pkDrawY = pkN.y;
     c.textAlign = 'left';
     c.textBaseline = 'middle';
     c.lineJoin = 'round';
     c.lineWidth = 3;
     c.strokeStyle = 'rgba(8,13,21,.9)';
-    c.strokeText(pkTxt, pp.x + 10, pkY);
+    c.strokeText(pkTxt, pkLeftX, pkDrawY);
     c.fillStyle = 'rgba(255,233,168,.95)';
-    c.fillText(pkTxt, pp.x + 10, pkY);
-    reserveBox(pkTxt, pp.x + 10, pkY, peakFont, 3, Math.round(16 * fs), 'left');
+    c.fillText(pkTxt, pkLeftX, pkDrawY);
+    reserveBox(pkTxt, pkN.x, pkDrawY, peakFont, 3, peakH);
 
     /* 라이더 ID 라벨 — v3.2.1: 선택한 라이더 1명에게만 표시 (기본은 아바타만 깔끔하게)
-       v3.2.2 — m.r 이 아바타는 반높이(ah*0.5)·헬멧은 반지름이 되어 커진 머리 위로 라벨이 뜬다 */
+       v3.2.2 — m.r 이 아바타는 반높이(ah*0.5)·헬멧은 반지름이 되어 커진 머리 위로 라벨이 뜬다
+       v3.4 — 선택한 1명은 이름 라벨 바로 위에 `⚡ 248W  ♥ 158` 실시간 파워·심박 1줄 추가 */
     const font = '800 ' + Math.round(12 * fs) + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
     const h = Math.round(20 * fs), padL = Math.round(17 * fs), padR = Math.round(9 * fs);
-    const miniFont = '700 ' + Math.round(10 * fs) + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
-    const miniH = Math.round(15 * fs), miniPadL = Math.round(11 * fs), miniPadR = Math.round(5 * fs);
+    const hudFont = '800 ' + Math.round(11.5 * fs) + 'px "Barlow Condensed", Pretendard, -apple-system, sans-serif';
+    const hudH = Math.round(17 * fs), hudGap = Math.round(6 * fs);
     const placed = reserved.slice();
     markers.forEach(function (m) {
       if (!m.focus) return;
-      const emphasize = true;
-      c.font = emphasize ? font : miniFont;
+      c.font = font;
       const tw = c.measureText(m.name).width;
-      const bw = emphasize ? (padL + tw + padR) : (miniPadL + tw + miniPadR);
-      const bh = emphasize ? h : miniH;
+      const bw = padL + tw + padR;
+      const bh = h;
       const r = m.r;   /* v3.2.2 — 아바타는 반높이, 헬멧은 반지름 → 라벨·연결선이 얼굴·헬멧을 가리지 않게 */
+      /* v3.4 — 실시간 파워(W) · 심박 1줄 */
+      let hudW = 0, hudText1 = '', hudText2 = '', w1 = 0, w2 = 0;
+      const fr = FLYBY_DATA.riders[m.i];
+      if (fr) {
+        const tnow = flybyState.time;
+        const done = tnow >= fr.finishSec;
+        const pw = Math.round(done ? avgPowerWOf(fr) : estimatePowerW(fr, tnow));
+        const hrv = Math.round(done ? avgHrOf(fr) : estimateHr(fr, tnow));
+        hudText1 = '⚡ ' + pw + 'W';
+        hudText2 = '♥ ' + hrv;
+        c.font = hudFont;
+        w1 = c.measureText(hudText1).width;
+        w2 = c.measureText(hudText2).width;
+        hudW = Math.max(bw, Math.round(14 * fs + w1 + hudGap + w2));
+      }
+      const fullW = Math.max(bw, hudW);
+      const fullH = bh + (hudW ? hudH + 3 : 0);
       const cands = [
-        { x: m.x + r * 0.55, y: m.y - r - bh - 2, ax: m.x + r * 0.45, ay: m.y - r * 0.76 },
-        { x: m.x - r * 0.55 - bw, y: m.y - r - bh - 2, ax: m.x - r * 0.45, ay: m.y - r * 0.76 },
-        { x: m.x + r * 0.95, y: m.y - bh / 2, ax: m.x + r * 0.84, ay: m.y },
-        { x: m.x - r * 0.95 - bw, y: m.y - bh / 2, ax: m.x - r * 0.84, ay: m.y },
-        { x: m.x - bw / 2, y: m.y + r + 5, ax: m.x, ay: m.y + r * 0.9 },
-        { x: m.x - bw / 2, y: m.y - r - bh - 3, ax: m.x, ay: m.y - r * 0.9 },
-        { x: m.x - bw / 2, y: m.y - r - bh * 2 - 6, ax: m.x, ay: m.y - r * 0.9 }
+        { x: m.x + r * 0.55, y: m.y - r - fullH - 2, ax: m.x + r * 0.45, ay: m.y - r * 0.76 },
+        { x: m.x - r * 0.55 - fullW, y: m.y - r - fullH - 2, ax: m.x - r * 0.45, ay: m.y - r * 0.76 },
+        { x: m.x + r * 0.95, y: m.y - fullH / 2, ax: m.x + r * 0.84, ay: m.y },
+        { x: m.x - r * 0.95 - fullW, y: m.y - fullH / 2, ax: m.x - r * 0.84, ay: m.y },
+        { x: m.x - fullW / 2, y: m.y + r + 5, ax: m.x, ay: m.y + r * 0.9 },
+        { x: m.x - fullW / 2, y: m.y - r - fullH - 3, ax: m.x, ay: m.y - r * 0.9 },
+        { x: m.x - fullW / 2, y: m.y - r - fullH * 2 - 6, ax: m.x, ay: m.y - r * 0.9 }
       ];
       let best = null;
       let bestScore = Infinity;
       for (let k = 0; k < cands.length; k++) {
         const cd = cands[k];
-        const cx = Math.max(3, Math.min(W - bw - 3, cd.x));
-        const cy = Math.max(3, Math.min(H - bh - 3, cd.y));
+        const cx = Math.max(3, Math.min(W - fullW - 3, cd.x));
+        const cy = Math.max(3, Math.min(H - fullH - 3, cd.y));
         let score = k * 0.01;
         for (let q = 0; q < placed.length; q++) {
           const p = placed[q];
-          const ox = Math.min(cx + bw, p.x + p.w) - Math.max(cx, p.x);
-          const oy = Math.min(cy + bh, p.y + p.h) - Math.max(cy, p.y);
+          const ox = Math.min(cx + fullW, p.x + p.w) - Math.max(cx, p.x);
+          const oy = Math.min(cy + fullH, p.y + p.h) - Math.max(cy, p.y);
           if (ox > 0 && oy > 0) score += ox * oy;
         }
         if (score < bestScore) {
@@ -7647,31 +8508,49 @@ body.modal-open{overflow:hidden;}
         }
         if (score === 0) break;
       }
-      if (!emphasize && bestScore > bw * bh * 0.24) return; /* 미니 칩은 자리가 없으면 이름표만 생략 */
-      placed.push({ x: best.x, y: best.y, w: bw, h: bh });
-      const ex = Math.max(best.x + 8, Math.min(best.x + bw - 8, m.x));
-      const ey = Math.max(best.y, Math.min(best.y + bh, m.y));
-      if (emphasize) {
-        c.strokeStyle = 'rgba(8,13,21,.7)';
-        c.lineWidth = 3;
-        c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
-        c.strokeStyle = m.color;
-        c.lineWidth = 1.2;
-        c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
-      }
-      rrPath(c, best.x, best.y, bw, bh, emphasize ? 10 : 8);
-      c.fillStyle = emphasize ? 'rgba(8,13,21,.86)' : 'rgba(8,13,21,.7)';
+      placed.push({ x: best.x, y: best.y, w: fullW, h: fullH });
+      const nameX = best.x + (fullW - bw) / 2;
+      const nameY = best.y + (hudW ? hudH + 3 : 0);
+      const ex = Math.max(nameX + 8, Math.min(nameX + bw - 8, m.x));
+      const ey = Math.max(nameY, Math.min(nameY + bh, m.y));
+      c.strokeStyle = 'rgba(8,13,21,.7)';
+      c.lineWidth = 3;
+      c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
+      c.strokeStyle = m.color;
+      c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(best.ax, best.ay); c.lineTo(ex, ey); c.stroke();
+      rrPath(c, nameX, nameY, bw, bh, 10);
+      c.fillStyle = 'rgba(8,13,21,.86)';
       c.fill();
       c.strokeStyle = m.color;
-      c.lineWidth = emphasize ? 1.4 : 1.1;
+      c.lineWidth = 1.4;
       c.stroke();
       c.fillStyle = m.color;
-      c.beginPath(); c.arc(best.x + (emphasize ? 10.5 : 7), best.y + bh / 2, emphasize ? 3.2 : 2.1, 0, Math.PI * 2); c.fill();
-      c.fillStyle = emphasize ? '#F4F8FD' : m.color;
-      c.font = emphasize ? font : miniFont;
+      c.beginPath(); c.arc(nameX + 10.5, nameY + bh / 2, 3.2, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#F4F8FD';
+      c.font = font;
       c.textAlign = 'left';
       c.textBaseline = 'middle';
-      c.fillText(m.name, best.x + (emphasize ? padL - 2 : miniPadL - 2), best.y + bh / 2 + 0.5);
+      c.fillText(m.name, nameX + padL - 2, nameY + bh / 2 + 0.5);
+      if (hudW) {
+        const hx = best.x + (fullW - hudW) / 2;
+        const hy = best.y;
+        rrPath(c, hx, hy, hudW, hudH, 8);
+        c.fillStyle = 'rgba(8,13,21,.88)';
+        c.fill();
+        c.strokeStyle = 'rgba(245,183,59,.72)';
+        c.lineWidth = 1.1;
+        c.stroke();
+        c.font = hudFont;
+        c.textAlign = 'left';
+        c.textBaseline = 'middle';
+        let tx = hx + (hudW - (w1 + hudGap + w2)) / 2;
+        c.fillStyle = '#FFDC82';
+        c.fillText(hudText1, tx, hy + hudH / 2 + 0.5);
+        tx += w1 + hudGap;
+        c.fillStyle = '#FDA4AF';
+        c.fillText(hudText2, tx, hy + hudH / 2 + 0.5);
+      }
     });
   }
 
@@ -8129,6 +9008,7 @@ body.modal-open{overflow:hidden;}
     if (flybyState.focusIdx < 0 || !flybyState.visible[flybyState.focusIdx]) {
       flybyState.focusIdx = defaultFocusIdx();
       DIRECTOR.lastRank[flybyState.focusIdx] = currentRankOf(flybyState.focusIdx);
+      DIRECTOR.prevOrder = null;
       syncFocusRow();
     }
     const allInfos = FLYBY_DATA.riders.map(function (r, i) {
@@ -8286,6 +9166,7 @@ body.modal-open{overflow:hidden;}
     if (!isFinite(v)) return;
     flybyState.time = Math.max(0, Math.min(FLYBY_MAX, v));
     flybyState.lastTs = 0;
+    DIRECTOR.prevOrder = null;   /* 타임라인 점프 직후 엉뚱한 추월 자막 방지 */
     if (!flybyState.playing) setPlayState(false);
     renderFlyby();
   });
@@ -8505,13 +9386,16 @@ body.modal-open{overflow:hidden;}
         }
       }
       if (docEl.requestFullscreen) {
-        const p = docEl.requestFullscreen();
+        let p = null;
+        try { p = docEl.requestFullscreen({ navigationUI: 'hide' }); } catch (err) { try { p = docEl.requestFullscreen(); } catch (err2) { p = null; } }
         if (p && p.then) {
-          p.then(tryLock).catch(function () { showBoardToast('전체화면 전환 실패 — 자동 회전을 켜거나 Chrome에서 열어 주세요'); });
+          p.then(tryLock).catch(function () {
+            try { const p2 = docEl.requestFullscreen(); if (p2 && p2.then) p2.then(tryLock).catch(function () { showBoardToast('전체화면 전환 실패 — 자동 회전을 켜거나 Chrome에서 열어 주세요'); }); } catch (err2) {}
+          });
         } else tryLock();
       } else if (docEl.webkitRequestFullscreen) {
         try { docEl.webkitRequestFullscreen(); } catch (err) {}
-        showBoardToast('자동 회전을 켜거나 Chrome에서 열어 주세요');
+        tryLock();
       } else {
         showBoardToast('자동 회전을 켜거나 Chrome에서 열어 주세요');
       }
@@ -9097,7 +9981,7 @@ body.modal-open{overflow:hidden;}
     if (closeBtn && closeBtn.focus) { try { closeBtn.focus({ preventScroll: true }); } catch (err) {} }
   }
   function closeModal(id) {
-    pausePlayerCardVideo();
+    if (id !== 'levelModal') pausePlayerCardVideo();   /* v3.4 — 레벨 모달이 닫혀도 뒤의 선수 카드 영상은 계속 */
     if (id) {
       const elm = document.getElementById(id);
       if (elm) elm.hidden = true;
@@ -9163,8 +10047,9 @@ body.modal-open{overflow:hidden;}
   }
 
   /* 풀블리드 세로 카드 — 배경 미디어(영상/아바타) 위에 상·하단 그라데이션 오버레이로 UI를 얹는다.
-     · 상단: 좌상단 시즌 순위·실사 헬멧 원형 배지·카테고리 / 우상단 닫기(×)
-     · 하단: 이름·타이틀 + 글래스 칩 6개(완주 기록·직전 차·평균 파워·W/kg·최고 기록·누적 완주·별·훈련 동물) */
+     · 상단: 좌상단 시즌 순위·실사 헬멧 원형 배지·카테고리 / 우상단 닫기(×) · 그 아래 v3.4 메탈 레벨 배지(클릭 → 레벨 구성도)
+     · 하단: 이름·타이틀 + v3.4 다음 레벨까지 XP 진행 바 + 5대 기여도 칩(각 20%)
+             + 글래스 칩 6개(완주 기록·직전 차·평균 파워·W/kg·최고 기록·누적 완주·별·훈련 동물) */
   function buildFullBleedCardHtml(profile, media) {
     const st = profile.stat;
     const title = profile.title;
@@ -9175,18 +10060,23 @@ body.modal-open{overflow:hidden;}
     const topCount = topA ? (st.animals[st.topAnimal] || 0) : 0;
     const planned = SEASON_DATA.plannedRounds;
     const memberKey = st.member || st.name;
+    const avKey = avatarKeyFor(memberKey) || avatarKeyFor(st.name);
+    /* v3.4 — 노찐(jrim) 카드 영상만 미세 비율 보정(대두감 완화) · 원본 파일은 손대지 않음 */
+    const jrimCls = (avKey === 'noh') ? ' pcf-media-jrim' : '';
+    const lvl = riderLevelFor(memberKey) || riderLevelFor(st.name);
+    const lvTier = lvl.tier;
 
     let mediaHtml;
     if (media.kind === 'video') {
       const v = media.video;
-      mediaHtml = '<div class="pcf-media pcf-media-video" aria-hidden="true">' +
+      mediaHtml = '<div class="pcf-media pcf-media-video' + jrimCls + '" aria-hidden="true">' +
         '<video id="jrimCardVideo" src="' + v.video + '"' + (v.poster ? ' poster="' + v.poster + '"' : '') +
         (v.w ? ' width="' + v.w + '"' : '') + (v.h ? ' height="' + v.h + '"' : '') +
         ' autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"' +
         (v.anim ? ' data-anim="' + v.anim + '"' : '') + (v.poster ? ' data-poster="' + v.poster + '"' : '') +
         '></video></div>';
     } else {
-      mediaHtml = '<div class="pcf-media pcf-media-avatar" style="--pcf-glow:' + (TONE_GLOW_RGB[catTone] || TONE_GLOW_RGB.cyan) + ';" aria-hidden="true">' +
+      mediaHtml = '<div class="pcf-media pcf-media-avatar' + jrimCls + '" style="--pcf-glow:' + (TONE_GLOW_RGB[catTone] || TONE_GLOW_RGB.cyan) + ';" aria-hidden="true">' +
         '<img src="' + media.src + '" alt="" draggable="false"></div>';
     }
 
@@ -9196,6 +10086,13 @@ body.modal-open{overflow:hidden;}
       : '';
     const helmetHtml = '<span class="pcf-helmet-ring" aria-hidden="true">' + renderHelmetImg(memberKey, 34) + '</span>';
     const catHtml = '<span class="pcf-cat cat-' + catTone + '">' + cat.label + '</span>';
+    /* v3.4 — 우상단 사각 명함형 메탈 레벨 배지 (클릭 → 레벨 구성도 & XP 기여도 모달) */
+    const badgeHtml = '<button type="button" class="pcf-badge-btn" data-level-rider="' + escHtml(memberKey) + '"' +
+      ' style="--lv-accent:' + lvTier.accent + ';--lv-glow:' + lvTier.glow + ';"' +
+      ' aria-label="' + escHtml(st.name) + ' Lv.' + lvl.level + ' ' + lvTier.kr + ' 레벨 배지 — 레벨 구성도와 XP 기여도 보기">' +
+      levelBadgeSVG(lvTier, { compact: true, lv: lvl.level }) +
+      '<span class="pcf-badge-pill"><b>Lv.' + lvl.level + '</b><span>' + lvTier.kr + '</span></span>' +
+      '</button>';
 
     const latest = latestRaceResultFor(memberKey) || latestRaceResultFor(st.name);
     const chips = [];
@@ -9229,14 +10126,28 @@ body.modal-open{overflow:hidden;}
       return '<div class="pcf-chip"><span class="pcf-k">' + c.k + '</span><span class="pcf-v">' + c.v + '</span><span class="pcf-s' + (c.cls ? ' ' + c.cls : '') + '">' + c.s + '</span></div>';
     }).join('');
 
+    /* v3.4 — 다음 레벨까지 XP 진행 바 + 5대 기여도 칩 (각 20%) */
+    const levelHtml = '<div class="pcf-level">' +
+        '<div class="pcf-level-top"><span class="pcf-level-k">다음 레벨까지</span>' +
+          '<span class="pcf-level-v"><b>' + fmtNum(lvl.cur) + '</b> / ' + fmtNum(lvl.req) + ' XP</span></div>' +
+        '<div class="pcf-level-row"><div class="pcf-level-bar"><i class="pcf-level-fill" style="width:' + lvl.pctW + '%"></i></div>' +
+          '<span class="pcf-level-pct">' + lvl.pct + '%</span></div>' +
+      '</div>' +
+      '<div class="pcf-contrib" role="group" aria-label="XP 기여도 5대 항목 각 20%">' +
+        LEVEL_CONTRIB.map(function (x) {
+          return '<span class="pcf-cchip" style="--c:' + x.c + '"><i></i>' + x.k + '<b>20%</b></span>';
+        }).join('') +
+      '</div>';
+
     const titleBadge = title ? buildTitleBadge(title) : null;
-    return mediaHtml +
+    return mediaHtml + badgeHtml +
       '<div class="pcf-top"><div class="pcf-top-left">' + rankHtml + helmetHtml + catHtml + '</div></div>' +
-      '<div class="pcf-bottom">' +
+      '<div class="pcf-bottom" style="--lv-accent:' + lvTier.accent + ';--lv-glow:' + lvTier.glow + ';--lv-fill:' + lvTier.fill + ';">' +
         '<div class="pcf-head">' +
           '<h3 class="pcf-name" id="playerCardName">' + st.name + (st.team ? ' <span class="pc-team">' + st.team + '</span>' : '') + '</h3>' +
           (titleBadge ? titleBadge.outerHTML : '') +
         '</div>' +
+        levelHtml +
         '<div class="pcf-grid" role="group" aria-label="' + st.name + ' 기록 요약">' + chipsHtml + '</div>' +
       '</div>';
   }
@@ -9873,6 +10784,13 @@ body.modal-open{overflow:hidden;}
   /* v2.4 모달 · 공유 이미지 */
   initModals();
   initShareModal();
+  /* v3.4 — 선수 카드 우상단 메탈 레벨 배지 클릭 → 레벨 구성도 & XP 기여도 모달 */
+  document.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('.pcf-badge-btn') : null;
+    if (!btn) return;
+    e.preventDefault();
+    openLevelModal(btn.getAttribute('data-level-rider') || '');
+  });
   const starRuleIco = document.querySelector('.star-rule-ico');
   if (starRuleIco) starRuleIco.innerHTML = starSvg('gold', 14);
 })();
