@@ -7429,7 +7429,8 @@ body.modal-open{overflow:hidden;}
     c.fillText(pkTxt, pp.x + 10, pkY);
     reserveBox(pkTxt, pp.x + 10, pkY, peakFont, 3, Math.round(16 * fs), 'left');
 
-    /* 라이더 ID 라벨 — v3.2.1: 선택한 라이더 1명에게만 표시 (기본은 아바타만 깔끔하게) */
+    /* 라이더 ID 라벨 — v3.2.1: 선택한 라이더 1명에게만 표시 (기본은 아바타만 깔끔하게)
+       v3.2.2 — m.r 이 아바타는 반높이(ah*0.5)·헬멧은 반지름이 되어 커진 머리 위로 라벨이 뜬다 */
     const font = '800 ' + Math.round(12 * fs) + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
     const h = Math.round(20 * fs), padL = Math.round(17 * fs), padR = Math.round(9 * fs);
     const miniFont = '700 ' + Math.round(10 * fs) + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif';
@@ -7442,12 +7443,12 @@ body.modal-open{overflow:hidden;}
       const tw = c.measureText(m.name).width;
       const bw = emphasize ? (padL + tw + padR) : (miniPadL + tw + miniPadR);
       const bh = emphasize ? h : miniH;
-      const r = m.r;
+      const r = m.r;   /* v3.2.2 — 아바타는 반높이, 헬멧은 반지름 → 라벨·연결선이 얼굴·헬멧을 가리지 않게 */
       const cands = [
-        { x: m.x + r * 0.7, y: m.y - r - bh * 0.68, ax: m.x + r * 0.5, ay: m.y - r * 0.62 },
-        { x: m.x - r * 0.7 - bw, y: m.y - r - bh * 0.68, ax: m.x - r * 0.5, ay: m.y - r * 0.62 },
-        { x: m.x + r * 1.15, y: m.y - bh / 2, ax: m.x + r * 0.86, ay: m.y },
-        { x: m.x - r * 1.15 - bw, y: m.y - bh / 2, ax: m.x - r * 0.86, ay: m.y },
+        { x: m.x + r * 0.55, y: m.y - r - bh - 2, ax: m.x + r * 0.45, ay: m.y - r * 0.76 },
+        { x: m.x - r * 0.55 - bw, y: m.y - r - bh - 2, ax: m.x - r * 0.45, ay: m.y - r * 0.76 },
+        { x: m.x + r * 0.95, y: m.y - bh / 2, ax: m.x + r * 0.84, ay: m.y },
+        { x: m.x - r * 0.95 - bw, y: m.y - bh / 2, ax: m.x - r * 0.84, ay: m.y },
         { x: m.x - bw / 2, y: m.y + r + 5, ax: m.x, ay: m.y + r * 0.9 },
         { x: m.x - bw / 2, y: m.y - r - bh - 3, ax: m.x, ay: m.y - r * 0.9 },
         { x: m.x - bw / 2, y: m.y - r - bh * 2 - 6, ax: m.x, ay: m.y - r * 0.9 }
@@ -7544,7 +7545,7 @@ body.modal-open{overflow:hidden;}
     }
 
     const markerScreens = [];
-    const markerR = Math.max(13, Math.min(21, replayW / 40));   /* v3.2.1 — 트랙 위 아이콘 확대(≈1.15x) */
+    const markerR = Math.max(16, Math.min(26, replayW / 36));   /* v3.2.2 — 헬멧 원형 마커 확대(PC 21→26px, 모바일 13→16px ≈1.25x) */
     /* 현재 순위 — 선두 3명 라벨 강조, 나머지는 미니 칩 */
     const rankList = [];
     FLYBY_DATA.riders.forEach(function (r, i) {
@@ -7662,8 +7663,8 @@ body.modal-open{overflow:hidden;}
           const swayAmp = uphillNow ? 0.17 : 0.075;                     /* 업힐은 좌우 댄싱이 큼 */
           const sway = moving ? Math.sin(ph * 0.5 + it.i * 0.9) * swayAmp : 0;
           const lean = (moving && sprintNow) ? 0.10 : 0;                /* 스프린트는 앞기울기 */
-          /* v3.2.1 — 트랙 위 아바타 스프라이트 약 1.3x 확대(PC 46→60px, 모바일 38→48px) — 얼굴·자세·자전거 실루엣 또렷하게 */
-          const baseH = Math.max(48, Math.min(60, rad * 2.85));
+          /* v3.2.2 — 트랙 위 아바타 스프라이트 추가 확대(PC 60→84px, 모바일 48→66px ≈1.4x) — 코스·카메라 배율(BASE_CAM_ZOOM 1.58)은 v3.2.1 그대로 */
+          const baseH = Math.max(66, Math.min(84, rad * 3.23));
           const ah = baseH * zoomBoost * leadBoost;
           const aw = ah * avImg.naturalWidth / avImg.naturalHeight;
           const liftPx = lift * ah;
@@ -7703,7 +7704,7 @@ body.modal-open{overflow:hidden;}
           c.shadowOffsetY = 3;
           c.drawImage(avImg, -aw / 2, -ah, aw, ah);
           c.restore();
-          markerScreens.push({ x: top.x, y: cenY - liftPx, r: Math.max(rad, ah * 0.42), name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i, focus: flybyState.pickIdx >= 0 && it.i === flybyState.pickIdx });
+          markerScreens.push({ x: top.x, y: cenY - liftPx, r: Math.max(rad, ah * 0.5), name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i, focus: flybyState.pickIdx >= 0 && it.i === flybyState.pickIdx });
         } else {
           if (it.i === leader) {
             c.strokeStyle = r.color;
