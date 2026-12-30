@@ -655,7 +655,7 @@ button{font-family:inherit;}
 /* ── 탭 — 누르는 입체 3D 버튼 (상단 하이라이트 · 하단 베벨 · 눌림 효과) ──────── */
 .tabs{
   display:grid;
-  grid-template-columns:repeat(3, minmax(0,1fr));
+  grid-template-columns:repeat(4, minmax(0,1fr));
   gap:11px;
   padding:0 2px;
   margin:20px 0 18px;
@@ -717,6 +717,10 @@ button{font-family:inherit;}
 }
 .tab.is-active .tab-ico{filter:drop-shadow(0 1px 0 rgba(255,255,255,.4));}
 .tab.is-active .tab-txt{text-shadow:0 1px 0 rgba(255,255,255,.35);}
+@media (max-width:560px){
+  /* v3.5 — 4개 탭: 좁은 화면에서는 2×2 로 정렬해 글자 잘림·넘침 0px */
+  .tabs{grid-template-columns:repeat(2, minmax(0,1fr));}
+}
 @media (max-width:400px){
   .tabs{gap:9px;}
   .tab{min-height:62px; padding:7px 2px 8px;}
@@ -4046,6 +4050,115 @@ body.modal-open{overflow:hidden;}
   .rotate-tip:hover{filter:brightness(1.08); transform:translateY(-2px);}
 }
 
+/* ═════════════════════════════════════════════════════════════════════════
+   v3.5 — 🪪 RCS 선수단 도감 탭 (29명 3D 아바타 갤러리)
+   · 상단 따뜻한 배너 + 필터 칩(전체 · 동작 영상 · 브랜드별) + 카드 그리드 + 라이트박스
+   ═════════════════════════════════════════════════════════════════════════ */
+.roster-banner{
+  position:relative; overflow:hidden; margin-bottom:14px; padding:22px 20px 20px;
+  background:linear-gradient(150deg, rgba(46,34,14,.95) 0%, rgba(16,23,36,.96) 58%, rgba(11,18,29,.97) 100%);
+}
+.roster-banner::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(440px 230px at 6% -20%, rgba(245,183,59,.30), transparent 64%),
+    radial-gradient(360px 230px at 100% 0%, rgba(56,189,248,.14), transparent 70%);
+}
+.roster-banner > *{position:relative;}
+.roster-eyebrow{margin:0 0 4px; font-family:var(--font-display); font-size:13px; letter-spacing:.18em; color:var(--gold-l); font-weight:700;}
+.roster-banner-title{margin:0; font-size:clamp(20px, 4.6vw, 27px); line-height:1.25; font-weight:900; color:#FFF7E2; text-shadow:0 2px 14px rgba(0,0,0,.45);}
+.roster-banner-title .roster-count{color:var(--gold-l); font-family:var(--font-display); font-size:1.14em; letter-spacing:.01em;}
+.roster-recruit{margin-top:14px; padding:14px 15px; border-radius:16px; border:1px dashed rgba(245,183,59,.55); background:linear-gradient(180deg, rgba(245,183,59,.14), rgba(245,183,59,.05)); box-shadow:inset 0 1px 0 rgba(255,255,255,.06);}
+.roster-recruit-head{display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:clamp(15.5px, 3.9vw, 18.5px); font-weight:900; color:#FFE6A6;}
+.roster-recruit-ico{display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:9px; background:rgba(245,183,59,.22); border:1px solid rgba(245,183,59,.5); font-size:16px; flex:none;}
+.roster-recruit-desc{margin:0; font-size:clamp(13px, 3.2vw, 15px); line-height:1.6; color:var(--ink-2);}
+.roster-recruit-desc strong{color:#FFE6A6; font-weight:800;}
+.roster-recruit-soft{color:var(--gray);}
+
+.roster-filters{display:flex; flex-direction:column; gap:9px; margin:0 0 12px;}
+.roster-chips{display:flex; flex-wrap:wrap; gap:7px;}
+.roster-chip, .roster-brand-chip{
+  appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; gap:6px;
+  min-height:38px; padding:7px 13px; border-radius:999px; border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(36,52,74,.92), rgba(15,24,38,.95)); color:var(--ink-2);
+  font-size:13.5px; font-weight:800; line-height:1.15; cursor:pointer; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .16s ease, color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .1s ease;
+}
+.roster-chip b, .roster-brand-chip b{font-family:var(--font-display); font-size:15px; color:var(--gold-l); letter-spacing:.02em;}
+.roster-chip.is-active, .roster-brand-chip.is-active{
+  border-color:#FFF0BE; background:linear-gradient(180deg,#FFEEAE 0%,#F7BE48 52%,#DD9A20 100%); color:#171006;
+  box-shadow:0 3px 0 #8A5D0B, 0 8px 18px rgba(245,183,59,.3), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.roster-chip.is-active b, .roster-brand-chip.is-active b{color:#3A2400;}
+.roster-chip:focus-visible, .roster-brand-chip:focus-visible, .roster-card:focus-visible, .roster-nav-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+.roster-brand-chips{padding:10px; border-radius:14px; border:1px solid rgba(92,126,166,.26); background:rgba(9,14,24,.5);}
+.roster-brand-chips[hidden]{display:none !important;}
+.roster-result{margin:0; font-size:12.5px; color:var(--muted);}
+
+.roster-grid{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px;}
+.roster-item{min-width:0; display:flex;}
+.roster-card{
+  appearance:none; -webkit-appearance:none; position:relative; display:flex; flex-direction:column; width:100%;
+  padding:0; border-radius:18px; border:1px solid rgba(96,130,170,.42); text-align:left; color:inherit;
+  background:linear-gradient(168deg, #1B2A3D 0%, #0D1624 100%);
+  box-shadow:0 12px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.07);
+  overflow:hidden; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.roster-card:active{transform:scale(.985);}
+.roster-thumb{position:relative; display:block; width:100%; aspect-ratio:3/4; background:#0c1320; overflow:hidden;}
+.roster-thumb img{display:block; width:100%; height:100%; object-fit:cover; object-position:center; transition:transform .35s ease;}
+.roster-thumb::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(5,9,16,0) 58%, rgba(5,9,16,.46) 100%);}
+.roster-no{position:absolute; top:8px; left:8px; z-index:2; padding:2px 7px; border-radius:999px; background:rgba(7,12,20,.72); border:1px solid rgba(125,165,210,.4); font-family:var(--font-display); font-size:12.5px; font-weight:700; letter-spacing:.06em; color:var(--gold-l); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);}
+.roster-video-badge{position:absolute; top:8px; right:8px; z-index:2; display:inline-flex; align-items:center; gap:3px; padding:3px 8px; border-radius:999px; background:linear-gradient(180deg,#FFE08F,#F5B73B 62%,#DE9A1E); color:#221503; font-size:11px; font-weight:900; letter-spacing:.01em; box-shadow:0 2px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.65);}
+.roster-meta{display:flex; flex-direction:column; gap:2px; padding:10px 11px 12px; border-top:1px solid rgba(92,126,166,.24); background:linear-gradient(180deg, rgba(18,28,43,.9), rgba(11,18,29,.96)); min-width:0; transition:background .18s ease;}
+.roster-name{font-size:clamp(13px, 2.9vw, 15.5px); font-weight:900; color:#F8FBFF; line-height:1.25; overflow-wrap:anywhere;}
+.roster-bike{font-size:clamp(11px, 2.5vw, 12.5px); color:var(--gray); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.roster-empty{grid-column:1/-1; padding:26px 10px; text-align:center; color:var(--muted); font-size:14px;}
+.roster-note{margin:12px 2px 0; font-size:12.5px; color:var(--muted); line-height:1.55;}
+.roster-note b{color:var(--gold-l);}
+
+.modal-card.roster-modal-card{max-width:460px; padding:0; background:linear-gradient(168deg,#16222F 0%,#0A111B 100%);}
+.roster-modal-media{position:relative; background:#0c1320;}
+.roster-modal-media img{display:block; width:100%; max-height:min(62vh, 512px); object-fit:contain; background:#0c1320;}
+.roster-modal-info{padding:16px 18px calc(18px + env(safe-area-inset-bottom));}
+.roster-modal-eyebrow{margin:0 0 3px; font-family:var(--font-display); font-size:12.5px; letter-spacing:.16em; color:var(--gold-l); font-weight:700;}
+.roster-modal-name{margin:0; font-size:24px; font-weight:900; color:#FFF7E2; line-height:1.2; overflow-wrap:anywhere;}
+.roster-modal-bike{margin:7px 0 0; font-size:14.5px; color:var(--ink-2); font-weight:700;}
+.roster-modal-bike span{display:inline-block; margin-right:6px; padding:1px 8px; border-radius:999px; background:rgba(56,189,248,.14); border:1px solid rgba(125,211,252,.4); color:var(--cyan-l); font-family:var(--font-display); font-size:12.5px; letter-spacing:.08em;}
+.roster-modal-video{margin:10px 0 0; padding:9px 11px; border-radius:12px; background:rgba(245,183,59,.12); border:1px solid rgba(245,183,59,.45); color:#FFE6A6; font-size:13px; line-height:1.5;}
+.roster-modal-video[hidden]{display:none !important;}
+.roster-modal-video b{color:#FFE9A6;}
+.roster-modal-nav{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px;}
+.roster-nav-btn{appearance:none; -webkit-appearance:none; min-height:42px; padding:8px 14px; border-radius:12px; border:1px solid var(--line); background:linear-gradient(180deg,#2A3E58,#15243A); color:var(--ink-2); font-size:13.5px; font-weight:800; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .16s ease, color .16s ease, border-color .16s ease;}
+.roster-nav-btn:active{transform:scale(.97);}
+.roster-modal-pos{font-family:var(--font-display); font-size:14px; color:var(--gray); letter-spacing:.06em;}
+
+@media (max-width:1100px){ .roster-grid{grid-template-columns:repeat(4, minmax(0,1fr));} }
+@media (max-width:860px){ .roster-grid{grid-template-columns:repeat(3, minmax(0,1fr));} }
+@media (max-width:560px){
+  .roster-banner{padding:18px 15px 16px;}
+  .roster-recruit{padding:12px 12px;}
+  .roster-grid{grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px;}
+}
+@media (max-width:400px){
+  .roster-grid{gap:8px;}
+  .roster-card{border-radius:15px;}
+  .roster-meta{padding:8px 9px 10px;}
+  .roster-video-badge{font-size:10px; padding:2px 6px;}
+  .roster-no{top:6px; left:6px; font-size:11.5px; padding:1px 6px;}
+}
+@media (hover: hover){
+  .roster-card:hover{transform:translateY(-3px); border-color:#FFF0BE; box-shadow:0 16px 34px rgba(245,183,59,.24), 0 0 0 1px rgba(245,183,59,.55);}
+  .roster-card:hover .roster-thumb img{transform:scale(1.045);}
+  .roster-card:hover .roster-meta{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127);}
+  .roster-card:hover .roster-name{color:#141005;}
+  .roster-card:hover .roster-bike{color:#2A1B00;}
+  .roster-chip:hover:not(.is-active), .roster-brand-chip:hover:not(.is-active), .roster-nav-btn:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127); color:#0B1020; border-color:#FFF0BE;}
+  .roster-chip:hover:not(.is-active) b, .roster-brand-chip:hover:not(.is-active) b{color:#3A2400;}
+}
+
 </style>
 </head>
 <body>
@@ -4123,6 +4236,7 @@ body.modal-open{overflow:hidden;}
       <button type="button" class="tab is-active" role="tab" id="tab-records" aria-selected="true" aria-controls="panel-records" tabindex="0"><span class="tab-ico" aria-hidden="true">📊</span><span class="tab-txt">회차별 기록</span></button>
       <button type="button" class="tab" role="tab" id="tab-flyby" aria-selected="false" aria-controls="panel-flyby" tabindex="-1"><span class="tab-ico" aria-hidden="true">🎬</span><span class="tab-txt">레이스리플레이</span></button>
       <button type="button" class="tab" role="tab" id="tab-season" aria-selected="false" aria-controls="panel-season" tabindex="-1"><span class="tab-ico" aria-hidden="true">❄️</span><span class="tab-txt">겨울 시즌 누적</span></button>
+      <button type="button" class="tab" role="tab" id="tab-roster" aria-selected="false" aria-controls="panel-roster" tabindex="-1"><span class="tab-ico" aria-hidden="true">🪪</span><span class="tab-txt">RCS 선수단</span></button>
     </div>
 
     <!-- ── 탭 1: 회차별 기록 ─────────────────────────────────────────── -->
@@ -4357,6 +4471,31 @@ body.modal-open{overflow:hidden;}
       <p id="seasonScale" class="season-scale"></p>
       <p class="season-note">※ 실제 회차가 쌓이면 회원별 누적 기록과 그날 만난 훈련 동물이 자동으로 채워집니다.</p>
     </section>
+
+    <!-- ── 탭 4: RCS 선수단 도감 (v3.5) ───────────────────────────────── -->
+    <section id="panel-roster" class="tab-panel" role="tabpanel" aria-labelledby="tab-roster" hidden>
+      <div class="roster-banner card">
+        <p class="roster-eyebrow">RCS 3D ROSTER</p>
+        <h2 class="roster-banner-title">RCS 3D 선수단 · <span class="roster-count" id="rosterTotalCount">29</span>명 등록 완료</h2>
+        <div class="roster-recruit">
+          <p class="roster-recruit-head"><span class="roster-recruit-ico" aria-hidden="true">🪪</span>아바타 추가 제작 접수 중!</p>
+          <p class="roster-recruit-desc">아직 등록되지 않은 회원님은 <strong>카페 댓글</strong>로 <strong>자전거 사진 · 헬멧 · 얼굴 사진</strong>을 남겨 주세요! <span class="roster-recruit-soft">(참여 못 하셔도 언제든 환영합니다 😊)</span></p>
+        </div>
+      </div>
+
+      <div class="roster-filters">
+        <div class="roster-chips" id="rosterFilterBar" role="group" aria-label="선수단 필터">
+          <button type="button" class="roster-chip is-active" data-filter="all" aria-pressed="true">전체 <b id="rosterAllCount">29</b></button>
+          <button type="button" class="roster-chip" data-filter="video" aria-pressed="false">🎬 동작 영상 <b id="rosterVideoCount">8</b></button>
+          <button type="button" class="roster-chip" data-filter="brand" aria-pressed="false">🚴 브랜드별</button>
+        </div>
+        <div class="roster-chips roster-brand-chips" id="rosterBrandBar" role="group" aria-label="브랜드 선택" hidden></div>
+        <p class="roster-result" id="rosterResult" aria-live="polite"></p>
+      </div>
+
+      <div id="rosterGrid" class="roster-grid" role="list" aria-label="RCS 3D 선수단 3D 아바타 도감"></div>
+      <p class="roster-note">※ 카드를 누르면 아바타를 크게 볼 수 있어요 · <b>🎬 세리머니</b> 배지는 동작 영상이 완성된 선수예요.</p>
+    </section>
   </main>
 
   <footer class="foot">
@@ -4415,6 +4554,25 @@ body.modal-open{overflow:hidden;}
   <div class="modal-card level-card" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
     <button type="button" class="modal-close" data-close-modal aria-label="레벨 구성도 닫기">✕</button>
     <div id="levelCardBody"></div>
+  </div>
+</div>
+
+<!-- ══ 모달: RCS 선수단 아바타 확대 (v3.5) ══════════ -->
+<div class="modal-backdrop" id="rosterModal" hidden>
+  <div class="modal-card roster-modal-card" role="dialog" aria-modal="true" aria-labelledby="rosterModalName">
+    <button type="button" class="modal-close" data-close-modal aria-label="아바타 확대 닫기">✕</button>
+    <div class="roster-modal-media"><img id="rosterModalImg" alt="" width="400" height="533" decoding="async"></div>
+    <div class="roster-modal-info">
+      <p class="roster-modal-eyebrow" id="rosterModalNo">#01 · RCS 3D ROSTER</p>
+      <h3 class="roster-modal-name" id="rosterModalName"></h3>
+      <p class="roster-modal-bike"><span id="rosterModalBrand"></span><b id="rosterModalBike"></b></p>
+      <p class="roster-modal-video" id="rosterModalVideo" hidden>🎬 <b>세리머니 동작 영상</b>이 있는 선수예요 — 레이스리플레이 피니시 세리머니에서 만나 보세요!</p>
+      <div class="roster-modal-nav">
+        <button type="button" class="roster-nav-btn" id="rosterPrev" aria-label="이전 선수">← 이전</button>
+        <span class="roster-modal-pos" id="rosterModalPos">1 / 29</span>
+        <button type="button" class="roster-nav-btn" id="rosterNext" aria-label="다음 선수">다음 →</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -4477,24 +4635,24 @@ body.modal-open{overflow:hidden;}
   const MEMBER_HELMETS = {
     '이피디': { desc: '흰색 · KASK Utopia', ids: ['이피디'], base: '#FFFFFF', base2: '#E2EBF6', vents: '#223043', rim: '#C3CFDD', gloss: true },
     '노찐': { desc: '노란색 · MET Trenta (순프린트와 같은 모델)', ids: ['노찐'], base: '#FFD93B', base2: '#F0AE00', vents: '#3A2E05', rim: '#B98400', gloss: true },
-    '조동현': { desc: '버건디·블랙 투톤 (유광) · MET', ids: ['DH CHO[RCS]'], base: '#8E2434', base2: '#5C1220', rear: '#11151B', vents: '#151016', rim: '#0D1116', gloss: true },
+    'DH CHO[RCS]': { desc: '버건디·블랙 투톤 (유광) · MET', ids: ['DH CHO[RCS]'], base: '#8E2434', base2: '#5C1220', rear: '#11151B', vents: '#151016', rim: '#0D1116', gloss: true },
     '순프린트': { desc: '그레이(건메탈/다크 실버) 유광 · MET', ids: ['순프린트'], base: '#8792A0', base2: '#3B4450', vents: '#121922', rim: '#1C242E', gloss: true },
-    '조성범': { desc: '화이트·실버·그레이/블랙 투톤 + 빨간 턱끈·후면 레드 포인트 · MET', base: '#FFFFFF', base2: '#E6EBF2', mid: '#B7C1CE', rear: '#2B333E', vents: '#141A22', rim: '#3B4551', strap: '#E53935', dot: [12.4, 20.2, 2.5, '#E53935'], gloss: true },
-    '서지우': { desc: '화이트·블랙 라인 · ABUS GameChanger', base: '#FFFFFF', base2: '#E8EDF4', line: '#141A22', vents: '#141A22', rim: '#141A22', gloss: true },
-    '전대현': { desc: '블랙→터쿼이즈 그라데이션 + 레드·옐로우 포인트 + 뒷면 흰 구름 · SPECIALIZED', stops: [[0, '#12161D'], [0.42, '#1C7F95'], [0.78, '#2EC2E0'], [1, '#7FE4F7']], gradDir: 'h', vents: '#0A1016', rim: '#0B1218', topAccent: '#FFD21E', frontAccent: '#E8343A', cloud: true, gloss: false },
+    'RCS Rider #2': { desc: '화이트·실버·그레이/블랙 투톤 + 빨간 턱끈·후면 레드 포인트 · MET', base: '#FFFFFF', base2: '#E6EBF2', mid: '#B7C1CE', rear: '#2B333E', vents: '#141A22', rim: '#3B4551', strap: '#E53935', dot: [12.4, 20.2, 2.5, '#E53935'], gloss: true },
+    '서쪽이': { desc: '화이트·블랙 라인 · ABUS GameChanger', base: '#FFFFFF', base2: '#E8EDF4', line: '#141A22', vents: '#141A22', rim: '#141A22', gloss: true },
+    '넘버쓰리': { desc: '블랙→터쿼이즈 그라데이션 + 레드·옐로우 포인트 + 뒷면 흰 구름 · SPECIALIZED', stops: [[0, '#12161D'], [0.42, '#1C7F95'], [0.78, '#2EC2E0'], [1, '#7FE4F7']], gradDir: 'h', vents: '#0A1016', rim: '#0B1218', topAccent: '#FFD21E', frontAccent: '#E8343A', cloud: true, gloss: false },
     '지니렉카': { desc: '실버(화이트) · 상단 Red Bull Racing 로고 + 블랙 림 · HJC', ids: ['지니렉카'], base: '#F3F6FA', base2: '#A9B6C6', vents: '#141A21', rim: '#141A21', redbull: true, gloss: true },
     '장군님': { desc: '화이트 에어로 + 뒷면 형광 옐로우 포인트', ids: ['장군님'], base: '#FFFFFF', base2: '#E9EEF5', rear: '#D8FF3F', vents: '#1A212B', rim: '#1B222C', gloss: true },
-    '권남희': { desc: '화이트 에어로 (유광) · 블랙 벤트', ids: ['kwon namhi'], base: '#FFFFFF', base2: '#E5ECF5', vents: '#0E1319', rim: '#D3DCE7', gloss: true },
-    '손창길': { desc: '화이트 · 블랙 KASK 로고 · KASK', ids: ['changkil son'], base: '#FFFFFF', base2: '#E7EDF5', vents: '#161D26', rim: '#C9D3DF', logo: '#141A22', gloss: true },
+    '올리비아': { desc: '화이트 에어로 (유광) · 블랙 벤트', ids: ['kwon namhi'], base: '#FFFFFF', base2: '#E5ECF5', vents: '#0E1319', rim: '#D3DCE7', gloss: true },
+    'changkil son': { desc: '화이트 · 블랙 KASK 로고 · KASK', ids: ['changkil son'], base: '#FFFFFF', base2: '#E7EDF5', vents: '#161D26', rim: '#C9D3DF', logo: '#141A22', gloss: true },
     '토니정': { desc: '블랙 (유광) · 화이트 로고 · KPLUS', ids: ['토니정'], base: '#2B333E', base2: '#0B0F15', vents: '#05080C', rim: '#05080C', logo: '#F4F8FD', gloss: true, glossOpacity: 0.2 },
-    '김건희': { desc: '화이트 · 블랙 벤트 슬롯', base: '#FFFFFF', base2: '#E9EEF5', vents: '#0F141B', rim: '#D5DDE7', gloss: false },
+    'RCS Rider #3': { desc: '화이트 · 블랙 벤트 슬롯', base: '#FFFFFF', base2: '#E9EEF5', vents: '#0F141B', rim: '#D5DDE7', gloss: false },
     '조라이더': { desc: '화이트 · 블랙 벤트 · KASK', ids: ['조라이더'], base: '#FAFCFF', base2: '#E3EAF3', vents: '#0F141B', rim: '#1B222C', logo: '#141A22', gloss: true },
-    '공우경': { desc: '화이트 에어로 · 블랙 스트라이프 · ABUS', base: '#FFFFFF', base2: '#E7EDF5', stripe: '#141A22', vents: '#1A222C', rim: '#C8D2DE', gloss: true },
-    '이상아': { desc: '화이트 · 블랙 가로 벤트 스트라이프', ids: ['Lee sangaRCS'], base: '#FFFFFF', base2: '#E9EEF5', hstripes: true, hstripeColor: '#11161D', rim: '#D5DDE7', gloss: false },
-    '고성제': { desc: '화이트 · 블랙 림/벤트 + 상단 레드 포인트 · HJC', base: '#FFFFFF', base2: '#E8EEF6', vents: '#11161D', rim: '#11161D', topAccent: '#E12D33', gloss: true },
-    '김영희': { desc: '라이트 그레이/화이트 · 블랙 벤트', ids: ['Kim, young-hee Team_rcs', 'Kim young-hee Team_rcs'], base: '#F1F4F8', base2: '#CBD4E0', vents: '#131922', rim: '#B7C2D0', gloss: false },
-    '김선아': { desc: '그레이 상단 · 더스티 핑크 측면 투톤 · 블랙 벤트 · 버건디 포인트', ids: ['sunah Kim'], base: '#B97A8F', base2: '#9A5F77', top: '#8D96A5', vents: '#14181F', rim: '#7A2E3E', gloss: false },
-    '유진성': { desc: '올 화이트 (유광) · 블랙 벤트 안쪽', base: '#FFFFFF', base2: '#EDF1F7', vents: '#0B0F15', rim: '#DCE4EE', gloss: true, glossOpacity: 0.5 },
+    'RCS Rider #4': { desc: '화이트 에어로 · 블랙 스트라이프 · ABUS', base: '#FFFFFF', base2: '#E7EDF5', stripe: '#141A22', vents: '#1A222C', rim: '#C8D2DE', gloss: true },
+    'Lee sangaRCS': { desc: '화이트 · 블랙 가로 벤트 스트라이프', ids: ['Lee sangaRCS'], base: '#FFFFFF', base2: '#E9EEF5', hstripes: true, hstripeColor: '#11161D', rim: '#D5DDE7', gloss: false },
+    '흑곰': { desc: '화이트 · 블랙 림/벤트 + 상단 레드 포인트 · HJC', base: '#FFFFFF', base2: '#E8EEF6', vents: '#11161D', rim: '#11161D', topAccent: '#E12D33', gloss: true },
+    'Flame_eye': { desc: '라이트 그레이/화이트 · 블랙 벤트', ids: ['Kim, young-hee Team_rcs', 'Kim young-hee Team_rcs'], base: '#F1F4F8', base2: '#CBD4E0', vents: '#131922', rim: '#B7C2D0', gloss: false },
+    '🌟나바리': { desc: '그레이 상단 · 더스티 핑크 측면 투톤 · 블랙 벤트 · 버건디 포인트', ids: ['sunah Kim'], base: '#B97A8F', base2: '#9A5F77', top: '#8D96A5', vents: '#14181F', rim: '#7A2E3E', gloss: false },
+    '나름온순': { desc: '올 화이트 (유광) · 블랙 벤트 안쪽', base: '#FFFFFF', base2: '#EDF1F7', vents: '#0B0F15', rim: '#DCE4EE', gloss: true, glossOpacity: 0.5 },
     '그분': { desc: '올 블랙 (유광) 에어로 · 측면 메시/벌집 벤트 · 상단 화이트 로고', ids: ['그분'], base: '#2A303A', base2: '#090C11', vents: '#04060A', rim: '#04060A', gloss: true, glossOpacity: 0.22, mesh: true, skipVents: true, topLogo: '#F4F8FD' }
   };
   const DEFAULT_HELMET = { desc: '기본 헬멧 (미확정)', isDefault: true, base: '#9AA6B5', base2: '#56616F', vents: '#1B2531', rim: '#303B48', gloss: false };
@@ -10948,6 +11106,232 @@ body.modal-open{overflow:hidden;}
   }
 
   /* ════════════════════════════════════════════════════════════════════
+     v3.5 — 🪪 RCS 선수단 도감 탭 (29명 3D 아바타 갤러리)
+     · 공개 표시명만 사용 — 별명이 있으면 별명, 없으면 MyWhoosh ID,
+       ID가 확인되지 않은 선수는 RCS Rider #N (공개 실명 0건)
+     · 🎬 세리머니 뱃지는 보드 데이터 RIDER_FINISH_VIDEOS 기준으로 판정
+     · 이미지: roster/roster_NN.webp (400×533 · loading="lazy")
+     ════════════════════════════════════════════════════════════════════ */
+  const ROSTER_MEMBERS = [
+    { no: 1,  name: '이피디',       bike: 'S-Works Tarmac SL6',  brand: 'S-WORKS',    vk: 'lee' },
+    { no: 2,  name: '순프린트',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    vk: 'hong' },
+    { no: 3,  name: '그분',         bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'han' },
+    { no: 4,  name: '노찐',         bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'noh' },
+    { no: 5,  name: '장군님',       bike: 'Cannondale LAB71',   brand: 'CANNONDALE', vk: 'jeon' },
+    { no: 6,  name: '올리비아',     bike: 'S-Works Tarmac SL8', brand: 'S-WORKS' },
+    { no: 7,  name: 'Flame_eye',    bike: 'S-Works Tarmac SL8', brand: 'S-WORKS' },
+    { no: 8,  name: '지니렉카',     bike: 'WIAWIS Aero',        brand: 'WIAWIS',     vk: 'sj' },
+    { no: 9,  name: 'jaeil lee',    bike: 'Pinarello Dogma',    brand: 'PINARELLO' },
+    { no: 10, name: 'RCS Rider #1', bike: 'Pinarello Dogma',    brand: 'PINARELLO' },
+    { no: 11, name: 'Lee sangaRCS', bike: 'LOOK',               brand: 'LOOK' },
+    { no: 12, name: '조라이더',     bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'jo' },
+    { no: 13, name: 'RCS Rider #2', bike: 'Cervélo S5',         brand: 'CERVÉLO' },
+    { no: 14, name: '토니정',       bike: 'Giant Propel',       brand: 'GIANT',      vk: 'jh' },
+    { no: 15, name: 'RCS Rider #3', bike: 'Colnago V5Rs',       brand: 'COLNAGO' },
+    { no: 16, name: 'RCS Rider #4', bike: 'BMC Teammachine',    brand: 'BMC' },
+    { no: 17, name: '🌟나바리',     bike: 'Giant TCR Pro',      brand: 'GIANT' },
+    { no: 18, name: 'DH CHO[RCS]',  bike: 'Pinarello Dogma',    brand: 'PINARELLO' },
+    { no: 19, name: 'changkil son', bike: 'Giant TCR',          brand: 'GIANT' },
+    { no: 20, name: 'RCS hakmo',    bike: 'Pinarello Dogma',    brand: 'PINARELLO' },
+    { no: 21, name: 'JJ kang',      bike: 'Scott Addict',       brand: 'SCOTT' },
+    { no: 22, name: 'Seokhwan Ko',  bike: 'Canyon Aeroad',      brand: 'CANYON' },
+    { no: 23, name: 'Sungju Jung',  bike: 'Giant TCR Pro',      brand: 'GIANT' },
+    { no: 24, name: '나름온순',     bike: 'Cervélo S5',         brand: 'CERVÉLO' },
+    { no: 25, name: '쥐돌이',       bike: 'Scott RC',           brand: 'SCOTT' },
+    { no: 26, name: '넘버쓰리',     bike: 'Cervélo S5',         brand: 'CERVÉLO' },
+    { no: 27, name: 'RCS Rider #5', bike: 'FACTOR ONE',         brand: 'FACTOR' },
+    { no: 28, name: '서쪽이',       bike: 'Giant Liv Aero',     brand: 'GIANT' },
+    { no: 29, name: '흑곰',         bike: 'Giant TCR',          brand: 'GIANT' }
+  ];
+  const ROSTER_BRAND_FILTERS = ['S-WORKS', 'CERVÉLO', 'PINARELLO', 'GIANT', 'CANYON', 'SCOTT'];
+  const rosterState = { filter: 'all', brand: null, view: [] };
+  const rosterModalState = { idx: -1 };
+
+  function rosterPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function rosterHasVideo(m) {
+    return !!(m && m.vk && RIDER_FINISH_VIDEOS[m.vk] && RIDER_FINISH_VIDEOS[m.vk].video);
+  }
+  function rosterBrandGroup(m) {
+    return ROSTER_BRAND_FILTERS.indexOf(m.brand) >= 0 ? m.brand : 'ETC';
+  }
+  function rosterMatch(m) {
+    if (rosterState.filter === 'video') return rosterHasVideo(m);
+    if (rosterState.filter === 'brand' && rosterState.brand) return rosterBrandGroup(m) === rosterState.brand;
+    return true;
+  }
+
+  function renderRoster() {
+    const grid = document.getElementById('rosterGrid');
+    if (!grid) return;
+    const list = ROSTER_MEMBERS.filter(rosterMatch);
+    rosterState.view = list;
+    grid.replaceChildren();
+    if (!list.length) {
+      const p = el('p', 'roster-empty');
+      p.textContent = '해당하는 선수가 없어요.';
+      grid.appendChild(p);
+    } else {
+      list.forEach(function (m) {
+        const item = el('div', 'roster-item');
+        item.setAttribute('role', 'listitem');
+        const btn = el('button', 'roster-card');
+        btn.type = 'button';
+        btn.dataset.no = String(m.no);
+        btn.setAttribute('aria-label', m.name + ' — ' + m.bike + ', 아바타 크게 보기');
+        const thumb = el('span', 'roster-thumb');
+        const img = document.createElement('img');
+        img.src = 'roster/roster_' + rosterPad2(m.no) + '.webp';
+        img.alt = m.name + ' 3D 아바타';
+        img.width = 400;
+        img.height = 533;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.draggable = false;
+        thumb.appendChild(img);
+        const no = el('span', 'roster-no');
+        no.textContent = '#' + rosterPad2(m.no);
+        thumb.appendChild(no);
+        if (rosterHasVideo(m)) {
+          const vb = el('span', 'roster-video-badge');
+          vb.textContent = '🎬 세리머니';
+          vb.title = '동작 영상 완성';
+          thumb.appendChild(vb);
+        }
+        const meta = el('span', 'roster-meta');
+        const nm = el('span', 'roster-name');
+        nm.textContent = m.name;
+        const bk = el('span', 'roster-bike');
+        bk.textContent = m.bike;
+        meta.appendChild(nm);
+        meta.appendChild(bk);
+        btn.appendChild(thumb);
+        btn.appendChild(meta);
+        btn.addEventListener('click', function () { openRosterModal(m.no); });
+        item.appendChild(btn);
+        grid.appendChild(item);
+      });
+    }
+    const res = document.getElementById('rosterResult');
+    if (res) {
+      let txt;
+      if (rosterState.filter === 'video') txt = '🎬 동작 영상이 완성된 선수 ' + list.length + '명';
+      else if (rosterState.filter === 'brand' && rosterState.brand) txt = '🚴 ' + (rosterState.brand === 'ETC' ? '기타 브랜드' : rosterState.brand) + ' ' + list.length + '명';
+      else if (rosterState.filter === 'brand') txt = '🚴 브랜드별 — 전체 ' + list.length + '명';
+      else txt = '전체 ' + list.length + '명';
+      res.textContent = txt;
+    }
+  }
+
+  function rosterModalList() {
+    return (rosterState.view && rosterState.view.length) ? rosterState.view : ROSTER_MEMBERS;
+  }
+  function fillRosterModal(m) {
+    const list = rosterModalList();
+    const i = list.indexOf(m);
+    rosterModalState.idx = i;
+    const img = document.getElementById('rosterModalImg');
+    const src = 'roster/roster_' + rosterPad2(m.no) + '.webp';
+    if (img) { img.src = src; img.alt = m.name + ' 3D 아바타'; }
+    const set = function (id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; };
+    set('rosterModalNo', '#' + rosterPad2(m.no) + ' · RCS 3D ROSTER');
+    set('rosterModalName', m.name);
+    set('rosterModalBrand', m.brand);
+    set('rosterModalBike', m.bike);
+    set('rosterModalPos', (i + 1) + ' / ' + list.length);
+    const v = document.getElementById('rosterModalVideo');
+    if (v) v.hidden = !rosterHasVideo(m);
+  }
+  function openRosterModal(no) {
+    const list = rosterModalList();
+    let m = null;
+    for (let i = 0; i < list.length; i++) { if (list[i].no === no) { m = list[i]; break; } }
+    if (!m) { for (let j = 0; j < ROSTER_MEMBERS.length; j++) { if (ROSTER_MEMBERS[j].no === no) { m = ROSTER_MEMBERS[j]; break; } } }
+    if (!m) return;
+    fillRosterModal(m);
+    openModal('rosterModal');
+  }
+  function stepRosterModal(dir) {
+    const list = rosterModalList();
+    if (list.length < 2 || rosterModalState.idx < 0) return;
+    const next = (rosterModalState.idx + dir + list.length) % list.length;
+    fillRosterModal(list[next]);
+  }
+
+  function initRoster() {
+    const bar = document.getElementById('rosterFilterBar');
+    const brandBar = document.getElementById('rosterBrandBar');
+    const total = ROSTER_MEMBERS.length;
+    const videoCount = ROSTER_MEMBERS.filter(rosterHasVideo).length;
+    const setCount = function (id, v) { const e = document.getElementById(id); if (e) e.textContent = String(v); };
+    setCount('rosterAllCount', total);
+    setCount('rosterVideoCount', videoCount);
+    setCount('rosterTotalCount', total);
+
+    if (bar) {
+      Array.prototype.forEach.call(bar.querySelectorAll('.roster-chip'), function (chip) {
+        chip.addEventListener('click', function () {
+          const f = chip.dataset.filter;
+          rosterState.filter = f;
+          if (f !== 'brand') rosterState.brand = null;
+          Array.prototype.forEach.call(bar.querySelectorAll('.roster-chip'), function (c) {
+            const on = c === chip;
+            c.classList.toggle('is-active', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          if (brandBar) brandBar.hidden = f !== 'brand';
+          if (f === 'brand') buildRosterBrandChips();
+          renderRoster();
+        });
+      });
+    }
+    function buildRosterBrandChips() {
+      if (!brandBar || brandBar.dataset.ready === '1') return;
+      brandBar.dataset.ready = '1';
+      const counts = {};
+      ROSTER_MEMBERS.forEach(function (m) { const g = rosterBrandGroup(m); counts[g] = (counts[g] || 0) + 1; });
+      const defs = [{ id: null, label: '전체 브랜드', n: total }];
+      ROSTER_BRAND_FILTERS.forEach(function (b) { defs.push({ id: b, label: b, n: counts[b] || 0 }); });
+      defs.push({ id: 'ETC', label: '기타', n: counts.ETC || 0 });
+      defs.forEach(function (def) {
+        const b = el('button', 'roster-brand-chip');
+        b.type = 'button';
+        b.dataset.brand = def.id === null ? '' : def.id;
+        const on = def.id === null;
+        if (on) b.classList.add('is-active');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.appendChild(document.createTextNode(def.label + ' '));
+        const cnt = document.createElement('b');
+        cnt.textContent = String(def.n);
+        b.appendChild(cnt);
+        b.addEventListener('click', function () {
+          rosterState.filter = 'brand';
+          rosterState.brand = def.id;
+          Array.prototype.forEach.call(brandBar.querySelectorAll('.roster-brand-chip'), function (c) {
+            const act = c === b;
+            c.classList.toggle('is-active', act);
+            c.setAttribute('aria-pressed', act ? 'true' : 'false');
+          });
+          renderRoster();
+        });
+        brandBar.appendChild(b);
+      });
+    }
+
+    const prev = document.getElementById('rosterPrev');
+    const next = document.getElementById('rosterNext');
+    if (prev) prev.addEventListener('click', function () { stepRosterModal(-1); });
+    if (next) next.addEventListener('click', function () { stepRosterModal(1); });
+    document.addEventListener('keydown', function (e) {
+      const modal = document.getElementById('rosterModal');
+      if (!modal || modal.hidden) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepRosterModal(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepRosterModal(1); }
+    });
+
+    renderRoster();
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
      초기화
      ════════════════════════════════════════════════════════════════════ */
   buildCatBar(recordCatBar, 'records', function () {
@@ -10977,6 +11361,7 @@ body.modal-open{overflow:hidden;}
   /* v2.4 모달 · 공유 이미지 */
   initModals();
   initShareModal();
+  initRoster();   /* v3.5 — 🪪 RCS 선수단 도감 탭 */
   /* v3.4 — 선수 카드 우상단 메탈 레벨 배지 클릭 → 레벨 구성도 & XP 기여도 모달 */
   document.addEventListener('click', function (e) {
     const btn = e.target && e.target.closest ? e.target.closest('.pcf-badge-btn') : null;
