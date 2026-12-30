@@ -1451,10 +1451,19 @@ button{font-family:inherit;}
   pointer-events:none;
   white-space:nowrap;
 }
-.map-meta{
+/* 캔버스 좌상단 배지 묶음 — 코스 정보 + 실시간 랩 배지(LAP 1 / 2 · FINAL LAP · FINISH) */
+.map-badges{
   position:absolute;
   top:10px;
   left:12px;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:nowrap;
+  pointer-events:none;
+}
+.map-meta{
   font-family:var(--font-display);
   font-size:14px;
   font-weight:700;
@@ -1464,12 +1473,44 @@ button{font-family:inherit;}
   border:1px solid rgba(56,189,248,.3);
   border-radius:999px;
   padding:3px 10px;
+  white-space:nowrap;
   pointer-events:none;
 }
 .map-meta-short{display:none;}
-/* 좁은 화면 — 상단 코스 배지를 짧게(31.1km · ↑280m) 줄여 우상단 3D 기본 버튼과 겹치지 않게 */
+.map-lap{
+  font-family:var(--font-display);
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.06em;
+  line-height:1.2;
+  color:var(--ink-2);
+  background:rgba(8,13,21,.78);
+  border:1px solid rgba(125,165,210,.48);
+  border-radius:999px;
+  padding:3px 10px;
+  white-space:nowrap;
+  pointer-events:none;
+  box-shadow:0 2px 8px rgba(0,0,0,.32);
+}
+.map-lap[hidden]{display:none !important;}
+.map-lap.is-lap1{color:var(--cyan-l); border-color:rgba(56,189,248,.42);}
+.map-lap.is-final{
+  color:#1A1204;
+  background:linear-gradient(180deg, #FFE08F, #F5B73B 68%, #E0A127);
+  border-color:rgba(245,183,59,.95);
+  box-shadow:0 2px 12px rgba(245,183,59,.46), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.map-lap.is-finish{
+  color:#FFE7A6;
+  background:linear-gradient(180deg, rgba(245,183,59,.36), rgba(180,110,10,.42));
+  border-color:rgba(245,183,59,.98);
+  box-shadow:0 2px 12px rgba(245,183,59,.48), inset 0 1px 0 rgba(255,255,255,.36);
+}
+/* 좁은 화면 — 상단 배지 세로 배치 + 코스 배지를 짧게(31.1km · ↑280m) — 우상단 3D 기본 버튼과 겹침 0 */
 @media (max-width:519px){
+  .map-badges{flex-direction:column; align-items:flex-start; gap:4px;}
   .map-meta{font-size:12px; padding:3px 8px; letter-spacing:.04em;}
+  .map-lap{font-size:12px; padding:3px 8px; letter-spacing:.05em;}
   .map-meta-full{display:none;}
   .map-meta-short{display:inline;}
   .view-btn{min-height:32px; padding:0 9px; font-size:12px;}
@@ -1793,6 +1834,23 @@ button{font-family:inherit;}
   color:var(--ink-2);
   white-space:nowrap;
 }
+/* 파워(W) 옆 현재 심박 — ♥ 숫자만 간결하게 */
+.live-metrics{
+  display:inline-flex;
+  align-items:baseline;
+  justify-content:flex-end;
+  gap:8px;
+  min-width:0;
+  white-space:nowrap;
+}
+.live-hr{
+  font-family:var(--font-display);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.01em;
+  color:#FDA4AF;
+  white-space:nowrap;
+}
 .story{
   margin-top:14px;
   padding-top:12px;
@@ -1842,8 +1900,8 @@ button{font-family:inherit;}
   display:grid;
   align-items:center;
   gap:10px;
-  grid-template-columns:1fr auto;
-  grid-template-areas:"clock play" "speed speed";
+  grid-template-columns:minmax(0,1fr) auto auto;
+  grid-template-areas:"clock play mute" "speed speed speed";
 }
 .clock-box{
   grid-area:clock;
@@ -1912,6 +1970,32 @@ button{font-family:inherit;}
 }
 .play-btn.is-playing .ico-play{display:none;}
 .play-btn.is-playing .ico-pause{display:block;}
+/* 🔊/🔇 음소거 토글 — 기본 ON, 끄면 BGM·효과음 모두 즉시 정지 */
+.mute-btn{
+  grid-area:mute;
+  appearance:none;
+  -webkit-appearance:none;
+  width:52px;
+  height:52px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:rgba(13,21,33,.72);
+  color:var(--ink);
+  font-size:22px;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .2s, border-color .2s, color .2s, transform .12s, opacity .2s;
+}
+.mute-btn:hover{border-color:rgba(56,189,248,.55); color:var(--cyan-l);}
+.mute-btn:active{transform:scale(.96);}
+.mute-btn:focus-visible{outline:2px solid var(--cyan-l); outline-offset:3px;}
+.mute-btn .mute-ico{display:block; line-height:1; pointer-events:none;}
+.mute-btn.is-muted{color:var(--muted); border-color:rgba(148,163,184,.28); background:rgba(13,21,33,.42); opacity:.82;}
 .speed-group{
   grid-area:speed;
   display:flex;
@@ -2641,8 +2725,8 @@ button{font-family:inherit;}
 }
 @media (min-width:1000px){
   .control-top{
-    grid-template-columns:auto auto 1fr;
-    grid-template-areas:"clock play speed";
+    grid-template-columns:auto auto auto 1fr;
+    grid-template-areas:"clock play mute speed";
     gap:16px;
   }
   .speed-group{justify-self:end; width:100%; max-width:360px;}
@@ -2883,6 +2967,19 @@ body.modal-open{overflow:hidden;}
   object-fit:contain; object-position:center bottom;
   filter:drop-shadow(0 14px 24px rgba(0,0,0,.55)) drop-shadow(0 0 16px rgba(125,211,252,.16));
 }
+/* J Rim 개인 선수 카드 — 무음 자동 반복 영상(또는 포스터 폴백 이미지) */
+.pc-figure.pc-figure-video video,
+.pc-figure.pc-figure-video img{
+  display:block;
+  height:100%; width:auto; max-width:100%;
+  object-fit:contain; object-position:center;
+  border-radius:16px;
+  border:1px solid rgba(125,211,252,.30);
+  box-shadow:0 14px 30px rgba(0,0,0,.55), 0 0 18px rgba(125,211,252,.14);
+  background:#0c1320;
+  filter:none;
+  pointer-events:none;
+}
 /* 서브 배지 — 아바타 우하단 모서리에 작은 원형 배지로 얹어 얼굴·자전거를 가리지 않게 */
 .pc-helmet-badge{
   position:absolute; right:2px; bottom:2px; z-index:2;
@@ -2993,14 +3090,25 @@ body.modal-open{overflow:hidden;}
 
 @media (max-width:519px){
   .replay-controls{padding-top:1px;}
+  .replay-controls .control-top{gap:8px;}
   .replay-controls .clock-value b{font-size:32px;}
   .replay-controls .play-btn{min-height:46px; min-width:104px; padding:0 16px; font-size:16px;}
+  .replay-controls .mute-btn{width:44px; height:44px; min-height:44px; font-size:19px;}
   .replay-controls .speed-btn{min-height:40px; font-size:15.5px;}
   .replay-controls .timeline{height:38px;}
   .replay-controls .timeline-ends{margin-top:-7px;}
   .map-hint{margin-top:8px; font-size:13px;}
   .zoom-toggle{top:47px;}
   .zoom-btn{width:30px; height:30px; font-size:18px;}
+}
+@media (max-width:359px){
+  /* 아주 좁은 화면 — 컨트롤 한 줄(시계·재생·음소거)이 넘치지 않게 */
+  .replay-controls .control-top{gap:6px;}
+  .replay-controls .clock-label{font-size:11px;}
+  .replay-controls .clock-value b{font-size:24px;}
+  .replay-controls .clock-value small{font-size:12px;}
+  .replay-controls .play-btn{min-height:42px; min-width:80px; padding:0 10px; font-size:14px;}
+  .replay-controls .mute-btn{width:40px; height:40px; min-height:40px; font-size:17px;}
 }
 @media (max-width:779px){
   /* 모바일 참여자 선택 — 컴팩트 가로 스크롤 칩 스트립 */
@@ -3089,6 +3197,8 @@ body.modal-open{overflow:hidden;}
   body.is-replay-tab .live-status{font-size:12.5px;}
   body.is-replay-tab .live-dist{font-size:12px;}
   body.is-replay-tab .live-wkg{font-size:12.5px;}
+  body.is-replay-tab .live-metrics{gap:7px;}
+  body.is-replay-tab .live-hr{font-size:12.5px;}
   body.is-replay-tab .story{margin-top:8px; padding-top:8px;}
   body.is-replay-tab .story-head{margin-bottom:4px;}
   body.is-replay-tab .story-head h4{font-size:13px;}
@@ -3142,7 +3252,9 @@ body.modal-open{overflow:hidden;}
   body.is-replay-tab .board-title-kr{font-size:11.5px;}
   body.is-replay-tab .map-card .pill-sample{font-size:10.5px; padding:2px 7px;}
   body.is-replay-tab .map-wrap{margin-top:6px; border-radius:12px;}
+  body.is-replay-tab .map-badges{top:6px; left:6px; gap:4px;}
   body.is-replay-tab .map-meta{font-size:11.5px; padding:2px 7px;}
+  body.is-replay-tab .map-lap{font-size:11px; padding:2px 7px; letter-spacing:.05em;}
   body.is-replay-tab .view-toggle{top:6px; right:6px;}
   body.is-replay-tab .view-btn{min-height:28px; padding:0 8px; font-size:11.5px;}
   body.is-replay-tab .zoom-toggle{top:40px; right:6px;}
@@ -3155,14 +3267,15 @@ body.modal-open{overflow:hidden;}
   body.is-replay-tab .legend-line{width:14px; height:3px;}
   body.is-replay-tab .replay-controls{margin-top:6px; padding:0 2px;}
   body.is-replay-tab .control-top{
-    grid-template-columns:auto auto minmax(0,1fr);
-    grid-template-areas:"clock play speed";
+    grid-template-columns:auto auto auto minmax(0,1fr);
+    grid-template-areas:"clock play mute speed";
     gap:8px;
   }
   body.is-replay-tab .clock-label{font-size:11px;}
   body.is-replay-tab .clock-value b{font-size:26px;}
   body.is-replay-tab .clock-value small{font-size:13px;}
   body.is-replay-tab .play-btn{min-height:34px; min-width:80px; padding:0 11px; font-size:13.5px; gap:4px;}
+  body.is-replay-tab .mute-btn{width:34px; height:34px; min-height:34px; font-size:15px;}
   body.is-replay-tab .speed-group{justify-self:end; width:100%; max-width:206px;}
   body.is-replay-tab .speed-btn{flex:1 1 0; min-width:0; min-height:32px; font-size:12.5px; padding:0 3px;}
   body.is-replay-tab .replay-controls .timeline-wrap{margin-top:2px;}
@@ -3174,18 +3287,72 @@ body.modal-open{overflow:hidden;}
   body.is-replay-tab .live-head .pill-sample{font-size:10.5px; padding:2px 7px;}
   body.is-replay-tab .live-caption{display:none;}
   body.is-replay-tab .live-list{gap:2px; margin-top:4px;}
-  body.is-replay-tab .live-row{padding:4px 6px; gap:5px; border-radius:8px;}
+  body.is-replay-tab .live-row{padding:3px 4px; gap:3px; border-radius:8px;}
   body.is-replay-tab .live-rank{width:18px; height:18px; font-size:12.5px; border-radius:5px;}
-  body.is-replay-tab .live-dot{width:6px; height:6px; box-shadow:none;}
-  body.is-replay-tab .live-main{display:flex; align-items:baseline; gap:6px; min-width:0;}
-  body.is-replay-tab .live-top{flex:1 1 auto; min-width:0; gap:4px; line-height:1.15; white-space:nowrap;}
-  body.is-replay-tab .live-sub{flex:none; margin-top:0; gap:4px; line-height:1.15; white-space:nowrap;}
-  body.is-replay-tab .live-name{font-size:12.5px;}
-  body.is-replay-tab .live-name .team{font-size:10px;}
-  body.is-replay-tab .live-status{font-size:11px;}
-  body.is-replay-tab .live-dist{font-size:10.5px;}
-  body.is-replay-tab .live-wkg{font-size:11.5px;}
+  body.is-replay-tab .live-dot{width:5px; height:5px; box-shadow:none;}
+  body.is-replay-tab .live-main{display:flex; align-items:baseline; gap:4px; min-width:0;}
+  body.is-replay-tab .live-top{flex:1 1 auto; min-width:0; gap:3px; line-height:1.15; white-space:nowrap;}
+  body.is-replay-tab .live-sub{flex:none; margin-top:0; gap:3px; line-height:1.15; white-space:nowrap;}
+  body.is-replay-tab .live-name{font-size:11px;}
+  body.is-replay-tab .live-name .team{font-size:8.5px;}
+  body.is-replay-tab .live-status{font-size:9.5px; letter-spacing:0;}
+  body.is-replay-tab .live-dist{font-size:9px;}
+  body.is-replay-tab .live-wkg{font-size:10px;}
+  body.is-replay-tab .live-metrics{gap:3px;}
+  body.is-replay-tab .live-hr{font-size:9.5px;}
   body.is-replay-tab .story{display:none;}
+}
+/* 아주 좁은 가로 회전(≤799px) — 랩 배지 세로 배치·팀 표기 숨김·배속 버튼 축소 */
+@media (max-width:799px) and (orientation:landscape) and (max-height:560px){
+  body.is-replay-tab .map-badges{flex-direction:column; align-items:flex-start; gap:3px;}
+  body.is-replay-tab .live-name .team{display:none;}
+  body.is-replay-tab .speed-group{gap:4px;}
+  body.is-replay-tab .speed-btn{font-size:11px; padding:0 2px;}
+}
+/* PC 2단 중계 — 실시간 순위 카드가 가장 좁을 때(320px)도 완주 배지·파워·심박이 넘치지 않게 */
+@media (min-width:1024px) and (max-width:1249px){
+  body.is-replay-tab .live-row{padding:4px 6px; gap:5px;}
+  body.is-replay-tab .live-name{font-size:14px;}
+  body.is-replay-tab .live-name .team{font-size:11.5px;}
+  body.is-replay-tab .live-status{font-size:11.5px;}
+  body.is-replay-tab .live-dist{font-size:11.5px;}
+  body.is-replay-tab .live-wkg{font-size:12px;}
+  body.is-replay-tab .live-hr{font-size:12px;}
+  body.is-replay-tab .live-metrics{gap:5px;}
+  body.is-replay-tab .live-top{gap:5px;}
+}
+/* 모바일 세로 — 완주 배지·파워·심박이 한 줄에 들어가도록 컴팩트 타이포 */
+@media (max-width:519px) and (orientation:portrait){
+  .live-row{padding:8px; gap:8px;}
+  .live-rank{width:24px; height:24px; font-size:17px; border-radius:8px;}
+  .live-dot{width:9px; height:9px;}
+  .live-top{gap:6px;}
+  .live-name{font-size:14.5px;}
+  .live-name .team{font-size:11px;}
+  .live-status{font-size:13px; letter-spacing:0;}
+  .live-dist{font-size:12.5px;}
+  .live-wkg{font-size:12px;}
+  .live-hr{font-size:12px;}
+  .live-metrics{gap:6px;}
+}
+@media (max-width:379px) and (orientation:portrait){
+  .live-row{padding:7px 6px; gap:6px;}
+  .live-rank{width:21px; height:21px; font-size:15px; border-radius:7px;}
+  .live-dot{width:8px; height:8px;}
+  .live-top{gap:4px;}
+  .live-name{font-size:13px;}
+  .live-name .team{font-size:10px;}
+  .live-status{font-size:11px;}
+  .live-dist{font-size:11.5px;}
+  .live-wkg{font-size:11px;}
+  .live-hr{font-size:11px;}
+  .live-metrics{gap:5px;}
+}
+@media (max-width:339px) and (orientation:portrait){
+  .live-name .team{display:none;}
+  .live-top{gap:3px;}
+  .live-name{font-size:12.5px;}
+  .live-status{font-size:10px;}
 }
 </style>
 </head>
@@ -3378,7 +3545,10 @@ body.modal-open{overflow:hidden;}
 
           <div class="map-wrap" id="mapWrap">
             <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 레이스리플레이 — 드래그로 시점을 회전하고 휠·핀치로 확대·축소할 수 있습니다"></canvas>
-            <span class="map-meta"><span class="map-meta-full">2 LAPS · 31.1km · ↑280m</span><span class="map-meta-short">31.1km · ↑280m</span></span>
+            <div class="map-badges">
+              <span class="map-meta"><span class="map-meta-full">2 LAPS · 31.1km · ↑280m</span><span class="map-meta-short">31.1km · ↑280m</span></span>
+              <span class="map-lap is-lap1" id="mapLap" role="status" aria-live="off">LAP 1 / 2</span>
+            </div>
             <div class="view-toggle" role="group" aria-label="3D 카메라 시점">
               <button type="button" class="view-btn is-active" id="view3dBtn" aria-pressed="true">3D 기본</button>
               <button type="button" class="view-btn" id="viewTopBtn" aria-pressed="false">탑뷰</button>
@@ -3407,6 +3577,7 @@ body.modal-open{overflow:hidden;}
                 <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/></svg>
                 <span id="playLabel">재생</span>
               </button>
+              <button type="button" id="muteBtn" class="mute-btn" aria-pressed="true" aria-label="소리 끄기 (배경음악 · 효과음)" title="소리 켜짐"><span id="muteIcon" class="mute-ico" aria-hidden="true">🔊</span></button>
               <div class="speed-group" id="speedGroup" role="group" aria-label="재생 속도"></div>
             </div>
             <div class="timeline-wrap">
@@ -3414,6 +3585,9 @@ body.modal-open{overflow:hidden;}
               <div class="timeline-ends"><span>00:00</span><span>56:40</span></div>
             </div>
           </div>
+          <!-- 레이스리플레이 BGM(일렉/하우스·루프) + 피니쉬 폭죽 효과음 — GitHub Pages 저장소 audio/ 자산 (base64 인라인 금지) -->
+          <audio id="replayBgm" src="audio/bgm.mp3" loop preload="metadata"></audio>
+          <audio id="fireworksSfx" src="audio/fireworks.mp3" preload="auto"></audio>
 
           <div class="map-legend" id="mapLegend" aria-label="라이더 색상 범례"></div>
           <p class="map-hint">드래그로 시점을 돌리고, 마우스 휠·두 손가락 핀치(또는 −/＋ 버튼)로 확대·축소한 뒤 재생을 누르면 56분 40초의 레이스가 선택한 배속으로 압축 재생됩니다. 타임라인을 움직여 원하는 순간으로 바로 이동할 수 있어요.</p>
@@ -3436,7 +3610,7 @@ body.modal-open{overflow:hidden;}
             <h3><span>실시간 순위</span><span class="live-power-tag"> &amp; 파워(W)</span></h3>
             <span class="pill-sample small">예시 레이스리플레이</span>
           </div>
-          <p class="live-caption">선두와의 격차 · 현재 추정 파워(W)</p>
+          <p class="live-caption">선두와의 격차 · ⚡ 파워(W) · ♥ 심박(bpm)</p>
           <ol class="live-list" id="liveList" aria-label="재생 위치 기준 실시간 순위"></ol>
           <p class="live-empty" id="liveEmpty" hidden>표시할 참여자를 선택해 주세요</p>
 
@@ -4024,7 +4198,8 @@ body.modal-open{overflow:hidden;}
      - 출발 직후 Rider S·Rider M 어택 → Corso Climb에서 Soonkwon·skaud H·JJ·Rider T 4인 팩,
        추격 3명(Rider M·J Rim·Rider S), 후미 3명(Rider D·Rider W·Rider B)으로 갈리고 추월이 이어지는 전개
      - elevationProfile: 1바퀴 상대 고도(m) [거리(km), 고도] — 구배·추정 파워 계산용
-     - avgPowerW: 이번 회차 평균 파워(W) — 레이스리플레이 실시간 순위 카드의 절대 파워 표시 기준 */
+     - avgPowerW: 이번 회차 평균 파워(W) — 레이스리플레이 실시간 순위 카드의 절대 파워 표시 기준
+     - avgHr·hrMax: 평균·최대 심박(bpm) — 레이스리플레이 실시간 순위 카드의 현재 심박(♥ 숫자) 표시 기준 */
   const FLYBY_DATA = {
     courseKm: 31.1,
     lapKm: 15.55,
@@ -4042,61 +4217,61 @@ body.modal-open{overflow:hidden;}
     riders: [
       {
         id: 'hong', name: 'Soonkwon 홍Hong[RCS]', shortName: 'Soonkwon', team: '', member: 'Soonkwon 홍Hong[RCS]', initial: 'S', color: '#F5B73B', category: 'master',
-        avgWkg: 4.0, avgPowerW: 248, finishSec: 2742, finishLabel: '45:42',
+        avgWkg: 4.0, avgPowerW: 248, avgHr: 158, hrMax: 178, finishSec: 2742, finishLabel: '45:42',
         splits: [[0, 0], [2, 153], [4, 325], [5.8, 485], [9.6, 855], [12.5, 1106], [15.55, 1368],
           [18.5, 1622], [21, 1849], [24, 2104], [26, 2295], [28.5, 2519], [31.1, 2742]]
       },
       {
         id: 'han', name: 'skaud H', shortName: 'skaud H', team: '', member: 'skaud H', initial: 'H', color: '#38BDF8', category: 'master',
-        avgWkg: 3.8, avgPowerW: 231, finishSec: 2838, finishLabel: '47:18',
+        avgWkg: 3.8, avgPowerW: 231, avgHr: 156, hrMax: 176, finishSec: 2838, finishLabel: '47:18',
         splits: [[0, 0], [2, 173], [4, 352], [5.8, 514], [9.6, 896], [12.5, 1155], [15.55, 1427],
           [18.5, 1687], [21, 1922], [24, 2187], [26, 2386], [28.5, 2623], [31.1, 2838]]
       },
       {
         id: 'jeon', name: 'JJ [RCS]', shortName: 'JJ', team: '', member: 'JJ [RCS]', initial: 'J', color: '#FB7185', category: 'womens',
-        avgWkg: 3.5, avgPowerW: 215, finishSec: 2945, finishLabel: '49:05',
+        avgWkg: 3.5, avgPowerW: 215, avgHr: 159, hrMax: 179, finishSec: 2945, finishLabel: '49:05',
         splits: [[0, 0], [2, 194], [4, 383], [5.8, 558], [9.6, 942], [12.5, 1205], [15.55, 1487],
           [18.5, 1757], [21, 2001], [24, 2273], [26, 2481], [28.5, 2726], [31.1, 2945]]
       },
       {
         id: 'kim', name: 'Rider M', shortName: 'Rider M', team: '[RCS]', member: 'Rider M', initial: 'M', color: '#34D399', category: 'open',
-        avgWkg: 3.3, avgPowerW: 205, finishSec: 3090, finishLabel: '51:30',
+        avgWkg: 3.3, avgPowerW: 205, avgHr: 153, hrMax: 173, finishSec: 3090, finishLabel: '51:30',
         splits: [[0, 0], [2, 119], [4, 323], [5.8, 539], [9.6, 1003], [12.5, 1287], [15.55, 1577],
           [18.5, 1854], [21, 2103], [24, 2386], [26, 2601], [28.5, 2865], [31.1, 3090]]
       },
       {
         id: 'lee', name: 'Rider T', shortName: 'Rider T', team: '[RCS]', member: 'Rider T', initial: 'T', color: '#A78BFA', category: 'open',
-        avgWkg: 3.6, avgPowerW: 212, finishSec: 3125, finishLabel: '52:05',
+        avgWkg: 3.6, avgPowerW: 212, avgHr: 160, hrMax: 180, finishSec: 3125, finishLabel: '52:05',
         splits: [[0, 0], [2, 209], [4, 410], [5.8, 595], [9.6, 971], [12.5, 1258], [15.55, 1559],
           [18.5, 1849], [21, 2110], [24, 2404], [26, 2623], [28.5, 2881], [31.1, 3125]]
       },
       {
         id: 'noh', name: 'J Rim', shortName: 'J Rim', team: '', member: 'J Rim', initial: 'R', color: '#F472B6', category: 'womens',
-        avgWkg: 3.1, avgPowerW: 190, finishSec: 3150, finishLabel: '52:30',
+        avgWkg: 3.1, avgPowerW: 190, avgHr: 157, hrMax: 177, finishSec: 3150, finishLabel: '52:30',
         splits: [[0, 0], [2, 197], [4, 397], [5.8, 580], [9.6, 1014], [12.5, 1298], [15.55, 1597],
           [18.5, 1884], [21, 2142], [24, 2438], [26, 2662], [28.5, 2926], [31.1, 3150]]
       },
       {
         id: 'park', name: 'Rider D', shortName: 'Rider D', team: '[RCS]', member: 'Rider D', initial: 'D', color: '#22D3EE', category: 'master',
-        avgWkg: 3.0, avgPowerW: 188, finishSec: 3220, finishLabel: '53:40',
+        avgWkg: 3.0, avgPowerW: 188, avgHr: 151, hrMax: 171, finishSec: 3220, finishLabel: '53:40',
         splits: [[0, 0], [2, 209], [4, 416], [5.8, 606], [9.6, 1051], [12.5, 1339], [15.55, 1643],
           [18.5, 1936], [21, 2198], [24, 2500], [26, 2727], [28.5, 2995], [31.1, 3220]]
       },
       {
         id: 'jo', name: 'Rider W', shortName: 'Rider W', team: '[RCS]', member: 'Rider W', initial: 'W', color: '#FB923C', category: 'grandmaster',
-        avgWkg: 2.8, avgPowerW: 182, finishSec: 3230, finishLabel: '53:50',
+        avgWkg: 2.8, avgPowerW: 182, avgHr: 148, hrMax: 168, finishSec: 3230, finishLabel: '53:50',
         splits: [[0, 0], [2, 216], [4, 425], [5.8, 616], [9.6, 1062], [12.5, 1351], [15.55, 1656],
           [18.5, 1948], [21, 2210], [24, 2512], [26, 2739], [28.5, 3007], [31.1, 3230]]
       },
       {
         id: 'gang', name: 'Rider S', shortName: 'Rider S', team: '[RCS]', member: 'Rider S', initial: 'S', color: '#E879F9', category: 'master',
-        avgWkg: 2.7, avgPowerW: 168, finishSec: 3320, finishLabel: '55:20',
+        avgWkg: 2.7, avgPowerW: 168, avgHr: 147, hrMax: 167, finishSec: 3320, finishLabel: '55:20',
         splits: [[0, 0], [2, 112], [4, 330], [5.8, 556], [9.6, 1059], [12.5, 1403], [15.55, 1728],
           [18.5, 2025], [21, 2280], [24, 2552], [26, 2759], [28.5, 3020], [31.1, 3320]]
       },
       {
         id: 'jung', name: 'Rider B', shortName: 'Rider B', team: '[RCS]', member: 'Rider B', initial: 'B', color: '#A3E635', category: 'grandmaster',
-        avgWkg: 2.4, avgPowerW: 150, finishSec: 3400, finishLabel: '56:40',
+        avgWkg: 2.4, avgPowerW: 150, avgHr: 143, hrMax: 162, finishSec: 3400, finishLabel: '56:40',
         splits: [[0, 0], [2, 234], [4, 456], [5.8, 658], [9.6, 1131], [12.5, 1439], [15.55, 1760],
           [18.5, 2067], [21, 2342], [24, 2660], [26, 2895], [28.5, 3175], [31.1, 3400]]
       }
@@ -4200,6 +4375,9 @@ body.modal-open{overflow:hidden;}
         resizeReplayCanvas();
         renderFlyby();
       });
+    } else if (flybyState.playing) {
+      /* 다른 탭으로 이동하면 레이스리플레이·BGM 자동 일시정지 */
+      pauseFlyby();
     }
   }
   tabs.forEach(function (tab, idx) {
@@ -5301,6 +5479,20 @@ body.modal-open{overflow:hidden;}
   function estimatePowerW(r, t) {
     return avgPowerWOf(r) * estimatePowerMult(r, t);
   }
+  /* 현재 심박(bpm) — 평균 심박(avgHr)에 페이스 배율(estimatePowerMult)을 연동하고
+     완만한 생리적 출렁임을 더해 138~182bpm 범위의 현실적인 심박 곡선으로 표시 */
+  function estimateHr(r, t) {
+    const avg = r.avgHr != null ? r.avgHr : 150;
+    const max = r.hrMax != null ? r.hrMax : Math.min(182, avg + 20);
+    const phase = ((r.initial ? r.initial.charCodeAt(0) : 0) % 11) * 0.9;
+    const tt = Math.max(0, Math.min(r.finishSec, t));
+    const wobble = Math.sin(tt / 37 + phase) * 2.2 + Math.sin(tt / 11 + phase * 1.7) * 1.4;
+    const hr = avg + (estimatePowerMult(r, tt) - 1) * 48 + wobble;
+    return Math.max(138, Math.min(max, Math.min(182, hr)));
+  }
+  function avgHrOf(r) {
+    return r.avgHr != null ? r.avgHr : Math.round(estimateHr(r, r.finishSec));
+  }
 
   const FLYBY_MAX = Math.max.apply(null, FLYBY_DATA.riders.map(function (r) { return r.finishSec; }));
   const flybyState = {
@@ -5347,6 +5539,25 @@ body.modal-open{overflow:hidden;}
     slowBadge.hidden = !on;
     slowBadge.setAttribute('data-reason', kind || '');
   }
+  /* 3D 캔버스 좌상단 실시간 랩 배지 — 선두 라이더 진행률 기준
+     · 0% ~ <50%: LAP 1 / 2 · 50% ~ <100%: FINAL LAP (골드 강조) · 선두 완주 후: FINISH */
+  function syncLapBadge(leader) {
+    if (!mapLap) return;
+    if (!leader) { mapLap.hidden = true; return; }
+    mapLap.hidden = false;
+    let state = 'lap1', text = 'LAP 1 / 2';
+    if (leader.finished) {
+      state = 'finish'; text = 'FINISH';
+    } else {
+      const prog = FLYBY_DATA.courseKm ? leader.d / FLYBY_DATA.courseKm : 0;
+      if (prog >= 0.5) { state = 'final'; text = 'FINAL LAP'; }
+    }
+    setText(mapLap, text);
+    mapLap.classList.toggle('is-lap1', state === 'lap1');
+    mapLap.classList.toggle('is-final', state === 'final');
+    mapLap.classList.toggle('is-finish', state === 'finish');
+    mapLap.setAttribute('data-state', state);
+  }
 
   /* ════════════════════════════════════════════════════════════════════
      레이스리플레이 3D — 순수 Canvas 입체 통합 코스 레이스리플레이 (외부 라이브러리 0)
@@ -5358,6 +5569,7 @@ body.modal-open{overflow:hidden;}
   const liveEmpty = document.getElementById('liveEmpty');
   const mapEmpty = document.getElementById('mapEmpty');
   const mapLegend = document.getElementById('mapLegend');
+  const mapLap = document.getElementById('mapLap');
   const flybyClock = document.getElementById('flybyClock');
   const timeline = document.getElementById('timeline');
   const playBtn = document.getElementById('playBtn');
@@ -5370,6 +5582,72 @@ body.modal-open{overflow:hidden;}
   const pickerRows = [];
   const liveRows = [];
   const slowBadge = document.getElementById('slowBadge');
+  const muteBtn = document.getElementById('muteBtn');
+  const muteIcon = document.getElementById('muteIcon');
+  const bgmAudio = document.getElementById('replayBgm');
+  const fireworksAudio = document.getElementById('fireworksSfx');
+
+  /* ── 레이스리플레이 BGM(일렉/하우스) + 피니쉬 폭죽 효과음 ────────────────
+     · BGM: audio/bgm.mp3 (GitHub Pages 저장소 자산 · 루프 재생 · base64 인라인 금지)
+     · 효과음: audio/fireworks.mp3 (피니쉬라인 통과 순간 · 1.5초 쿨다운)
+     · 기본 ON 이지만 모바일 정책상 사용자가 '재생' 버튼을 처음 누를 때만 소리 시작
+     · 일시정지/종료 시 BGM 자동 정지 · 🔊/🔇 토글을 끄면 BGM·효과음 모두 즉시 정지 */
+  const replayAudio = { soundOn: true, lastFireworksTs: -Infinity };
+  const FIREWORKS_COOLDOWN_MS = 1500;
+  const BGM_VOLUME = 0.55;
+  const FIREWORKS_VOLUME = 0.9;
+  if (bgmAudio) { bgmAudio.loop = true; bgmAudio.volume = BGM_VOLUME; }
+  if (fireworksAudio) { fireworksAudio.volume = FIREWORKS_VOLUME; }
+
+  function syncMuteButton() {
+    if (!muteBtn) return;
+    const on = replayAudio.soundOn;
+    muteBtn.classList.toggle('is-muted', !on);
+    muteBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    muteBtn.setAttribute('aria-label', on ? '소리 끄기 (배경음악 · 효과음)' : '소리 켜기 (배경음악 · 효과음)');
+    muteBtn.title = on ? '소리 켜짐' : '소리 꺼짐';
+    setText(muteIcon, on ? '🔊' : '🔇');
+  }
+  function startReplayBgm() {
+    if (!bgmAudio || !replayAudio.soundOn) return;
+    if (!bgmAudio.paused) return;
+    const p = bgmAudio.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function stopReplayBgm(reset) {
+    if (!bgmAudio) return;
+    try { bgmAudio.pause(); } catch (err) {}
+    if (reset) { try { bgmAudio.currentTime = 0; } catch (err) {} }
+  }
+  function stopFireworksSfx() {
+    if (!fireworksAudio) return;
+    try { fireworksAudio.pause(); fireworksAudio.currentTime = 0; } catch (err) {}
+  }
+  function setReplaySoundOn(on) {
+    replayAudio.soundOn = !!on;
+    if (!replayAudio.soundOn) {
+      stopReplayBgm(false);
+      stopFireworksSfx();
+    } else if (flybyState.playing) {
+      startReplayBgm();
+    }
+    syncMuteButton();
+  }
+  if (muteBtn) {
+    muteBtn.addEventListener('click', function () { setReplaySoundOn(!replayAudio.soundOn); });
+  }
+  /* 피니쉬라인 통과 순간 — 폭죽 효과음 (1.5초 쿨다운 · 소리 ON 일 때만) */
+  function playFireworksSfx() {
+    if (!replayAudio.soundOn || !fireworksAudio) return;
+    const now = performance.now();
+    if (now - replayAudio.lastFireworksTs < FIREWORKS_COOLDOWN_MS) return;
+    replayAudio.lastFireworksTs = now;
+    try {
+      fireworksAudio.currentTime = 0;
+      const p = fireworksAudio.play();
+      if (p && p.catch) p.catch(function () {});
+    } catch (err) {}
+  }
 
   const replayCanvas = document.getElementById('replayCanvas');
   const replayCtx = replayCanvas ? replayCanvas.getContext('2d') : null;
@@ -6886,16 +7164,21 @@ body.modal-open{overflow:hidden;}
       top.appendChild(status);
       const sub = el('div', 'live-sub');
       const dist = el('span', 'live-dist', '0.00 km');
+      const metrics = el('span', 'live-metrics');
       const wkg = el('span', 'live-wkg', '');
+      const hr = el('span', 'live-hr', '');
+      hr.setAttribute('title', '심박 (bpm)');
+      metrics.appendChild(wkg);
+      metrics.appendChild(hr);
       sub.appendChild(dist);
-      sub.appendChild(wkg);
+      sub.appendChild(metrics);
       main.appendChild(top);
       main.appendChild(sub);
       li.appendChild(rank);
       li.appendChild(dot);
       li.appendChild(main);
       liveList.appendChild(li);
-      liveRows.push({ el: li, rank: rank, status: status, dist: dist, wkg: wkg });
+      liveRows.push({ el: li, rank: rank, status: status, dist: dist, wkg: wkg, hr: hr });
     });
 
     buildRiderPicker();
@@ -7046,12 +7329,16 @@ body.modal-open{overflow:hidden;}
         confettiFired = true;
         spawnConfetti();
         spawnFireworks();
+        if ((t - flybyLastT) <= 90) playFireworksSfx();
       }
     }
     /* 라이더별 골라인 통과 — 화면 중앙 아바타 페이드인·확대 (큰 타임라인 점프는 건너뜀) */
     FLYBY_DATA.riders.forEach(function (r, i) {
       if (!flybyState.visible[i]) return;
-      if (flybyLastT < r.finishSec && t >= r.finishSec && (t - flybyLastT) <= 90) triggerFinisher(i);
+      if (flybyLastT < r.finishSec && t >= r.finishSec && (t - flybyLastT) <= 90) {
+        triggerFinisher(i);
+        playFireworksSfx();
+      }
     });
     flybyLastT = t;
 
@@ -7063,6 +7350,7 @@ body.modal-open{overflow:hidden;}
     const leader = order.length ? order[0] : null;
     const leaderD = leader ? leader.d : 0;
     flybyState.leaderIdx = leader ? leader.i : -1;
+    syncLapBadge(leader);
 
     order.forEach(function (info, idx) {
       const row = liveRows[info.i];
@@ -7084,10 +7372,14 @@ body.modal-open{overflow:hidden;}
       }
       setText(row.status, statusText);
       setText(row.dist, info.d.toFixed(2) + ' km');
-      const powerText = info.finished
-        ? '평균 ' + Math.round(avgPowerWOf(info.r)) + 'W'
-        : '추정 ' + Math.round(estimatePowerW(info.r, t)) + 'W';
-      setText(row.wkg, powerText);
+      /* 파워(W) — 재생 중 ⚡ 현재 추정값 · 완주 후 ⚡ 평균값 (번개 아이콘+숫자만 간결하게) */
+      const powerVal = Math.round(info.finished ? avgPowerWOf(info.r) : estimatePowerW(info.r, t));
+      setText(row.wkg, '⚡ ' + powerVal + 'W');
+      if (row.wkg) row.wkg.setAttribute('title', (info.finished ? '평균 파워 ' : '현재 추정 파워 ') + powerVal + 'W');
+      /* 심박 — 재생 중 ♥ 현재값 · 완주 후 ♥ 평균값 (하트+숫자만 간결하게) */
+      const hrVal = info.finished ? Math.round(avgHrOf(info.r)) : Math.round(estimateHr(info.r, t));
+      setText(row.hr, '♥ ' + hrVal);
+      if (row.hr) row.hr.setAttribute('title', (info.finished ? '평균 심박 ' : '현재 심박 ') + hrVal + 'bpm');
     });
 
     setText(flybyClock, fmtClock(t));
@@ -7112,6 +7404,7 @@ body.modal-open{overflow:hidden;}
     if (flybyState.raf) cancelAnimationFrame(flybyState.raf);
     flybyState.raf = 0;
     setPlayState(false);
+    stopReplayBgm(false);
   }
 
   function flybyTick(ts) {
@@ -7129,6 +7422,7 @@ body.modal-open{overflow:hidden;}
       flybyState.lastTs = 0;
       flybyState.raf = 0;
       setPlayState(false);
+      stopReplayBgm(true);
       return;
     }
     renderFlyby();
@@ -7137,10 +7431,15 @@ body.modal-open{overflow:hidden;}
 
   function startFlyby() {
     if (flybyState.playing) return;
-    if (flybyState.time >= FLYBY_MAX - 0.01) flybyState.time = 0;
+    if (flybyState.time >= FLYBY_MAX - 0.01) {
+      flybyState.time = 0;
+      stopReplayBgm(true);
+    }
     flybyState.playing = true;
     flybyState.lastTs = 0;
     setPlayState(true);
+    /* 사용자 '재생' 클릭 안에서만 BGM 시작 (모바일 자동재생 정책 대응) */
+    startReplayBgm();
     renderFlyby();
     flybyState.raf = requestAnimationFrame(flybyTick);
   }
@@ -7804,7 +8103,38 @@ body.modal-open{overflow:hidden;}
   const modalBackdrops = Array.prototype.slice.call(document.querySelectorAll('.modal-backdrop'));
   let modalLastFocus = null;
 
+  /* J Rim 개인 선수 카드 — 무음 자동 반복 영상(videos/jrim_finish.mp4) + 클라이맥스 포스터(videos/jrim_poster.webp) 폴백 */
+  function pausePlayerCardVideo() {
+    const body = document.getElementById('playerCardBody');
+    if (!body) return;
+    Array.prototype.forEach.call(body.querySelectorAll('video'), function (v) {
+      try { v.pause(); } catch (err) {}
+    });
+  }
+  function initPlayerCardVideo() {
+    const v = document.getElementById('jrimCardVideo');
+    if (!v) return;
+    let fellBack = false;
+    function fallbackToPoster() {
+      if (fellBack) return;
+      fellBack = true;
+      const fig = v.parentElement;
+      if (!fig) return;
+      const img = document.createElement('img');
+      img.src = 'videos/jrim_poster.webp';
+      img.alt = '';
+      img.draggable = false;
+      img.addEventListener('error', function () { img.style.visibility = 'hidden'; });
+      fig.replaceChildren(img);
+    }
+    v.addEventListener('error', fallbackToPoster);
+    try { v.currentTime = 0; } catch (err) {}
+    const p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
   function openModal(id) {
+    pausePlayerCardVideo();
     modalBackdrops.forEach(function (m) { if (m.id !== id) m.hidden = true; });
     const elm = document.getElementById(id);
     if (!elm) return;
@@ -7815,6 +8145,7 @@ body.modal-open{overflow:hidden;}
     if (closeBtn && closeBtn.focus) { try { closeBtn.focus({ preventScroll: true }); } catch (err) {} }
   }
   function closeModal(id) {
+    pausePlayerCardVideo();
     if (id) {
       const elm = document.getElementById(id);
       if (elm) elm.hidden = true;
@@ -7918,10 +8249,15 @@ body.modal-open{overflow:hidden;}
 
     const titleBadge = title ? buildTitleBadge(title, 'lg') : null;
     const pcAvatarSrc = avatarSrcFor(st.member || st.name);
-    /* 메인 = 아바타(있으면) 또는 실사 헬멧 · 서브 = 아바타 있는 회원만 우하단 헬멧 원형 배지 */
+    const pcAvatarKey = avatarKeyFor(st.member || st.name);
+    /* 메인 = 아바타(있으면) 또는 실사 헬멧 · 서브 = 아바타 있는 회원만 우하단 헬멧 원형 배지
+       · J Rim(아바타 키 noh)은 개인 선수 카드에서 무음 자동 반복 영상 + 클라이맥스 포스터로 재생 */
+    const pcFigureHtml = pcAvatarKey === 'noh'
+      ? '<figure class="pc-figure pc-figure-video" aria-hidden="true"><video id="jrimCardVideo" src="videos/jrim_finish.mp4" poster="videos/jrim_poster.webp" width="540" height="960" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></figure>'
+      : '<figure class="pc-figure" aria-hidden="true"><img src="' + pcAvatarSrc + '" alt="" draggable="false"></figure>';
     const pcHeroMedia = pcAvatarSrc
       ? '<div class="pc-hero-media has-avatar">' +
-          '<figure class="pc-figure" aria-hidden="true"><img src="' + pcAvatarSrc + '" alt="" draggable="false"></figure>' +
+          pcFigureHtml +
           '<span class="pc-helmet-badge" aria-hidden="true">' + renderHelmetImg(st.member || st.name, 70) + '</span>' +
         '</div>'
       : '<div class="pc-hero-media"><div class="pc-helmet">' + renderHelmetImg(st.member || st.name, 200) + '</div></div>';
@@ -7959,8 +8295,10 @@ body.modal-open{overflow:hidden;}
     const profile = playerProfileFor(memberOrName);
     const body = document.getElementById('playerCardBody');
     if (!body || !profile) return;
+    pausePlayerCardVideo();
     body.innerHTML = buildPlayerCardHtml(profile);
     openModal('playerModal');
+    initPlayerCardVideo();
   }
 
   /* ── 3비율 공유 이미지 — 순수 HTML5 canvas (외부 라이브러리 0) ────────── */
