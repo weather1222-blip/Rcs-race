@@ -3203,6 +3203,9 @@ body.modal-open{overflow:hidden;}
   .replay-controls .clock-value small{font-size:12px;}
   .replay-controls .play-btn{min-height:42px; min-width:80px; padding:0 10px; font-size:14px;}
   .replay-controls .mute-btn{width:40px; height:40px; min-height:40px; font-size:17px;}
+  /* v3.4.4 — 5버튼(1x 추가)이 320px에서도 잘리지 않게 배속 줄만 살짝 조정 */
+  .replay-controls .speed-group{gap:4px;}
+  .replay-controls .speed-btn{padding:0 2px;}
 }
 @media (max-width:779px){
   /* 모바일 참여자 선택 — 컴팩트 가로 스크롤 칩 스트립 */
@@ -3398,8 +3401,14 @@ body.modal-open{overflow:hidden;}
   body.is-replay-tab .speed-group{gap:4px;}
   body.is-replay-tab .speed-btn{font-size:11px; padding:0 2px;}
 }
+/* v3.4.4 — ≤799px 가로(예: 640~740px)에서도 5개 배속 버튼이 잘림 없이 */
+@media (max-width:799px) and (orientation:landscape) and (max-height:560px){
+  body.is-replay-tab .speed-group{gap:2px;}
+  body.is-replay-tab .speed-btn{font-size:10px; padding:0 1px;}
+}
 /* PC 2단 중계 — 실시간 순위 카드가 가장 좁을 때(320px)도 완주 배지·파워·심박이 넘치지 않게 */
 @media (min-width:1024px) and (max-width:1249px){
+  body.is-replay-tab .replay-controls .speed-btn{padding:0 2px;}   /* v3.4.4 — 5버튼(1x 추가) 120x 여유 */
   body.is-replay-tab .live-row{padding:4px 6px; gap:5px;}
   body.is-replay-tab .live-name{font-size:14px;}
   body.is-replay-tab .live-name .team{font-size:11.5px;}
@@ -3898,7 +3907,7 @@ body.modal-open{overflow:hidden;}
   body.is-replay-tab .play-btn{min-height:28px; min-width:68px; padding:0 10px; font-size:12px; gap:3px;}
   body.is-replay-tab .play-btn .ico{width:14px; height:14px;}
   body.is-replay-tab .mute-btn{width:28px; height:28px; min-height:28px; font-size:13px;}
-  body.is-replay-tab .speed-group{gap:3px; max-width:176px;}
+  body.is-replay-tab .speed-group{gap:3px; max-width:196px;}   /* v3.4.4 — 5버튼(1x 추가) */
   body.is-replay-tab .speed-btn{min-height:26px; font-size:11px; padding:0 2px; border-radius:8px;}
   body.is-replay-tab .replay-controls .timeline-wrap{margin-top:0;}
   body.is-replay-tab .replay-controls .timeline{height:20px;}
@@ -5288,7 +5297,7 @@ body.modal-open{overflow:hidden;}
       [10.4, 33.2], [10.5, 33.2], [10.6, 33.2], [10.7, 33.2], [10.8, 33.2], [10.9, 35.4], [11, 37.9], [11.1, 40.5], [11.2, 41.2], [11.3, 40.3], [11.4, 37.1], [11.5, 33.2], [11.6, 33.9], [11.7, 41], [11.8, 47], [11.9, 41.4], [12, 30.4], [12.1, 22.9], [12.2, 15], [12.3, 21.8], [12.4, 27], [12.5, 31], [12.7, 35.1], [12.8, 39.3], [12.8, 43.3],
       [13, 46.6], [13.1, 52.1], [13.2, 56.6], [13.3, 61.3], [13.4, 64.7], [13.5, 66.4], [13.6, 68.2], [13.7, 70.3], [13.8, 73.6], [13.9, 73.8], [14, 71.6], [14.1, 69.9], [14.2, 67.4], [14.3, 66.7], [14.4, 68.4], [14.5, 69.1], [14.6, 69.1], [14.7, 68.8], [14.8, 69.3], [14.9, 68.2], [15, 67.8], [15.1, 62.2], [15.2, 58.7], [15.3, 52.1], [15.4, 49.1], [15.55, 49.1]
     ],
-    speeds: [10, 30, 60, 120],
+    speeds: [1, 10, 30, 60, 120],
     defaultSpeed: 30,
     riders: [
       {
@@ -6595,7 +6604,10 @@ body.modal-open{overflow:hidden;}
     visible: FLYBY_DATA.riders.map(function () { return true; }),
     /* v3.2 자동 중계(감독 모드) — focusIdx: 카메라가 따라가는 주인공(기본 선두), auto: 자동 중계 ON/OFF
        v3.2.1 — pickIdx: 사용자가 오른쪽 보드·트랙에서 고른 'ID·효과 표시' 대상 1명 (기본 -1 = 깔끔하게 아바타만) */
-    focusIdx: -1, pickIdx: -1, auto: true, overtakeSeq: 0
+    /* v3.4.4 — speedPicked: 사용자가 배속 버튼(1x·10x·30x·60x·120x)을 직접 고르면 true.
+       자동 중계의 자동 배속(45~60x·이벤트 8x)과 자동 슬로모션보다 사용자가 고른 배속을 그대로 적용한다.
+       🎥 자동으로 복귀하면 false(자동 배속 디렉팅 재개) */
+    focusIdx: -1, pickIdx: -1, auto: true, overtakeSeq: 0, speedPicked: false
   };
   /* 그룹 필터(전체/오픈/마스터/그랜드마스터/우먼스) — 그룹에 든 라이더만 트랙·목록에 표시 */
   function flybyRiderInGroup(r) {
@@ -6613,6 +6625,8 @@ body.modal-open{overflow:hidden;}
      · DNF 는 라이더 데이터에 dnfSec 이 있을 때만 동작 (현재 예시 8명 전원 완주) */
   const FLYBY_SLOW_FACTOR = 0.30;
   function flybySlowKindAt(t) {
+    /* v3.4.4 — 사용자가 고른 배속(특히 1x 실시간)은 자동 슬로모션(0.30x) 없이 그대로 진행 */
+    if (flybyState.speedPicked) return null;
     let maxD = -1;
     let leaderFin = null;
     FLYBY_DATA.riders.forEach(function (r, i) {
@@ -6661,6 +6675,8 @@ body.modal-open{overflow:hidden;}
      · 중요 이벤트: 슬로우 8x
      · 단순 평지·다운힐: 빠르게 45~60x (사용자 배속 버튼을 누르면 그 범위 안에서 반영) */
   function currentPlaybackSpeed(t) {
+    /* v3.4.4 — 사용자가 배속 버튼을 직접 고르면 자동 배속 디렉팅보다 사용자 선택이 우선(1x = 실시간 1초≈1초) */
+    if (flybyState.speedPicked) return flybyState.speed;
     if (!flybyState.auto) return flybyState.speed;
     const a = directorAutoSpeedAt(t);
     if (a) return a.speed;
@@ -6677,7 +6693,7 @@ body.modal-open{overflow:hidden;}
   function syncAutoBadge(dirSpeed, slowKind) {
     if (!slowBadge) return;
     if (slowKind) return;                       /* SLOW 배지 우선 */
-    const auto = !!flybyState.auto && !!directorAutoSpeedAt(flybyState.time);
+    const auto = !!flybyState.auto && !flybyState.speedPicked && !!directorAutoSpeedAt(flybyState.time);
     if (auto) {
       slowBadge.hidden = false;
       slowBadge.classList.add('is-auto');
@@ -6953,10 +6969,11 @@ body.modal-open{overflow:hidden;}
       if (directorToggle.title !== undefined) directorToggle.title = on ? '자동 중계 ON — 토글하면 자유 시점' : '수동 시점 — 클릭하면 자동 중계로 복귀';
     }
     syncFocusRow();
-    if (speedGroup) speedGroup.classList.toggle('is-auto', !!flybyState.auto);
+    if (speedGroup) speedGroup.classList.toggle('is-auto', !!flybyState.auto && !flybyState.speedPicked);
   }
   function setDirectorAuto(on) {
     flybyState.auto = !!on;
+    if (flybyState.auto) flybyState.speedPicked = false;   /* v3.4.4 — 🎥 자동으로 복귀하면 자동 배속 디렉팅 재개 */
     if (!flybyState.auto) {
       DIRECTOR.overZoom = 0;
       if (broadcastChip) { broadcastChip.classList.remove('is-on'); broadcastChip.hidden = true; }
@@ -8942,7 +8959,9 @@ body.modal-open{overflow:hidden;}
       btn.setAttribute('aria-label', sp + '배속');
       btn.addEventListener('click', function () {
         flybyState.speed = sp;
+        flybyState.speedPicked = true;   /* v3.4.4 — 사용자 선택 배속을 자동 중계보다 우선 적용 */
         applySpeedUI();
+        syncDirectorUI();
       });
       speedGroup.appendChild(btn);
     });
