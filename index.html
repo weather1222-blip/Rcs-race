@@ -3354,6 +3354,185 @@ body.modal-open{overflow:hidden;}
   .live-name{font-size:12.5px;}
   .live-status{font-size:10px;}
 }
+
+/* ═════════════════════════════════════════════════════════════════════════
+   v3.2 — 자동 중계(감독 모드) HUD · 추월 중계 자막 · 중계 주인공 링 ·
+             초슬림 우측 파워 보드(3D 트랙 극대화) · 가로 전체화면 버튼
+   ═════════════════════════════════════════════════════════════════════════ */
+/* 캔버스 우상단 — `🎥 자동` / `✋ 수동` 토글 (줌 버튼 아래) */
+.director-toggle{
+  position:absolute; top:96px; right:9px; z-index:3;
+  display:inline-flex; align-items:center; gap:5px;
+  min-height:32px; padding:0 11px;
+  border-radius:999px;
+  border:1px solid rgba(245,183,59,.72);
+  background:rgba(8,13,21,.86);
+  color:var(--gold-l);
+  font-family:var(--font-body);
+  font-size:12.5px; font-weight:800; letter-spacing:.01em;
+  cursor:pointer; white-space:nowrap;
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  box-shadow:0 2px 10px rgba(0,0,0,.38);
+  -webkit-tap-highlight-color:transparent;
+  transition:background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+}
+.director-toggle .dt-ico{font-size:13px; line-height:1;}
+.director-toggle[aria-pressed="false"]{border-color:rgba(148,163,184,.55); color:var(--ink-2); background:rgba(8,13,21,.72);}
+.director-toggle:active{transform:scale(.97);}
+.director-toggle:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+
+/* 캔버스 좌상단 — 중계 주인공 칩 */
+.focus-chip{
+  display:inline-flex; align-items:center; gap:4px;
+  flex:none;
+  font-family:var(--font-display);
+  font-size:13px; font-weight:800; letter-spacing:.04em;
+  color:#FFE7A6;
+  background:rgba(8,13,21,.78);
+  border:1px solid rgba(245,183,59,.52);
+  border-radius:999px;
+  padding:3px 10px;
+  white-space:nowrap;
+  max-width:180px;
+  overflow:hidden; text-overflow:ellipsis;
+  pointer-events:none;
+}
+.focus-chip[hidden]{display:none !important;}
+.focus-chip .fc-ico{font-size:12px; flex:none;}
+
+/* 추월 순간 캔버스 상단 중앙 — 방송 자막 칩 */
+.broadcast-chip{
+  position:absolute; left:50%; top:10px; z-index:4;
+  display:inline-flex; align-items:center; gap:7px;
+  max-width:calc(100% - 250px);
+  padding:7px 14px 7px 12px;
+  border-radius:999px;
+  border:1px solid rgba(245,183,59,.85);
+  background:linear-gradient(180deg, rgba(30,24,12,.96), rgba(8,13,21,.94));
+  color:#FFEFC2;
+  font-size:14px; font-weight:800; letter-spacing:.01em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  box-shadow:0 10px 26px rgba(0,0,0,.5), 0 0 0 1px rgba(245,183,59,.16), inset 0 1px 0 rgba(255,255,255,.12);
+  opacity:0; transform:translate(-50%,-10px) scale(.96);
+  pointer-events:none;
+  transition:opacity .26s ease, transform .26s ease;
+}
+.broadcast-chip.is-on{opacity:1; transform:translate(-50%,0) scale(1);}
+.broadcast-chip[hidden]{display:none !important;}
+.broadcast-chip .bc-ico{font-size:15px; line-height:1; flex:none;}
+.broadcast-chip .bc-name{color:#FFFFFF;}
+
+/* 캔버스 아래 안내 토스트 (가로 전체화면 등) */
+.board-toast{
+  position:absolute; left:50%; bottom:10px; transform:translateX(-50%);
+  z-index:5; margin:0; padding:8px 14px; border-radius:999px;
+  background:rgba(8,13,21,.94); border:1px solid rgba(94,128,170,.5);
+  color:var(--ink-2); font-size:12.5px; font-weight:700; line-height:1.35;
+  max-width:calc(100% - 24px); text-align:center;
+  box-shadow:0 8px 20px rgba(0,0,0,.45);
+  pointer-events:none;
+}
+.board-toast[hidden]{display:none !important;}
+
+/* 자동 중계 중에는 배속 버튼이 '자동 배속'으로 바뀐다 */
+.speed-group.is-auto .speed-btn{opacity:.45;}
+.speed-group.is-auto .speed-btn.is-active{opacity:.72;}
+
+/* 자동 중계 중인 행 — 금색 링 · 누르면 중계 주인공 */
+.live-row{cursor:pointer;}
+.live-row.is-focus{
+  border-color:rgba(245,183,59,.82) !important;
+  box-shadow:inset 0 0 0 1.5px rgba(245,183,59,.78);
+}
+
+/* SLOW / AUTO 배지 (자동 배속 표시) */
+.slow-badge.is-auto{border-color:rgba(56,189,248,.72); color:var(--cyan-l); animation:none; opacity:.92;}
+.slow-badge.is-auto b{color:var(--cyan-l);}
+.slow-badge.is-auto span{color:#BAE6FD;}
+
+/* 세로 휴대폰 — 회전 팁 배지를 탭 가능한 `🔄 가로 전체화면` 버튼으로 */
+@media (max-width:1023px) and (orientation:portrait){
+  .rotate-tip{
+    appearance:none; -webkit-appearance:none;
+    width:100%;
+    min-height:46px;
+    border:1px solid rgba(56,189,248,.55);
+    background:linear-gradient(180deg, rgba(56,189,248,.20), rgba(56,189,248,.08));
+    color:var(--cyan-l);
+    cursor:pointer;
+    font-size:14px;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .16s ease, transform .12s ease, border-color .16s ease;
+  }
+  .rotate-tip:active{transform:scale(.99); background:linear-gradient(180deg, rgba(56,189,248,.28), rgba(56,189,248,.14));}
+  .rotate-tip:focus-visible{outline:2px solid var(--cyan-l); outline-offset:2px;}
+  .rotate-tip-sub{font-size:12px; font-weight:700; color:var(--gray);}
+}
+
+/* 좁은 화면 — 우상단 토글·좌상단 배지와 겹치지 않게 자막은 아래쪽으로 */
+@media (max-width:519px){
+  .broadcast-chip{top:auto; bottom:8px; max-width:calc(100% - 20px); font-size:12.5px; padding:6px 12px 6px 10px;}
+  .director-toggle{top:88px; right:6px; min-height:30px; padding:0 9px; font-size:11.5px;}
+  .focus-chip{font-size:11.5px; padding:2px 8px;}
+}
+
+/* 모바일 가로 회전 — 줌 버튼(top 40px) 아래에 토글 */
+@media (max-width:1023px) and (orientation:landscape) and (max-height:560px){
+  .director-toggle{top:80px; right:6px; min-height:28px; padding:0 8px; font-size:11px;}
+}
+
+/* PC — 우측 패널 초슬림(250~286px) + 3D 트랙 최대 확장 */
+@media (min-width:1024px){
+  body.is-replay-tab .page{max-width:min(1680px, 97vw); padding-left:14px; padding-right:14px;}
+  body.is-replay-tab .flyby-grid{
+    grid-template-columns:minmax(0,1fr) clamp(250px, 21vw, 286px);
+    gap:14px;
+  }
+  body.is-replay-tab .replay-canvas{height:clamp(440px, 72vh, 700px);}
+  body.is-replay-tab .live-card{padding:10px 12px 9px;}
+  body.is-replay-tab .live-row{padding:4px 8px; gap:5px;}
+  body.is-replay-tab .live-rank{width:21px; height:21px; font-size:14px; border-radius:6px;}
+  body.is-replay-tab .live-dot{width:8px; height:8px;}
+  body.is-replay-tab .live-name{font-size:13.5px;}
+  body.is-replay-tab .live-name .team{font-size:11px;}
+  body.is-replay-tab .live-status{font-size:11.5px;}
+  body.is-replay-tab .live-dist{font-size:11.5px;}
+  body.is-replay-tab .live-wkg{font-size:11.5px;}
+  body.is-replay-tab .live-hr{font-size:11.5px;}
+  body.is-replay-tab .live-metrics{gap:5px;}
+  body.is-replay-tab .live-top{gap:5px;}
+  body.is-replay-tab .live-caption{margin:2px 0 5px; font-size:11.5px;}
+}
+/* PC 좁은 폭(~1300px 미만) — 초슬림 카드에서 `예시 레이스리플레이` 칩이 넘치지 않게 숨김 */
+@media (min-width:1024px) and (max-width:1279px){
+  body.is-replay-tab .live-head .pill-sample{display:none;}
+}
+
+/* 모바일 가로 회전 — 우측 보드 초슬림(clamp(200px,26vw,232px)) 한 줄 행 */
+@media (max-width:1023px) and (orientation:landscape) and (max-height:560px){
+  body.is-replay-tab .flyby-grid{
+    grid-template-columns:minmax(0,1fr) clamp(200px, 26vw, 232px);
+    gap:8px;
+  }
+  body.is-replay-tab .live-card{padding:5px 6px 5px;}
+  body.is-replay-tab .live-head{gap:5px;}
+  body.is-replay-tab .live-head h3{font-size:11.5px; gap:3px;}
+  body.is-replay-tab .live-head .pill-sample{display:none;}
+  body.is-replay-tab .live-list{gap:2px; margin-top:3px;}
+  body.is-replay-tab .live-row{padding:2px 5px; gap:4px; border-radius:7px;}
+  body.is-replay-tab .live-rank{width:16px; height:16px; font-size:10.5px; border-radius:4px;}
+  body.is-replay-tab .live-dot{display:none;}
+  body.is-replay-tab .live-main{display:flex; flex-direction:row; align-items:baseline; gap:4px; justify-content:space-between; flex:1 1 auto;}
+  body.is-replay-tab .live-top{flex:0 1 auto; min-width:0; gap:0; line-height:1.12; white-space:nowrap;}
+  body.is-replay-tab .live-name{font-size:11px; overflow:hidden; text-overflow:ellipsis; display:block; max-width:96px;}
+  body.is-replay-tab .live-name .team{display:none;}
+  body.is-replay-tab .live-status{display:none;}
+  body.is-replay-tab .live-sub{flex:none; margin-top:0; gap:0; line-height:1.12; white-space:nowrap;}
+  body.is-replay-tab .live-dist{display:none;}
+  body.is-replay-tab .live-metrics{gap:4px;}
+  body.is-replay-tab .live-wkg{font-size:10.5px;}
+  body.is-replay-tab .live-hr{font-size:10px;}
+}
 </style>
 </head>
 <body>
@@ -3541,14 +3720,17 @@ body.modal-open{overflow:hidden;}
             <span class="pill-sample">예시 화면</span>
           </div>
 
-          <p class="rotate-tip" id="rotateTip" role="note"><span class="rotate-tip-ico" aria-hidden="true">🔄</span><span>휴대폰을 가로로 돌리면 트랙과 전원 파워(W)를 한 화면에 볼 수 있어요!</span></p>
+          <p class="rotate-tip" id="rotateTip" role="note"><span class="rotate-tip-ico" aria-hidden="true">🔄</span><span><span class="rotate-tip-main">가로 전체화면</span><span class="rotate-tip-sub"> · 트랙과 전원 파워(W)를 한 화면에</span></span></p>
 
           <div class="map-wrap" id="mapWrap">
-            <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 레이스리플레이 — 드래그로 시점을 회전하고 휠·핀치로 확대·축소할 수 있습니다"></canvas>
+            <canvas id="replayCanvas" class="replay-canvas" role="img" aria-label="Tour de Corse 2바퀴 코스 3D 입체 레이스리플레이 — 자동 중계 중에는 시점이 따라 움직이고, 드래그하면 수동 시점으로 전환됩니다"></canvas>
             <div class="map-badges">
               <span class="map-meta"><span class="map-meta-full">2 LAPS · 31.1km · ↑280m</span><span class="map-meta-short">31.1km · ↑280m</span></span>
               <span class="map-lap is-lap1" id="mapLap" role="status" aria-live="off">LAP 1 / 2</span>
+              <span class="focus-chip" id="focusChip" hidden aria-live="off"><span class="fc-ico" aria-hidden="true">🎯</span><span id="focusChipName"></span></span>
             </div>
+            <span class="broadcast-chip" id="broadcastChip" role="status" aria-live="polite" hidden><span class="bc-ico" id="broadcastChipIco" aria-hidden="true">🔥</span><span id="broadcastChipText"></span></span>
+            <span class="board-toast" id="boardToast" role="status" aria-live="polite" hidden></span>
             <div class="view-toggle" role="group" aria-label="3D 카메라 시점">
               <button type="button" class="view-btn is-active" id="view3dBtn" aria-pressed="true">3D 기본</button>
               <button type="button" class="view-btn" id="viewTopBtn" aria-pressed="false">탑뷰</button>
@@ -3557,7 +3739,10 @@ body.modal-open{overflow:hidden;}
               <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="화면 축소">−</button>
               <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="화면 확대">＋</button>
             </div>
-            <span class="slow-badge" id="slowBadge" hidden aria-live="polite"><b>SLOW</b><span>0.3×</span></span>
+            <button type="button" class="director-toggle" id="directorToggle" aria-pressed="true" aria-label="자동 중계 켜기·끄기 — 끄면 자유 시점(수동)">
+              <span class="dt-ico" id="directorIcon" aria-hidden="true">🎥</span><span id="directorLabel">자동</span>
+            </button>
+            <span class="slow-badge" id="slowBadge" hidden aria-live="polite"><b id="slowBadgeTitle">SLOW</b><span id="slowBadgeText">0.3×</span></span>
             <span class="map-drag-hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6M17.7 3.4v3.2h-3.2M6.3 20.6v-3.2h3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
               드래그 회전 · 휠/핀치 확대
@@ -5499,7 +5684,9 @@ body.modal-open{overflow:hidden;}
     time: 0, speed: FLYBY_DATA.defaultSpeed, playing: false, lastTs: 0, raf: 0, leaderIdx: -1,
     group: 'all',
     selected: FLYBY_DATA.riders.map(function () { return true; }),
-    visible: FLYBY_DATA.riders.map(function () { return true; })
+    visible: FLYBY_DATA.riders.map(function () { return true; }),
+    /* v3.2 자동 중계(감독 모드) — focusIdx: 중계 주인공, auto: 자동 중계 ON/OFF */
+    focusIdx: -1, auto: true, overtakeSeq: 0
   };
   /* 그룹 필터(전체/오픈/마스터/그랜드마스터/우먼스) — 그룹에 든 라이더만 트랙·목록에 표시 */
   function flybyRiderInGroup(r) {
@@ -5533,11 +5720,65 @@ body.modal-open{overflow:hidden;}
     });
     return kind;
   }
+
+  /* v3.2 자동 중계 — 자동 배속 디렉팅 ─────────────────────────────────────────
+     · 평지(주인공 기준): 기존 재생 배속(기본 30x) — 지루한 구간은 빠르게
+     · 중요 순간(추월 · 주인공 업힐 · 주인공 스프린트 · 주인공 최대심박 · DNF ·
+       피니쉬 구간): 자동 슬로우 8x
+     · 수동 시점에서는 끄지 않는다 — 배속은 사용자가 고른 값을 그대로 쓴다 */
+  function directorAutoSpeedAt(t) {
+    const f = flybyState.focusIdx;
+    if (f < 0) return null;
+    const r = FLYBY_DATA.riders[f];
+    const tt = Math.min(r.finishSec, t);
+    if (tt < r.finishSec) {
+      const d = flybyDistAt(r, tt);
+      const grade = gradePctAt(Math.max(0.05, Math.min(FLYBY_DATA.courseKm - 0.05, d)));
+      const pace = estimatePowerMult(r, tt);
+      if (pace >= 1.12 || grade >= 2.4) return { speed: 8, reason: 'event' };   /* 스프린트 · 업힐 */
+      const hr = estimateHr(r, tt);
+      if (hr >= r.hrMax * 0.985) return { speed: 8, reason: 'hr' };             /* 최대심박 순간 */
+    } else {
+      const leadFin = Math.min.apply(null, FLYBY_DATA.riders.map(function (x) { return x.finishSec; }));
+      if (t < leadFin + 8) return { speed: 8, reason: 'finish' };               /* 피니쉬라인 */
+    }
+    const dnfRider = FLYBY_DATA.riders.filter(function (x) { return x.dnfSec && t >= x.dnfSec && t < x.dnfSec + 30; })[0];
+    if (dnfRider) return { speed: 8, reason: 'dnf' };
+    if (overtakeBoostUntil > t) return { speed: 8, reason: 'overtake' };        /* 추월 슬로우 */
+    return null;                                                                /* 평지·다운힐 */
+  }
+  /* 현재 프레임의 실제 재생 배속 — 자동 중계 배속 디렉팅 반영
+     · 중요 이벤트: 슬로우 8x
+     · 단순 평지·다운힐: 빠르게 45~60x (사용자 배속 버튼을 누르면 그 범위 안에서 반영) */
+  function currentPlaybackSpeed(t) {
+    if (!flybyState.auto) return flybyState.speed;
+    const a = directorAutoSpeedAt(t);
+    if (a) return a.speed;
+    return Math.max(45, Math.min(60, flybyState.speed || 30));
+  }
   function syncSlowBadge(kind) {
     if (!slowBadge) return;
     const on = !!kind;
     slowBadge.hidden = !on;
     slowBadge.setAttribute('data-reason', kind || '');
+  }
+  /* v3.2 — 자동 배속(빠르게/슬로우) 표시. 기존 SLOW 배지를 그대로 쓴다 */
+  let lastAutoBadgeAuto = null;
+  function syncAutoBadge(dirSpeed, slowKind) {
+    if (!slowBadge) return;
+    if (slowKind) return;                       /* SLOW 배지 우선 */
+    const auto = !!flybyState.auto && !!directorAutoSpeedAt(flybyState.time);
+    if (auto) {
+      slowBadge.hidden = false;
+      slowBadge.classList.add('is-auto');
+      slowBadge.setAttribute('data-reason', 'auto-slow');
+      setText(slowBadgeTitle, 'AUTO');
+      setText(slowBadgeText, dirSpeed + '×');
+    } else {
+      slowBadge.hidden = true;
+      slowBadge.classList.remove('is-auto');
+    }
+    lastAutoBadgeAuto = auto;
   }
   /* 3D 캔버스 좌상단 실시간 랩 배지 — 선두 라이더 진행률 기준
      · 0% ~ <50%: LAP 1 / 2 · 50% ~ <100%: FINAL LAP (골드 강조) · 선두 완주 후: FINISH */
@@ -5557,6 +5798,219 @@ body.modal-open{overflow:hidden;}
     mapLap.classList.toggle('is-final', state === 'final');
     mapLap.classList.toggle('is-finish', state === 'finish');
     mapLap.setAttribute('data-state', state);
+  }
+
+  /* ════════════════════════════════════════════════════════════════════
+     v3.2 자동 중계(감독 모드) — 시네마틱 카메라 · 추월 자막 · 중계 주인공 링
+     · 자동 중계 ON: 주인공을 중심으로 평지 3/4 트래킹 · 오르막 측면 로우앵글 ·
+       피니쉬 직전 정면 히어로 앵글로 카메라가 부드럽게(lerp) 전환
+     · 드래그/휠/핀치를 직접 만지면 즉시 수동 시점 — 토글로 언제든 복귀
+     · 추월 순간: 자동 슬로우 8x + 자동 줌인 + 캔버스 상단 중앙 방송 자막
+     ════════════════════════════════════════════════════════════════════ */
+  const DIRECTOR = {
+    cam: { yaw: 0, pitch: 0.62, zoom: 1, cx: 0, cy: 0, init: false },  /* 현재 자동 카메라 (lerp) */
+    overZoom: 0,                                  /* 추월 슬로우 중 자동 줌인 0→1 */
+    lastRank: {},                                 /* 주인공 직전 순위 */
+    cooldownUntil: 0,                             /* 자막 연속 깜빔임 방지 (4초) */
+    visibleChipUntil: 0
+  };
+  const DIRECTOR_LERP = 0.045;                    /* 카메라 부드럽게 따라오게 (어지럽지 않게) */
+  const OVERTAKE_ZOOM = 1.55;
+  const OVERTAKE_SLOW_SPEED = 8;
+  const BROADCAST_COOLDOWN_MS = 4000;
+
+  function directorFocusVisible() {
+    return flybyState.focusIdx >= 0 && !!flybyState.visible[flybyState.focusIdx];
+  }
+
+  /* 중계 주인공 설정 — 3D 라이더 아이콘 클릭 또는 실시간 순위 행 클릭 */
+  function setDirectorFocus(idx) {
+    if (idx == null || idx < 0) return;
+    flybyState.focusIdx = idx;
+    const r = FLYBY_DATA.riders[idx];
+    DIRECTOR.lastRank[idx] = currentRankOf(idx);
+    if (focusChip) {
+      focusChip.hidden = false;
+      setText(focusChipName, (r.shortName || r.name));
+    }
+    syncFocusRow();
+    syncDirectorUI();
+    requestReplayDraw();
+  }
+
+  /* 현재 시각 기준 주인공의 순위 (1 = 선두) */
+  function currentRankOf(idx) {
+    const r = FLYBY_DATA.riders[idx];
+    if (!r) return 99;
+    const d = flybyDistAt(r, Math.min(r.finishSec, flybyState.time));
+    let rank = 1;
+    FLYBY_DATA.riders.forEach(function (o, j) {
+      if (j === idx || !flybyState.visible[j]) return;
+      if (flybyDistAt(o, Math.min(o.finishSec, flybyState.time)) > d) rank += 1;
+    });
+    return rank;
+  }
+
+  /* 추월 판정 — 주인공 순위 변화 → 자막 + 슬로우 + 줌인 */
+  function directorCheckOvertake() {
+    const f = flybyState.focusIdx;
+    if (f < 0) return;
+    const r = FLYBY_DATA.riders[f];
+    const prev = DIRECTOR.lastRank[f];
+    const now = currentRankOf(f);
+    DIRECTOR.lastRank[f] = now;
+    if (!prev || prev === now) return;
+    const nowMs = performance.now();
+    if (nowMs < DIRECTOR.cooldownUntil) return;
+    const fin = flybyState.time >= r.finishSec;
+    let ico, txt;
+    if (now < prev) {
+      /* 추월 성공 — 바로 앞 라이더 찾기 */
+      let ahead = null;
+      FLYBY_DATA.riders.forEach(function (o, j) {
+        if (j === f || !flybyState.visible[j]) return;
+        if (!ahead) { ahead = o; return; }
+        const da = flybyDistAt(ahead, Math.min(ahead.finishSec, flybyState.time));
+        const dO = flybyDistAt(o, Math.min(o.finishSec, flybyState.time));
+        const dMe = flybyDistAt(r, Math.min(r.finishSec, flybyState.time));
+        if (dO > dMe && dO < da) ahead = o;
+      });
+      ico = fin ? '🏁' : '🔥';
+      txt = '<b class="bc-name">' + escHtml(r.shortName || r.name) + '</b> → ' + escHtml((ahead && (ahead.shortName || ahead.name)) || '') + ((ahead && subjectParticle(ahead.shortName || ahead.name)) || '') + ' 추월!';
+    } else {
+      /* 추월당함 — 바로 뒤 라이더 찾기 */
+      let behind = null;
+      FLYBY_DATA.riders.forEach(function (o, j) {
+        if (j === f || !flybyState.visible[j]) return;
+        const dMe = flybyDistAt(r, Math.min(r.finishSec, flybyState.time));
+        const dO = flybyDistAt(o, Math.min(o.finishSec, flybyState.time));
+        if (dO <= dMe && (!behind || dO > flybyDistAt(behind, Math.min(behind.finishSec, flybyState.time)))) behind = o;
+      });
+      ico = fin ? '🏁' : '⚡';
+      txt = '<b class="bc-name">' + escHtml((behind && (behind.shortName || behind.name)) || '') + '</b>' + ((behind && subjectParticle(behind.shortName || behind.name)) || '') + ' ' + escHtml(r.shortName || r.name) + (subjectParticle(r.shortName || r.name) === '가' ? '를' : '을') + ' 추월!';
+    }
+    broadcastChip.hidden = false;
+    setText(broadcastChipIco, ico);
+    broadcastChipText.innerHTML = txt;
+    requestAnimationFrame(function () { broadcastChip.classList.add('is-on'); });
+    DIRECTOR.cooldownUntil = nowMs + BROADCAST_COOLDOWN_MS;
+    DIRECTOR.visibleChipUntil = nowMs + 2600;
+    DIRECTOR.overZoom = 1;
+    overtakeBoostUntil = flybyState.time + 2.2;   /* 슬로우 8x + 줌인 구간 */
+  }
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  /* 주어 조사 — 받침(자음)으로 끝나면 '이', 모음으로 끝나면 '가' (J Rim이 · Soonkwon이 · JJ이) */
+  function subjectParticle(name) {
+    const s = String(name || '').trim();
+    if (!s) return '';
+    const last = s.charAt(s.length - 1);
+    const code = last.codePointAt(0);
+    if (code >= 0xAC00 && code <= 0xD7A3) return ((code - 0xAC00) % 28 === 0) ? '가' : '이';
+    if (/[0-9]$/.test(last)) return '이';
+    if (/[aeiouAEIOU]$/.test(last)) return '가';
+    return '이';
+  }
+
+  /* 자동 중계 카메라 목표 계산 — 구간별 시점 */
+  function directorCameraTarget() {
+    const f = flybyState.focusIdx;
+    const r = FLYBY_DATA.riders[f];
+    const tt = Math.min(r.finishSec, flybyState.time);
+    const d = flybyDistAt(r, tt);
+    const grade = gradePctAt(Math.max(0.05, Math.min(FLYBY_DATA.courseKm - 0.05, d)));
+    const u = ((d / FLYBY_DATA.lapKm) % 1 + 1) % 1;
+    const p = Track.pointAt(u);
+    const elev = elevationAt(d);
+    const wx = p[0] - R3D.cx, wy = R3D.cy - p[1], wz = (elev - R3D.elevMin) * R3D.zScale;
+    /* 코스 접선 — 주인공이 달리는 방향 */
+    const p2 = Track.pointAt((u + 0.006) % 1);
+    const tx = p2[0] - p[0], ty = p2[1] - p[1];
+    const tAng = Math.atan2(ty, tx);
+    const prog = FLYBY_DATA.courseKm ? d / FLYBY_DATA.courseKm : 0;
+    let yaw, pitch, zoom;
+    if (prog >= 0.88) {
+      /* 피니쉬 직전(88~100%) — 정면 히어로 앵글 줌인 */
+      yaw = tAng + Math.PI;                        /* 결승선 쪽에서 정면으로 */
+      pitch = 0.42;
+      zoom = 1.72;
+    } else if (grade >= 2.4) {
+      /* 오르막 — 측면 로우앵글 (경사감 · 아바타 실루엣 강조) */
+      yaw = tAng - Math.PI / 2;
+      pitch = 0.30;
+      zoom = 1.42;
+    } else {
+      /* 평지·다운힐 — 3/4 트래킹 */
+      yaw = tAng - Math.PI * 0.72;
+      pitch = 0.60;
+      zoom = 1.16;
+    }
+    if (DIRECTOR.overZoom > 0) zoom = Math.max(zoom, 1 + (OVERTAKE_ZOOM - 1) * Math.min(1, DIRECTOR.overZoom));
+    return { yaw: yaw, pitch: pitch, zoom: zoom, wx: wx, wy: wy, wz: wz, cx: wx * 0.82, cy: wy * 0.82 };
+  }
+
+  function directorStep() {
+    if (!flybyState.auto || flybyState.focusIdx < 0) return;
+    const tgt = directorCameraTarget();
+    if (!DIRECTOR.cam.init) {
+      DIRECTOR.cam.yaw = tgt.yaw; DIRECTOR.cam.pitch = tgt.pitch; DIRECTOR.cam.zoom = tgt.zoom;
+      DIRECTOR.cam.cx = tgt.cx; DIRECTOR.cam.cy = tgt.cy;
+      DIRECTOR.cam.init = true;
+    }
+    /* 각도는 최단 경로로 보간 */
+    let dy = tgt.yaw - DIRECTOR.cam.yaw;
+    while (dy > Math.PI) dy -= Math.PI * 2;
+    while (dy < -Math.PI) dy += Math.PI * 2;
+    DIRECTOR.cam.yaw += dy * DIRECTOR_LERP;
+    DIRECTOR.cam.pitch += (tgt.pitch - DIRECTOR.cam.pitch) * DIRECTOR_LERP;
+    DIRECTOR.cam.zoom += (tgt.zoom - DIRECTOR.cam.zoom) * (DIRECTOR_LERP * 1.6);
+    DIRECTOR.cam.cx += (tgt.cx - DIRECTOR.cam.cx) * DIRECTOR_LERP;
+    DIRECTOR.cam.cy += (tgt.cy - DIRECTOR.cam.cy) * DIRECTOR_LERP;
+    if (DIRECTOR.overZoom > 0) DIRECTOR.overZoom = Math.max(0, DIRECTOR.overZoom - 0.020);
+  }
+
+  /* 실시간 순위 행 — 중계 주인공 강조 */
+  function syncFocusRow() {
+    liveRows.forEach(function (row, i) {
+      if (row) row.el.classList.toggle('is-focus', flybyState.auto && i === flybyState.focusIdx);
+    });
+  }
+  function syncDirectorUI() {
+    if (directorToggle) {
+      const on = !!flybyState.auto;
+      directorToggle.classList.toggle('is-manual', !on);
+      directorToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+      directorToggle.setAttribute('aria-label', on ? '자동 중계 끄기 — 자유 시점(수동)' : '자동 중계 켜기 — 중계 주인공 카메라');
+      setText(directorIcon, on ? '🎥' : '✋');
+      setText(directorLabel, on ? '자동' : '수동');
+      if (directorToggle.title !== undefined) directorToggle.title = on ? '자동 중계 ON — 토글하면 자유 시점' : '수동 시점 — 클릭하면 자동 중계로 복귀';
+    }
+    syncFocusRow();
+    if (speedGroup) speedGroup.classList.toggle('is-auto', !!flybyState.auto);
+  }
+  function setDirectorAuto(on) {
+    flybyState.auto = !!on;
+    if (!flybyState.auto) {
+      DIRECTOR.overZoom = 0;
+      if (broadcastChip) { broadcastChip.classList.remove('is-on'); broadcastChip.hidden = true; }
+    } else if (flybyState.focusIdx < 0) {
+      setDirectorFocus(defaultFocusIdx());
+    }
+    if (focusChip) focusChip.hidden = flybyState.focusIdx < 0;
+    syncDirectorUI();
+    drawReplay3D();
+  }
+  function defaultFocusIdx() {
+    let best = 0, bd = -1;
+    FLYBY_DATA.riders.forEach(function (r, i) {
+      if (!flybyState.visible[i]) return;
+      const d = flybyDistAt(r, Math.min(r.finishSec, flybyState.time));
+      if (d > bd) { bd = d; best = i; }
+    });
+    return best;
   }
 
   /* ════════════════════════════════════════════════════════════════════
@@ -5582,10 +6036,23 @@ body.modal-open{overflow:hidden;}
   const pickerRows = [];
   const liveRows = [];
   const slowBadge = document.getElementById('slowBadge');
+  const slowBadgeTitle = document.getElementById('slowBadgeTitle');
+  const slowBadgeText = document.getElementById('slowBadgeText');
   const muteBtn = document.getElementById('muteBtn');
   const muteIcon = document.getElementById('muteIcon');
   const bgmAudio = document.getElementById('replayBgm');
   const fireworksAudio = document.getElementById('fireworksSfx');
+  /* v3.2 자동 중계 UI */
+  const directorToggle = document.getElementById('directorToggle');
+  const directorIcon = document.getElementById('directorIcon');
+  const directorLabel = document.getElementById('directorLabel');
+  const focusChip = document.getElementById('focusChip');
+  const focusChipName = document.getElementById('focusChipName');
+  const broadcastChip = document.getElementById('broadcastChip');
+  const broadcastChipIco = document.getElementById('broadcastChipIco');
+  const broadcastChipText = document.getElementById('broadcastChipText');
+  const boardToast = document.getElementById('boardToast');
+  const rotateTip = document.getElementById('rotateTip');
 
   /* ── 레이스리플레이 BGM(일렉/하우스) + 피니쉬 폭죽 효과음 ────────────────
      · BGM: audio/bgm.mp3 (GitHub Pages 저장소 자산 · 루프 재생 · base64 인라인 금지)
@@ -5706,6 +6173,8 @@ body.modal-open{overflow:hidden;}
   let finishGantryH = 0;
   let confettiFired = false;
   let flybyLastT = 0;
+  let lastMarkerScreens = [];   /* v3.2 — 라이더 아이콘 클릭(중계 주인공 선택)용 마지막 화면 좌표 */
+  let overtakeBoostUntil = -1;  /* v3.2 — 추월 슬로우·줌인 구간 끝 (레이스 시각, 초) */
   const finishConfetti = { active: false, start: 0, parts: [], anchor: { x: 0, y: 0 } };
 
   function prefersReducedMotion() {
@@ -6644,23 +7113,36 @@ body.modal-open{overflow:hidden;}
     });
   }
 
-  /* 카메라: yaw 좌우 회전 → pitch 기울기 → 원근 투영 */
+  /* 카메라: yaw 좌우 회전 → pitch 기울기 → 원근 투영
+     v3.2 자동 중계 — 카메라 원점을 주인공 근처로 옮겨 트래킹 촬영 (수동 시점은 중앙 고정) */
   function makeReplayCamera() {
-    const yaw = replayView.yaw, pitch = replayView.pitch;
+    const autoCam = flybyState.auto && flybyState.focusIdx >= 0 && DIRECTOR.cam;
+    const yaw = autoCam ? DIRECTOR.cam.yaw : replayView.yaw;
+    const pitch = autoCam ? DIRECTOR.cam.pitch : replayView.pitch;
+    const zoomRaw = autoCam ? DIRECTOR.cam.zoom : (replayView.zoom || 1);
+    const zoomK = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoomRaw));
     const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
     const cp = Math.cos(pitch), sp = Math.sin(pitch);
     const small = replayW < 520;
     const padTop = small ? 42 : 10;
     const padBottom = small ? 30 : 6;
     const availH = Math.max(60, replayH - padTop - padBottom);
-    const zoomK = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, replayView.zoom || 1));
     const S = Math.min(replayW / 800, availH / (small ? 500 : 540)) * 1.02 * zoomK;
     const D = 2400 + 7000 * Math.pow(1 - cp, 2);
-    const ox = replayW / 2;
-    const oy = padTop + availH * 0.55;
+    let ox = replayW / 2;
+    let oy = padTop + availH * 0.55;
+    let oxW = 0, oyW = 0;
+    if (autoCam) {
+      /* 카메라 원점을 주인공 근처로 — 캔버스 중앙 근처에 두되 화면 아래쪽으로 살짝 내려
+         앞쪽 트랙이 더 넓게 보이는 중계 화면을 만든다 */
+      const cxw = DIRECTOR.cam.cx || 0, cyw = DIRECTOR.cam.cy || 0;
+      oxW = cxw; oyW = cyw;
+      ox = replayW * 0.62;
+      oy = padTop + availH * 0.72;
+    }
     function proj(wx, wy, wz) {
-      const rx = wx * cyaw - wy * syaw;
-      const ry = wx * syaw + wy * cyaw;
+      const rx = (wx - oxW) * cyaw - (wy - oyW) * syaw;
+      const ry = (wx - oxW) * syaw + (wy - oyW) * cyaw;
       const d = ry * cp - wz * sp;
       const f = D / (D + d);
       return {
@@ -6669,7 +7151,7 @@ body.modal-open{overflow:hidden;}
         d: d, f: f
       };
     }
-    return { proj: proj, S: S, D: D, ox: ox, oy: oy, pitch: pitch, yaw: yaw, cp: cp, sp: sp, padTop: padTop };
+    return { proj: proj, S: S, D: D, ox: ox, oy: oy, pitch: pitch, yaw: yaw, cp: cp, sp: sp, padTop: padTop, auto: !!autoCam };
   }
 
   function rrPath(c, x, y, w, h, r) {
@@ -7082,7 +7564,7 @@ body.modal-open{overflow:hidden;}
           c.shadowOffsetY = 3;
           c.drawImage(avImg, -aw / 2, -ah, aw, ah);
           c.restore();
-          markerScreens.push({ x: top.x, y: cenY - liftPx, r: Math.max(rad, ah * 0.42), name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i });
+          markerScreens.push({ x: top.x, y: cenY - liftPx, r: Math.max(rad, ah * 0.42), name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i, focus: flybyState.auto && it.i === flybyState.focusIdx });
         } else {
           if (it.i === leader) {
             c.strokeStyle = r.color;
@@ -7112,13 +7594,28 @@ body.modal-open{overflow:hidden;}
             const hw = rad * 1.78, hh = hw * HELMET_IMG_RATIO;
             c.drawImage(img, top.x - hw / 2, top.y - hh / 2, hw, hh);
           }
-          markerScreens.push({ x: top.x, y: top.y, r: rad, name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i });
+          markerScreens.push({ x: top.x, y: top.y, r: rad, name: (r.shortName || r.name), color: r.color, rank: rankByIdx[it.i] || 99, i: it.i, focus: flybyState.auto && it.i === flybyState.focusIdx });
         }
       } else if (it.kind === 4) {
         drawFinishZone(c, cam, trackW, t);
       }
     }
 
+    /* v3.2 중계 주인공 링 — 금색 점선 링 + 🎯 강조 (자동 중계 중) */
+    markerScreens.forEach(function (m) {
+      if (!m.focus) return;
+      const rr = m.r + 7 + Math.sin(performance.now() / 320) * 1.6;
+      c.save();
+      c.strokeStyle = '#F5B73B';
+      c.lineWidth = 2.6;
+      c.setLineDash([7, 5]);
+      c.shadowColor = 'rgba(245,183,59,.75)';
+      c.shadowBlur = 10;
+      c.beginPath(); c.arc(m.x, m.y, rr, 0, Math.PI * 2); c.stroke();
+      c.restore();
+    });
+
+    lastMarkerScreens = markerScreens;
     drawReplayOverlays(cam, c, markerScreens, trackW);
     drawFxPopups(c, markerScreens);
     drawFireworks(c);
@@ -7414,7 +7911,14 @@ body.modal-open{overflow:hidden;}
     flybyState.lastTs = ts;
     /* 피니쉬 88~100% · DNF 순간엔 자동 슬로 모션 (0.30x) */
     const slowKind = flybySlowKindAt(flybyState.time);
-    flybyState.time += dt * flybyState.speed * (slowKind ? FLYBY_SLOW_FACTOR : 1);
+    /* v3.2 자동 중계 배속 디렉팅 — 평지는 빠르게, 중요 순간은 슬로우 8x */
+    const dirSpeed = currentPlaybackSpeed(flybyState.time);
+    flybyState.time += dt * dirSpeed * (slowKind ? FLYBY_SLOW_FACTOR : 1);
+    /* 자동 중계 — 카메라 보간 + 추월(순위 변동) 판정 */
+    directorStep();
+    directorCheckOvertake();
+    syncSlowBadge(slowKind);
+    syncAutoBadge(dirSpeed, slowKind);
     if (flybyState.time >= FLYBY_MAX) {
       flybyState.time = FLYBY_MAX;
       renderFlyby();
@@ -7538,12 +8042,34 @@ body.modal-open{overflow:hidden;}
     if (zoomOutBtn) zoomOutBtn.addEventListener('click', function () { setReplayZoom((replayView.zoom || 1) / 1.28); });
     if (!replayCanvas) return;
 
+    /* v3.2 자동 중계 토글 */
+    if (directorToggle) {
+      directorToggle.addEventListener('click', function () {
+        setDirectorAuto(!flybyState.auto);
+      });
+    }
+    /* 실시간 순위 행 클릭 — 해당 라이더를 중계 주인공으로 */
+    if (liveList) {
+      liveList.addEventListener('click', function (e) {
+        const rowEl = e.target && e.target.closest ? e.target.closest('.live-row') : null;
+        if (!rowEl) return;
+        const idx = FLYBY_DATA.riders.findIndex(function (r) { return r.id === rowEl.getAttribute('data-rider'); });
+        if (idx >= 0) setDirectorFocus(idx);
+      });
+    }
+
     const activePointers = new Map();
     let replayPinch = null;
+    let downPos = null;          /* 탭(선택) vs 드래그(수동 전환) 구분 */
+    let downMoved = false;
     function pointerDistance() {
       const pts = Array.from(activePointers.values());
       if (pts.length < 2) return 0;
       return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+    /* 드래그·핀치를 직접 만지면 즉시 수동 시점으로 전환 */
+    function switchToManual() {
+      if (flybyState.auto) setDirectorAuto(false);
     }
 
     replayCanvas.addEventListener('pointerdown', function (e) {
@@ -7556,12 +8082,15 @@ body.modal-open{overflow:hidden;}
         replayDrag = null;
         replayCanvas.classList.remove('is-dragging');
         replayPinch = { startDist: Math.max(1, pointerDistance()), baseZoom: replayView.zoom || 1 };
+        downPos = null;
         e.preventDefault();
         return;
       }
       if (activePointers.size > 2) return;
       replayDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, yaw: replayView.yaw, pitch: replayView.pitch };
       replayCanvas.classList.add('is-dragging');
+      downPos = { x: e.clientX, y: e.clientY };
+      downMoved = false;
       e.preventDefault();
     });
 
@@ -7570,6 +8099,7 @@ body.modal-open{overflow:hidden;}
       if (activePointers.size >= 2 && replayPinch) {
         const dist = Math.max(1, pointerDistance());
         replayView.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, replayPinch.baseZoom * (dist / replayPinch.startDist)));
+        switchToManual();
         drawReplay3D();
         e.preventDefault();
         return;
@@ -7577,6 +8107,10 @@ body.modal-open{overflow:hidden;}
       if (!replayDrag || e.pointerId !== replayDrag.id) return;
       const dx = e.clientX - replayDrag.x;
       const dy = e.clientY - replayDrag.y;
+      if (downPos && !downMoved && Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 7) {
+        downMoved = true;        /* 실제 드래그 — 수동 시점으로 */
+        switchToManual();
+      }
       replayView.yaw = replayDrag.yaw + dx * 0.0078;
       replayView.pitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, replayDrag.pitch - dy * 0.0062));
       syncViewButtons();
@@ -7588,17 +8122,82 @@ body.modal-open{overflow:hidden;}
       if (activePointers.size < 2) replayPinch = null;
       if (!replayDrag) return;
       if (e && e.pointerId !== undefined && e.pointerId !== replayDrag.id) return;
+      const wasTap = downPos && !downMoved;
       replayDrag = null;
+      downPos = null;
       replayCanvas.classList.remove('is-dragging');
+      /* 드래그 없이 탭 — 달리는 라이더 아이콘을 눌렀으면 중계 주인공으로 선택 */
+      if (wasTap && e && e.clientX !== undefined) {
+        const rect = replayCanvas.getBoundingClientRect();
+        const px = e.clientX - rect.left, py = e.clientY - rect.top;
+        let hit = null, hd = Infinity;
+        lastMarkerScreens.forEach(function (m) {
+          const d = Math.hypot(m.x - px, m.y - py);
+          if (d <= m.r + 16 && d < hd) { hd = d; hit = m; }
+        });
+        if (hit) setDirectorFocus(hit.i);
+      }
     }
     replayCanvas.addEventListener('pointerup', endDrag);
     replayCanvas.addEventListener('pointercancel', endDrag);
     replayCanvas.addEventListener('lostpointercapture', endDrag);
 
-    /* 데스크톱 마우스 휠 줌 — 스크롤 대신 캔버스 확대/축소 */
+  /* v3.2 — 세로 휴대폰 `🔄 가로 전체화면` 버튼: 전체화면 + 가로 회전 잠금 시도 */
+  let boardToastTimer = 0;
+  function showBoardToast(msg) {
+    if (!boardToast) return;
+    boardToast.hidden = false;
+    setText(boardToast, msg);
+    if (boardToastTimer) clearTimeout(boardToastTimer);
+    boardToastTimer = setTimeout(function () { boardToast.hidden = true; }, 2600);
+  }
+  if (rotateTip) {
+    rotateTip.setAttribute('role', 'button');
+    rotateTip.setAttribute('tabindex', '0');
+    rotateTip.setAttribute('aria-label', '가로 전체화면으로 전환');
+    function requestLandscapeFullscreen() {
+      const docEl = document.documentElement;
+      function tryLock() {
+        try {
+          if (screen.orientation && screen.orientation.lock) {
+            const p = screen.orientation.lock('landscape');
+            if (p && p.catch) p.catch(function () { showBoardToast('가로 전체화면: 자동 회전을 켜거나 Chrome에서 열어 주세요'); });
+          }
+        } catch (err) {
+          showBoardToast('가로 전체화면: 자동 회전을 켜거나 Chrome에서 열어 주세요');
+        }
+      }
+      if (docEl.requestFullscreen) {
+        const p = docEl.requestFullscreen();
+        if (p && p.then) {
+          p.then(tryLock).catch(function () { showBoardToast('전체화면 전환 실패 — 자동 회전을 켜거나 Chrome에서 열어 주세요'); });
+        } else tryLock();
+      } else if (docEl.webkitRequestFullscreen) {
+        try { docEl.webkitRequestFullscreen(); } catch (err) {}
+        showBoardToast('자동 회전을 켜거나 Chrome에서 열어 주세요');
+      } else {
+        showBoardToast('자동 회전을 켜거나 Chrome에서 열어 주세요');
+      }
+    }
+    rotateTip.addEventListener('click', requestLandscapeFullscreen);
+    rotateTip.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); requestLandscapeFullscreen(); }
+    });
+  }
+
+  /* v3.2 자동 중계 — 추월 자막 자동 숨김 */
+  setInterval(function () {
+    if (broadcastChip && !broadcastChip.hidden && DIRECTOR.visibleChipUntil && performance.now() > DIRECTOR.visibleChipUntil) {
+      broadcastChip.classList.remove('is-on');
+      broadcastChip.hidden = true;
+    }
+  }, 300);
+
+  /* 데스크톱 마우스 휠 줌 — 스크롤 대신 캔버스 확대/축소 */
     replayCanvas.addEventListener('wheel', function (e) {
       e.preventDefault();
       if (replayViewTween) { cancelAnimationFrame(replayViewTween); replayViewTween = 0; }
+      switchToManual();
       const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
       const factor = Math.exp(-d * 0.0016);
       replayView.zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, (replayView.zoom || 1) * factor));
@@ -8801,6 +9400,9 @@ body.modal-open{overflow:hidden;}
   initReplayControls();
   resizeReplayCanvas();
   syncViewButtons();
+  /* v3.2 자동 중계 — 기본 주인공: 1위(Soonkwon), 기본 모드: 자동 중계 ON */
+  setDirectorFocus(defaultFocusIdx());
+  setDirectorAuto(true);
   renderFlyby();
 
   /* v2.4 모달 · 공유 이미지 */
