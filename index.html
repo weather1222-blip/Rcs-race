@@ -8103,7 +8103,9 @@ body.modal-open{overflow:hidden;}
   const modalBackdrops = Array.prototype.slice.call(document.querySelectorAll('.modal-backdrop'));
   let modalLastFocus = null;
 
-  /* J Rim 개인 선수 카드 — 무음 자동 반복 영상(videos/jrim_finish.mp4) + 클라이맥스 포스터(videos/jrim_poster.webp) 폴백 */
+  /* J Rim 개인 선수 카드 — 무음 자동 반복 영상(videos/jrim_finish.mp4) + 클라이맥스 포스터(videos/jrim_poster.webp) 폴백
+     · 영상이 안 뜨는 환경(예: mp4를 담지 못하는 피클 미니앱)에서는 애니메이션 WebP(videos/jrim_finish_anim.webp)로,
+       그것도 안 되면 정지 포스터로 차례로 폴백한다. 움직임 줄이기 설정이면 포스터부터. */
   function pausePlayerCardVideo() {
     const body = document.getElementById('playerCardBody');
     if (!body) return;
@@ -8114,12 +8116,23 @@ body.modal-open{overflow:hidden;}
   function initPlayerCardVideo() {
     const v = document.getElementById('jrimCardVideo');
     if (!v) return;
-    let fellBack = false;
-    function fallbackToPoster() {
-      if (fellBack) return;
-      fellBack = true;
-      const fig = v.parentElement;
-      if (!fig) return;
+    const fig = v.parentElement; /* 영상을 지운 뒤에도 계속 같은 자리에 폴백을 그린다 */
+    if (!fig) return;
+    let stage = 0; /* 0=mp4 · 1=애니메이션 WebP · 2=정지 포스터 */
+    function showFallback() {
+      if (stage === 0) {
+        stage = 1;
+        if (!prefersReducedMotion()) {
+          const anim = document.createElement('img');
+          anim.src = 'videos/jrim_finish_anim.webp';
+          anim.alt = '';
+          anim.draggable = false;
+          anim.addEventListener('error', showFallback);
+          fig.replaceChildren(anim);
+          return;
+        }
+      }
+      stage = 2;
       const img = document.createElement('img');
       img.src = 'videos/jrim_poster.webp';
       img.alt = '';
@@ -8127,7 +8140,7 @@ body.modal-open{overflow:hidden;}
       img.addEventListener('error', function () { img.style.visibility = 'hidden'; });
       fig.replaceChildren(img);
     }
-    v.addEventListener('error', fallbackToPoster);
+    v.addEventListener('error', showFallback);
     try { v.currentTime = 0; } catch (err) {}
     const p = v.play();
     if (p && p.catch) p.catch(function () {});
