@@ -4151,6 +4151,10 @@ body.modal-open{overflow:hidden;}
   .roster-card:hover .roster-meta{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127);}
   .roster-card:hover .roster-name{color:#141005;}
   .roster-card:hover .roster-bike{color:#2A1B00;}
+  /* v3.6.4 — 호버 골드 반전 시 작은 칩(운영진·2026 기록·시상) 글씨 대비 보정: 다크 칩 배경 + 밝은 글씨 */
+  .roster-card:hover .roster-badge.is-exec{background:#0B1020; color:#7DD3FC; border-color:rgba(125,211,252,.8); box-shadow:0 1px 4px rgba(0,0,0,.3);}
+  .roster-card:hover .roster-badge.is-record{background:#0B1020; color:#6EE7B7; border-color:rgba(52,211,153,.75); box-shadow:0 1px 4px rgba(0,0,0,.3);}
+  .roster-card:hover .roster-badge.is-award{background:#0B1020; color:#FFE9A6; border-color:#FFE9A6; box-shadow:0 1px 4px rgba(0,0,0,.3);}
   .roster-chip:hover:not(.is-active), .roster-brand-chip:hover:not(.is-active), .roster-nav-btn:hover{background:linear-gradient(180deg,#FFE08F,#F5B73B 68%,#E0A127); color:#0B1020; border-color:#FFF0BE;}
   .roster-chip:hover:not(.is-active) b, .roster-brand-chip:hover:not(.is-active) b{color:#3A2400;}
 }
@@ -4188,16 +4192,18 @@ body.modal-open{overflow:hidden;}
 .live-kmh{font-family:var(--font-display); font-size:13px; font-weight:700; letter-spacing:.01em; color:#93C5FD; white-space:nowrap;}
 /* 만화 구름 말풍선 중계 멘트 (☁️💬) */
 .speech-layer{position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden;}
-.speech-bubble{position:absolute; left:0; top:0; display:flex; flex-direction:column; align-items:center; gap:1px; max-width:min(74%, 280px); padding:12px 20px 12px; text-align:center; color:#0B1020; opacity:0; transform:translate(-50%,-100%) scale(.45); transform-origin:50% 100%; transition:opacity .16s ease, transform .22s cubic-bezier(.2,1.5,.4,1); filter:drop-shadow(0 6px 10px rgba(0,0,0,.42));}
+.speech-bubble{position:absolute; left:0; top:0; display:flex; flex-direction:column; align-items:center; max-width:min(86%, 340px); padding:0; text-align:center; color:#0B1020; opacity:0; transform:translate(-50%,-100%) scale(.45); transform-origin:50% 100%; transition:opacity .16s ease, transform .22s cubic-bezier(.2,1.5,.4,1); filter:drop-shadow(0 6px 10px rgba(0,0,0,.42));}
 .speech-bubble.is-on{opacity:1; transform:translate(-50%,-100%) scale(1);}
 .speech-bubble.is-out{opacity:0; transform:translate(-50%,-100%) scale(.82); transition:opacity .3s ease, transform .3s ease;}
-.speech-bubble .sb-cloud{position:absolute; left:0; top:0; width:100%; height:100%; z-index:0; overflow:visible;}
+.speech-bubble .sb-cloud{position:absolute; left:0; top:0; width:100%; height:100%; z-index:0; overflow:visible; pointer-events:none;}
 .speech-bubble .sb-cloud path{fill:#FFFDF7; stroke:#0B1020; stroke-width:2.6; stroke-linejoin:round; vector-effect:non-scaling-stroke;}
 .speech-bubble .sb-cloud .sb-tail{fill:#FFFDF7; stroke:#0B1020; stroke-width:2.6; vector-effect:non-scaling-stroke;}
-.speech-bubble .sb-kicker{position:relative; z-index:1; max-width:100%; font-size:10.5px; font-weight:900; letter-spacing:.01em; color:#3E5068; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-.speech-bubble .sb-quote{position:relative; z-index:1; font-size:14.5px; font-weight:900; color:#0B1020; line-height:1.28; letter-spacing:-.01em; overflow-wrap:anywhere;}
+.speech-bubble .sb-body{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:1px; padding:13px 24px 15px; box-sizing:border-box;}
+.speech-bubble .sb-kicker{font-size:10.5px; font-weight:900; letter-spacing:.01em; color:#3E5068; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.speech-bubble .sb-quote{font-size:14.5px; font-weight:900; color:#0B1020; line-height:1.28; letter-spacing:-.01em; overflow-wrap:anywhere;}
 .speech-bubble.is-short .sb-quote{font-size:12.5px;}
 .speech-bubble.is-short .sb-kicker{font-size:9.5px;}
+.speech-bubble.is-short .sb-body{padding:11px 20px 13px;}
 /* v3.6 — 경기 상태 오버레이 (window.RACE_STATUS · ?status=live|aggregating) */
 .race-status-overlay{position:fixed; inset:0; z-index:280; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px 18px calc(24px + env(safe-area-inset-bottom)); text-align:center; background:radial-gradient(110% 90% at 50% 10%, #16263c 0%, #070c14 72%); overflow:hidden;}
 .race-status-overlay[hidden]{display:none !important;}
@@ -4233,7 +4239,8 @@ body.modal-open{overflow:hidden;}
 @media (max-width:1023px) and (orientation:landscape) and (max-height:560px){
   body.is-replay-tab .live-kmh{font-size:9.5px;}
   body.is-replay-tab .live-dist{display:none;}
-  .speech-bubble{padding:8px 14px 8px; max-width:min(70%, 220px);}
+  .speech-bubble{max-width:min(82%, 300px);}
+  .speech-bubble .sb-body{padding:9px 17px 11px;}
   .speech-bubble .sb-quote{font-size:11.5px;}
   .speech-bubble .sb-kicker{font-size:8.5px;}
 }
@@ -4764,16 +4771,16 @@ body.race-status-open{overflow:hidden;}
     'DH CHO[RCS]': { desc: '버건디·블랙 투톤 (유광) · MET', ids: ['DH CHO[RCS]'], base: '#8E2434', base2: '#5C1220', rear: '#11151B', vents: '#151016', rim: '#0D1116', gloss: true },
     '순프린트': { desc: '그레이(건메탈/다크 실버) 유광 · MET', ids: ['순프린트'], base: '#8792A0', base2: '#3B4450', vents: '#121922', rim: '#1C242E', gloss: true },
     'RCS Rider #2': { desc: '화이트·실버·그레이/블랙 투톤 + 빨간 턱끈·후면 레드 포인트 · MET', base: '#FFFFFF', base2: '#E6EBF2', mid: '#B7C1CE', rear: '#2B333E', vents: '#141A22', rim: '#3B4551', strap: '#E53935', dot: [12.4, 20.2, 2.5, '#E53935'], gloss: true },
-    '서쪽이': { desc: '화이트·블랙 라인 · ABUS GameChanger', base: '#FFFFFF', base2: '#E8EDF4', line: '#141A22', vents: '#141A22', rim: '#141A22', gloss: true },
+    '서흐름': { desc: '화이트·블랙 라인 · ABUS GameChanger', base: '#FFFFFF', base2: '#E8EDF4', line: '#141A22', vents: '#141A22', rim: '#141A22', gloss: true },
     '넘버쓰리': { desc: '블랙→터쿼이즈 그라데이션 + 레드·옐로우 포인트 + 뒷면 흰 구름 · SPECIALIZED', stops: [[0, '#12161D'], [0.42, '#1C7F95'], [0.78, '#2EC2E0'], [1, '#7FE4F7']], gradDir: 'h', vents: '#0A1016', rim: '#0B1218', topAccent: '#FFD21E', frontAccent: '#E8343A', cloud: true, gloss: false },
     '지니렉카': { desc: '실버(화이트) · 상단 Red Bull Racing 로고 + 블랙 림 · HJC', ids: ['지니렉카'], base: '#F3F6FA', base2: '#A9B6C6', vents: '#141A21', rim: '#141A21', redbull: true, gloss: true },
     '장군님': { desc: '화이트 에어로 + 뒷면 형광 옐로우 포인트', ids: ['장군님'], base: '#FFFFFF', base2: '#E9EEF5', rear: '#D8FF3F', vents: '#1A212B', rim: '#1B222C', gloss: true },
     '올리비아': { desc: '화이트 에어로 (유광) · 블랙 벤트', ids: ['kwon namhi'], base: '#FFFFFF', base2: '#E5ECF5', vents: '#0E1319', rim: '#D3DCE7', gloss: true },
     'changkil son': { desc: '화이트 · 블랙 KASK 로고 · KASK', ids: ['changkil son'], base: '#FFFFFF', base2: '#E7EDF5', vents: '#161D26', rim: '#C9D3DF', logo: '#141A22', gloss: true },
     '토니정': { desc: '블랙 (유광) · 화이트 로고 · KPLUS', ids: ['토니정'], base: '#2B333E', base2: '#0B0F15', vents: '#05080C', rim: '#05080C', logo: '#F4F8FD', gloss: true, glossOpacity: 0.2 },
-    'RCS Rider #3': { desc: '화이트 · 블랙 벤트 슬롯', base: '#FFFFFF', base2: '#E9EEF5', vents: '#0F141B', rim: '#D5DDE7', gloss: false },
+    '거니렉카': { desc: '화이트 · 블랙 벤트 슬롯', base: '#FFFFFF', base2: '#E9EEF5', vents: '#0F141B', rim: '#D5DDE7', gloss: false },
     '조라이더': { desc: '화이트 · 블랙 벤트 · KASK', ids: ['조라이더'], base: '#FAFCFF', base2: '#E3EAF3', vents: '#0F141B', rim: '#1B222C', logo: '#141A22', gloss: true },
-    'RCS Rider #4': { desc: '화이트 에어로 · 블랙 스트라이프 · ABUS', base: '#FFFFFF', base2: '#E7EDF5', stripe: '#141A22', vents: '#1A222C', rim: '#C8D2DE', gloss: true },
+    '우경': { desc: '화이트 에어로 · 블랙 스트라이프 · ABUS', base: '#FFFFFF', base2: '#E7EDF5', stripe: '#141A22', vents: '#1A222C', rim: '#C8D2DE', gloss: true },
     'Lee sangaRCS': { desc: '화이트 · 블랙 가로 벤트 스트라이프', ids: ['Lee sangaRCS'], base: '#FFFFFF', base2: '#E9EEF5', hstripes: true, hstripeColor: '#11161D', rim: '#D5DDE7', gloss: false },
     '흑곰': { desc: '화이트 · 블랙 림/벤트 + 상단 레드 포인트 · HJC', base: '#FFFFFF', base2: '#E8EEF6', vents: '#11161D', rim: '#11161D', topAccent: '#E12D33', gloss: true },
     'Flame_eye': { desc: '라이트 그레이/화이트 · 블랙 벤트', ids: ['Kim, young-hee Team_rcs', 'Kim young-hee Team_rcs'], base: '#F1F4F8', base2: '#CBD4E0', vents: '#131922', rim: '#B7C2D0', gloss: false },
@@ -9551,10 +9558,12 @@ body.race-status-open{overflow:hidden;}
      · 유형별·라이더별 쿨다운(경주 시간) + 실시간 최소 간격으로 겹침·도배 방지.
      · 확정 멘트: 팩 형성 · BA 결성 · 브릿지 성공 · 업힐 어택 · 라스트 랩 · 풀가스 ·
        막판 스프린트(🏠 "이거 다 밟으면 집에 간다!") · 흐름주의("먼저 가… 난 틀렸어") ·
-       페달 놓나요("아, 페달을 놓나요?" → "이때 백 번만 더 굴려!") ·
-       노찐 전용 2종(🐱 "야~옹!" / 😅 "아오~ 힘들어!")
+       페달 놓나요("아, 페달을 놓나요?" → 💪 백번더굴려 "이때 백 번만 더 굴려!") ·
+       노찐 전용 2종(🐱 "야~옹!" / 😅 "아오~ 힘들어!") ·
+       v3.6.4 장군님 전용(⚔️ 업힐 고파워 → "부왁부왁!" — 공통 업힐·풀가스보다 우선)
      ════════════════════════════════════════════════════════════════════ */
   const NOH_IDX = FLYBY_DATA.riders.findIndex(function (r) { return r.id === 'noh'; });
+  const JEON_IDX = FLYBY_DATA.riders.findIndex(function (r) { return r.id === 'jeon'; });
   FLYBY_DATA.riders.forEach(function (r) { if (r.cadence === undefined) r.cadence = true; });
 
   /* 케이던스 추정(rpm) — 케이던스 데이터 보유 라이더만 값 반환(미보유는 null → 멘트 미표시).
@@ -9765,10 +9774,31 @@ body.race-status-open{overflow:hidden;}
         }
       }
     }
+    /* ── v3.6.4 장군님 전용: 업힐(구배 ≥2.5%) + 본인 평균 대비 고파워(파워 배율 ≥1.22) 4초 유지 → "부왁부왁!" ── */
+    if (JEON_IDX >= 0) {
+      const i = JEON_IDX; const r = R[i]; let hold = 0;
+      for (let t = 0; t <= TMAX; t++) {
+        if (t >= r.finishSec) { hold = 0; continue; }
+        const d = riderDistance(r, t);
+        const gd = gradePctAt(Math.max(0.05, Math.min(KM - 0.05, d)));
+        const cond = gd >= 2.5 && estimatePowerMult(r, t) >= 1.22;
+        if (cond) hold++; else hold = 0;
+        if (hold === 4) add(t, 'buwak', i, 88);
+      }
+    }
+    /* 장군님 "부왁부왁!" 우선 — 같은 시각(±12초) 공통 업힐 어택·풀가스 후보는 양보 */
+    const buwakTimes = cands.filter(function (c) { return c.type === 'buwak'; }).map(function (c) { return c.t; });
+    if (buwakTimes.length) {
+      for (let k = cands.length - 1; k >= 0; k--) {
+        const c = cands[k];
+        if (c.type !== 'climb' && c.type !== 'fullgas') continue;
+        if (buwakTimes.some(function (bt) { return Math.abs(c.t - bt) <= 12; })) cands.splice(k, 1);
+      }
+    }
     cands.sort(function (a, b) { if (a.t !== b.t) return a.t - b.t; return b.pri - a.pri; });
     /* 경주 시간 기준 전역 8초 · 유형별·라이더별 쿨다운으로 추리기 */
-    const TCD = { pack: 300, ba: 240, bridge: 150, climb: 300, lastlap: 99999, fullgas: 300, sprint: 400, flow: 140, cadence: 200, nocat: 260 };
-    const RCD = { flow: 300, cadence: 420, nocat: 300, bridge: 150, climb: 300, sprint: 400, fullgas: 300 };
+    const TCD = { pack: 300, ba: 240, bridge: 150, climb: 300, lastlap: 99999, fullgas: 300, sprint: 400, flow: 140, cadence: 200, nocat: 260, buwak: 300 };
+    const RCD = { flow: 300, cadence: 420, nocat: 300, bridge: 150, climb: 300, sprint: 400, fullgas: 300, buwak: 300 };
     const lastT = {}, lastRT = {};
     const sel = []; let last = -999;
     cands.forEach(function (c) {
@@ -9784,11 +9814,46 @@ body.race-status-open{overflow:hidden;}
     return sel;
   }
 
-  /* ── 말풍선 DOM · 표시 스케줄러 (실시간 간격 2.2초 · 최대 2개 동시 · 겹침 회피) ── */
-  const SPEECH_CLOUD_SVG = '<svg class="sb-cloud" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
-    '<path class="sb-tail" d="M16,80 L11,99 L38,85 Z"/>' +
-    '<path d="M12,82 C2,78 0,62 9,55 C5,40 20,28 34,34 C40,18 60,12 73,23 C86,10 103,18 99,37 C108,44 104,62 94,67 C100,78 89,86 76,83 L18,83 C16,83 13,83 12,82 Z"/>' +
-    '</svg>';
+  /* ── 말풍선 DOM · 표시 스케줄러 (실시간 간격 2.2초 · 최대 2개 동시 · 겹침 회피) ──
+     v3.6.4 — 구름 크기를 글자 길이에 맞춰 자동 계산: 본문 실측 크기(bw×bh)를 구름 몸통 사각형으로 삼고
+     물결(bump)은 바깥으로만 튀어나오게 SVG path 를 매번 생성 → 글자가 구름 테두리 밖으로 0px 도 안 나감 */
+  const SPEECH_CLOUD_SVG = '<svg class="sb-cloud" aria-hidden="true" focusable="false">' +
+    '<path class="sb-tail" d=""/><path class="sb-cloud-shape" d=""/></svg>' +
+    '<span class="sb-body"><span class="sb-kicker"></span><span class="sb-quote"></span></span>';
+  function speechNum(v) { return Math.round(v * 10) / 10; }
+  function speechCloudPath(w, h) {
+    const b = Math.max(4, Math.min(9, Math.min(w, h) * 0.12));   /* 물결이 몸통 밖으로 튀어나오는 최대 px */
+    const r = Math.min(16, Math.max(6, h * 0.34));
+    const nTop = Math.max(2, Math.min(8, Math.round((w - 2 * r) / 40)));
+    const nSide = Math.max(2, Math.min(4, Math.round((h - 2 * r) / 26)));
+    function scallop(x0, y0, x1, y1, nx, ny, n) {
+      let d = '';
+      for (let i = 0; i < n; i++) {
+        const sx = x0 + (x1 - x0) * (i / n), sy = y0 + (y1 - y0) * (i / n);
+        const ex = x0 + (x1 - x0) * ((i + 1) / n), ey = y0 + (y1 - y0) * ((i + 1) / n);
+        if (i === 0) d += ' L' + speechNum(sx) + ',' + speechNum(sy);
+        const mx = (sx + ex) / 2 + nx * b * 2, my = (sy + ey) / 2 + ny * b * 2;
+        d += ' Q' + speechNum(mx) + ',' + speechNum(my) + ' ' + speechNum(ex) + ',' + speechNum(ey);
+      }
+      return d;
+    }
+    let d = 'M' + speechNum(r) + ',0';
+    d += scallop(r, 0, w - r, 0, 0, -1, nTop);
+    d += ' Q' + speechNum(w) + ',0 ' + speechNum(w) + ',' + speechNum(r);
+    d += scallop(w, r, w, h - r, 1, 0, nSide);
+    d += ' Q' + speechNum(w) + ',' + speechNum(h) + ' ' + speechNum(w - r) + ',' + speechNum(h);
+    d += scallop(w - r, h, r, h, 0, 1, nTop);
+    d += ' Q0,' + speechNum(h) + ' 0,' + speechNum(h - r);
+    d += scallop(0, h - r, 0, r, -1, 0, nSide);
+    d += ' Q0,0 ' + speechNum(r) + ',0 Z';
+    return d;
+  }
+  function speechTailPath(w, h) {
+    const ax = w * 0.19, bx = w * 0.115, cx = w * 0.37;
+    return 'M' + speechNum(ax) + ',' + speechNum(h - 3) +
+      ' L' + speechNum(bx) + ',' + speechNum(h + Math.max(9, Math.min(13, h * 0.2))) +
+      ' L' + speechNum(cx) + ',' + speechNum(h - 3) + ' Z';
+  }
   const speechState = { queue: [], active: [], lastShownAt: 0, cursor: 0, lastT: -1 };
   const SPEECH_MIN_GAP_MS = 2200;
   const SPEECH_LIFE_MS = 2900;
@@ -9815,8 +9880,10 @@ body.race-status-open{overflow:hidden;}
         if (ev.i === NOH_IDX) return { kicker: '😅 노찐', quote: '"아오~ 힘들어!"', follow: null };
         return { kicker: '💧 흐름주의 · ' + nm, quote: '"먼저 가… 난 틀렸어"', follow: null };
       case 'cadence':
-        return { kicker: '😅 ' + nm, quote: '"아, 페달을 놓나요?"', follow: { kicker: '💪 ' + nm, quote: '"이때 백 번만 더 굴려!"' } };
+        /* v3.6.4 — 2단 멘트 "이때 백 번만 더 굴려!" 화자 라벨 = 공개 별명 '백번더굴려' (실명 노출 0) */
+        return { kicker: '😅 ' + nm, quote: '"아, 페달을 놓나요?"', follow: { kicker: '💪 백번더굴려', quote: '"이때 백 번만 더 굴려!"' } };
       case 'nocat': return { kicker: '🐱 노찐', quote: '"야~옹!"', follow: null };
+      case 'buwak': return { kicker: '⚔️ 장군님', quote: '"부왁부왁!"', follow: null };
     }
     return null;
   }
@@ -9831,24 +9898,40 @@ body.race-status-open{overflow:hidden;}
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 340);
   }
 
-  function showSpeechBubble(ev) {
-    const content = bubbleContentFor(ev);
-    if (!content || !speechLayer) return;
-    const now = performance.now();
-    const rect = speechLayer.getBoundingClientRect();
-    const W = rect.width, H = rect.height;
-    if (W < 4 || H < 4) return;
-    const bubble = document.createElement('div');
-    bubble.className = 'speech-bubble';
-    bubble.dataset.type = ev.type;
-    bubble.setAttribute('role', 'status');
-    bubble.innerHTML = SPEECH_CLOUD_SVG +
-      '<span class="sb-kicker"></span><span class="sb-quote"></span>';
+  /* v3.6.4 — 글자 실측 폭(nowrap)을 재서 말풍선 폭을 px 로 직접 지정 (shrink-to-fit 레이아웃 흔들림 방지) */
+  function speechTextWidth(cls, text, host) {
+    const sp = document.createElement('span');
+    sp.className = cls;
+    sp.style.cssText = 'position:absolute; left:-99999px; top:0; visibility:hidden; white-space:nowrap; width:auto; max-width:none;';
+    sp.textContent = text;
+    host.appendChild(sp);
+    const w = sp.offsetWidth;   /* offsetWidth 는 조상 transform(scale) 영향을 받지 않는 레이아웃 px */
+    host.removeChild(sp);
+    return w;
+  }
+
+  /* 내용·크기(실측)·구름 path·위치를 한 번에 계산 (2단 멘트 교체 때 같은 rec 로 다시 호출) */
+  function layoutSpeechBubble(rec, content) {
+    const bubble = rec.el; const ev = rec.ev;
+    const W = rec.W, H = rec.H;
     bubble.querySelector('.sb-kicker').textContent = content.kicker;
     bubble.querySelector('.sb-quote').textContent = content.quote;
-    speechLayer.appendChild(bubble);
-    if (W < 520 || H < 300) bubble.classList.add('is-short');
+    bubble.classList.toggle('is-short', W < 520 || H < 300);
+    const body = bubble.querySelector('.sb-body');
+    const bcs = getComputedStyle(body);
+    const padX = parseFloat(bcs.paddingLeft) + parseFloat(bcs.paddingRight);
+    const landSmall = (W <= 1023 && W > H && H <= 560);
+    const maxW = Math.min(Math.floor(W * (landSmall ? 0.82 : (W < 520 || H < 300 ? 0.9 : 0.86))), landSmall ? 300 : 340);
+    const qW = speechTextWidth('sb-quote', content.quote, bubble);
+    const kW = speechTextWidth('sb-kicker', content.kicker, bubble);
+    const need = Math.ceil(Math.max(qW, kW) + padX) + 1;
+    bubble.style.width = Math.min(maxW, Math.max(72, need)) + 'px';
     const bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    const svg = bubble.querySelector('.sb-cloud');
+    svg.setAttribute('viewBox', '0 0 ' + bw + ' ' + bh);
+    svg.querySelector('.sb-tail').setAttribute('d', speechTailPath(bw, bh));
+    svg.querySelector('.sb-cloud-shape').setAttribute('d', speechCloudPath(bw, bh));
+    bubble.dataset.w = String(bw); bubble.dataset.h = String(bh);
     /* 말하는 라이더 마커 위를 기준점으로 (안 보이면 캔버스 중앙 위) */
     let ax = W * 0.5, ay = H * 0.36;
     for (let i = 0; i < lastMarkerScreens.length; i++) {
@@ -9870,14 +9953,15 @@ body.race-status-open{overflow:hidden;}
       const oy = Math.min(y + h, r.y + r.h) - Math.max(y, r.y);
       return (ox > 0 && oy > 0) ? ox * oy : 0;
     }
+    const pad = 14;   /* 구름 물결이 몸통 밖으로 튀어나오는 만큼(≤9px) + 여유 */
     let chosen = null;
     for (let ci = 0; ci < cands.length; ci++) {
       const cd = cands[ci];
       let x = ax + cd.dx - bw / 2;
       let y = ay + cd.dy - bh;
       if (ci === 3) y = ay + (lastMarkerScreens.length ? 22 : 20);
-      x = Math.max(6, Math.min(W - bw - 6, x));
-      y = Math.max(6, Math.min(H - bh - 6, y));
+      x = Math.max(pad, Math.min(W - bw - pad, x));
+      y = Math.max(pad, Math.min(H - bh - pad, y));
       let overlap = 0;
       for (let q = 0; q < speechState.active.length; q++) overlap += rectOverlap(x, y, bw, bh, speechState.active[q]);
       for (let q = 0; q < zones.length; q++) overlap += rectOverlap(x, y, bw, bh, zones[q]) * 2;
@@ -9886,7 +9970,23 @@ body.race-status-open{overflow:hidden;}
     }
     bubble.style.left = Math.round(chosen.x + bw / 2) + 'px';
     bubble.style.top = Math.round(chosen.y + bh) + 'px';
-    const rec = { el: bubble, x: chosen.x, y: chosen.y, w: bw, h: bh, follow: content.follow };
+    rec.x = chosen.x; rec.y = chosen.y; rec.w = bw; rec.h = bh;
+  }
+
+  function showSpeechBubble(ev) {
+    const content = bubbleContentFor(ev);
+    if (!content || !speechLayer) return;
+    const rect = speechLayer.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    if (W < 4 || H < 4) return;
+    const bubble = document.createElement('div');
+    bubble.className = 'speech-bubble';
+    bubble.dataset.type = ev.type;
+    bubble.setAttribute('role', 'status');
+    bubble.innerHTML = SPEECH_CLOUD_SVG;
+    speechLayer.appendChild(bubble);
+    const rec = { el: bubble, x: 0, y: 0, w: 0, h: 0, W: W, H: H, ev: ev, follow: content.follow };
+    layoutSpeechBubble(rec, content);
     speechState.active.push(rec);
     requestAnimationFrame(function () { bubble.classList.add('is-on'); });
     const total = content.follow ? (SPEECH_FOLLOW_MS + SPEECH_LIFE_MS) : SPEECH_LIFE_MS;
@@ -9895,8 +9995,7 @@ body.race-status-open{overflow:hidden;}
         if (!rec.el || !rec.el.parentNode) return;
         rec.el.classList.remove('is-on');
         void rec.el.offsetWidth;
-        rec.el.querySelector('.sb-kicker').textContent = content.follow.kicker;
-        rec.el.querySelector('.sb-quote').textContent = content.follow.quote;
+        layoutSpeechBubble(rec, content.follow);
         rec.el.classList.add('is-on');
       }, SPEECH_FOLLOW_MS);
     }
@@ -11864,12 +11963,12 @@ body.race-status-open{overflow:hidden;}
     { no: 12, name: '조라이더',     bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'jo',   awards: ['최다 벙장상'], exec: ['2기 운영진 회장'], st: { km: null, el: null, ac: null, mt: 96 } },
     { no: 8,  name: '지니렉카',     bike: 'WIAWIS Aero',        brand: 'WIAWIS',     vk: 'sj',   awards: ['헌신상'], exec: ['2기 운영진 스텝'], st: { km: 13965.1, el: 76492, ac: 297, mt: 78 } },
     { no: 7,  name: 'Flame_eye',    bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'yh',   exec: ['2기 운영진 스텝'], st: { km: 8762.9, el: 57168, ac: 105, mt: 65 } },
-    { no: 28, name: '서쪽이',       bike: 'Giant Liv Aero',     brand: 'GIANT',      vk: 'seo',  exec: ['2기 운영진 스텝'], st: { km: 2755.7, el: 13183, ac: 72, mt: 31 } },
+    { no: 28, name: '서흐름',       bike: 'Giant Liv Aero',     brand: 'GIANT',      vk: 'seo',  exec: ['2기 운영진 스텝'], st: { km: 2755.7, el: 13183, ac: 72, mt: 31 } },
     { no: 14, name: '토니정',       bike: 'Giant Propel',       brand: 'GIANT',      vk: 'jh',   exec: ['2기 운영진 스텝'], st: { km: 8545.0, el: 41232, ac: 265, mt: 25 } },
     { no: 24, name: '나름온순',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    exec: ['2기 운영진 스텝'], st: { km: 6257.1, el: 41076, ac: 174, mt: 16 } },
     { no: 18, name: 'DH CHO[RCS]',  bike: 'Pinarello Dogma',    brand: 'PINARELLO',  vk: 'dh',   exec: ['2기 운영진 스텝'], st: { km: 3713.5, el: 23599, ac: 125, mt: 5 } },
     { no: 2,  name: '순프린트',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    vk: 'hong', exec: ['1기 운영진 회장'], st: { km: 9222.7,  el: 58936, ac: 238, mt: 97 } },
-    { no: 27, name: 'RCS Rider #5', bike: 'FACTOR ONE',         brand: 'FACTOR',     vk: 'san',  exec: ['1기 운영진 스텝'], st: { km: 4239.2, el: 23400, ac: 82, mt: 51 } },
+    { no: 27, name: '리틀성진', bike: 'FACTOR ONE',         brand: 'FACTOR',     vk: 'san',  exec: ['1기 운영진 스텝'], st: { km: 4239.2, el: 23400, ac: 82, mt: 51 } },
     { no: 11, name: 'Lee sangaRCS', bike: 'LOOK',               brand: 'LOOK',       exec: ['1기 운영진 스텝'], st: { km: 5689.8, el: 27068, ac: 108, mt: 36 } },
     { no: 17, name: '🌟나바리',     bike: 'Giant TCR Pro',      brand: 'GIANT',      vk: 'sa',   exec: ['1기 운영진 스텝'], st: { km: 2298.5, el: 16449, ac: 74, mt: 16 } },
     { no: 5,  name: '장군님',       bike: 'Cannondale LAB71',   brand: 'CANNONDALE', vk: 'jeon', awards: ['벙 최다 참가상'], st: { km: 12246.9, el: 69651, ac: 218, mt: 66 } },
@@ -11878,8 +11977,8 @@ body.race-status-open{overflow:hidden;}
     { no: 30, name: '종민 김',      bike: 'Scott Foil',         brand: 'SCOTT',      st: { km: 0,      el: 0,     ac: 0,   mt: 53 } },
     { no: 13, name: 'RCS Rider #2', bike: 'Cervélo S5',         brand: 'CERVÉLO',    st: { km: 7295.2,  el: 34558, ac: 161, mt: 46 } },
     { no: 25, name: '쥐돌이',       bike: 'Scott RC',           brand: 'SCOTT',      st: { km: 6768.1,  el: 55637, ac: 392, mt: 40 } },
-    { no: 15, name: 'RCS Rider #3', bike: 'Colnago V5Rs',       brand: 'COLNAGO',    vk: 'gun',  st: { km: 7303.6,  el: 62349, ac: 141, mt: 30 } },
-    { no: 16, name: 'RCS Rider #4', bike: 'BMC Teammachine',    brand: 'BMC',        vk: 'gw',   st: { km: 7518.7,  el: 45303, ac: 203, mt: 28 } },
+    { no: 15, name: '거니렉카', bike: 'Colnago V5Rs',       brand: 'COLNAGO',    vk: 'gun',  st: { km: 7303.6,  el: 62349, ac: 141, mt: 30 } },
+    { no: 16, name: '우경', bike: 'BMC Teammachine',    brand: 'BMC',        vk: 'gw',   st: { km: 7518.7,  el: 45303, ac: 203, mt: 28 } },
     { no: 19, name: 'changkil son', bike: 'Giant TCR',          brand: 'GIANT',      st: { km: 2715.2,  el: 19759, ac: 67, mt: 28 } },
     { no: 23, name: 'Sungju Jung',  bike: 'Giant TCR Pro',      brand: 'GIANT',      st: { km: 6281.1,  el: 41213, ac: 167, mt: 24 } },
     { no: 10, name: 'RCS Rider #1', bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 5346.3,  el: 31713, ac: 118, mt: 24 } },
