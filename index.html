@@ -7261,11 +7261,12 @@ body.race-status-open{overflow:hidden;}
       zoom = 1.16;
     }
     if (DIRECTOR.overZoom > 0) zoom = Math.max(zoom, 1 + (OVERTAKE_ZOOM - 1) * Math.min(1, DIRECTOR.overZoom));
-    /* v3.6 — 1x 실시간 배속: 카메라를 크게 확대(≈3.2~4.2x)해 페달링·이동이 눈에 띄게 · 선택/선두 라이더 중심 추적 */
+    /* v3.6.1 — 1x 실시간 배속: 코스 3D 카메라를 초근접 확대(zoomK≈12, 실효 ≈19x)해 도로·라이더 간 실제 간격(드로프·어택·팩)이 또렷하게 · 선택/선두 라이더 중심 추적
+       (아바타 스프라이트 픽셀 크기는 v3.6 1x 값 그대로 — drawReplay3D 쪽 AVATAR_ZOOM_CAP) */
     const oneX = flybyState.speedPicked && flybyState.speed === 1;
     let cxT = wx * 0.82, cyT = wy * 0.82;
-    if (oneX) { zoom = Math.max(zoom, 2.42); cxT = wx; cyT = wy; }
-    if (isShortLandscapeReplay()) zoom *= 0.86;   /* v3.4 — 모바일 가로는 줌을 살짝 완화해 머리 위 잘림 0 · 1x(2.42×0.86=2.08 → 실효 3.29x) */
+    if (oneX) { zoom = Math.max(zoom, 12.0); cxT = wx; cyT = wy; }
+    if (isShortLandscapeReplay()) zoom *= 0.86;   /* v3.4 — 모바일 가로는 줌을 살짝 완화해 머리 위 잘림 0 · 1x(12.0×0.86=10.32) */
     return { yaw: yaw, pitch: pitch, zoom: zoom, wx: wx, wy: wy, wz: wz, cx: cxT, cy: cyT };
   }
 
@@ -8694,7 +8695,9 @@ body.race-status-open{overflow:hidden;}
     const yaw = autoCam ? DIRECTOR.cam.yaw : replayView.yaw;
     const pitch = autoCam ? DIRECTOR.cam.pitch : replayView.pitch;
     const zoomRaw = autoCam ? DIRECTOR.cam.zoom : (replayView.zoom || 1);
-    const zoomK = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoomRaw));
+    /* v3.6.1 — 자동 중계(1x 초근접)는 zoomK≈12 허용, 수동 줌은 ZOOM_MIN~ZOOM_MAX(2.4) 그대로 */
+    const CAM_ZOOM_MAX = 12.5;
+    const zoomK = Math.max(ZOOM_MIN, Math.min(autoCam ? CAM_ZOOM_MAX : ZOOM_MAX, zoomRaw));
     const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
     const cp = Math.cos(pitch), sp = Math.sin(pitch);
     const small = replayW < 520;
@@ -9233,7 +9236,11 @@ body.race-status-open{overflow:hidden;}
         const avImg = avKey ? avatarImages[avKey] : null;
         if (avImg && avImg.complete && avImg.naturalWidth) {
           /* ── 3D 피규어 아바타 마커 — 속도 연동 바운스·댄싱 기울기(재생 중만), 일시정지 시 정지 ── */
-          const zoomK = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, cam.auto ? DIRECTOR.cam.zoom : (replayView.zoom || 1)));
+          /* v3.6.1 — 1x 초근접 카메라 확대(zoomK≈12)에서도 아바타 스프라이트 픽셀 크기는 v3.6 1x 값 그대로 유지:
+             크기 보정 배율은 v3.6 1x 값(2.42 · 모바일 가로 ×0.86)에서 캡 */
+          const rawZoomK = cam.auto ? DIRECTOR.cam.zoom : (replayView.zoom || 1);
+          const AVATAR_ZOOM_CAP = 2.42 * (isShortLandscapeReplay() ? 0.86 : 1);
+          const zoomK = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, AVATAR_ZOOM_CAP, rawZoomK));
           const zoomBoost = zoomK >= 1 ? 1 + (zoomK - 1) * 0.24 : 1 - (1 - zoomK) * 0.10;
           const leadBoost = (it.i === leader) ? 1.06 : 1;
           const tt = Math.max(0, Math.min(r.finishSec, t));
