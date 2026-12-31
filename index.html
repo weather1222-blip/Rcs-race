@@ -12030,13 +12030,15 @@ body.race-status-open{overflow:hidden;}
     if (!v) return;
     try { v.pause(); } catch (err) {}
   }
+  /* v3.6.1 — 이력이 실제로 있는 사람에게만 섹션을 렌더링 (없는 사람은 빈 안내 문구·박스 자체를 숨김) */
   function buildRosterHistoryHtml(m) {
     const awards = rosterAwards(m), exec = rosterExec(m), st = rosterStats(m);
-    let html = '<section class="roster-hcard" aria-label="2026 RCS 시상 내역"><h4>🏆 2026 RCS 시상 내역</h4>';
+    let html = '';
     if (awards.length) {
-      html += '<div class="rh-awards">' + awards.map(function (a) { return '<span class="rh-award">🏆 ' + escHtml(a) + '</span>'; }).join('') + '</div>';
-    } else html += '<p class="rh-none">확정된 2026 시상 내역이 없어요.</p>';
-    html += '</section>';
+      html += '<section class="roster-hcard" aria-label="2026 RCS 시상 내역"><h4>🏆 2026 RCS 시상 내역</h4>' +
+        '<div class="rh-awards">' + awards.map(function (a) { return '<span class="rh-award">🏆 ' + escHtml(a) + '</span>'; }).join('') + '</div>' +
+        '</section>';
+    }
     html += '<section class="roster-hcard" aria-label="2026 연말 결산 기록"><h4>📊 2026 연말 결산 기록</h4>';
     if (rosterHasStats(m)) {
       html += '<div class="rh-stats">' +
@@ -12047,11 +12049,11 @@ body.race-status-open{overflow:hidden;}
         '</div>';
     } else html += '<p class="rh-none">공개된 2026 스트라바 기록이 없어요.</p>';
     html += '</section>';
-    html += '<section class="roster-hcard" aria-label="2026 운영진 활동 이력"><h4>🎖 2026 운영진 활동 이력</h4>';
     if (exec.length) {
-      html += '<ul class="rh-list">' + exec.map(function (x) { return '<li><span aria-hidden="true">🎖</span>' + escHtml(x) + '</li>'; }).join('') + '</ul>';
-    } else html += '<p class="rh-none">2026 운영진 활동 이력이 없어요.</p>';
-    html += '</section>';
+      html += '<section class="roster-hcard" aria-label="2026 운영진 활동 이력"><h4>🎖 2026 운영진 활동 이력</h4>' +
+        '<ul class="rh-list">' + exec.map(function (x) { return '<li><span aria-hidden="true">🎖</span>' + escHtml(x) + '</li>'; }).join('') + '</ul>' +
+        '</section>';
+    }
     return html;
   }
 
