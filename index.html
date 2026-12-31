@@ -4695,7 +4695,7 @@ body.race-status-open{overflow:hidden;}
       <div class="roster-history" id="rosterHistory"></div>
       <div class="roster-modal-nav">
         <button type="button" class="roster-nav-btn" id="rosterPrev" aria-label="이전 선수">← 이전</button>
-        <span class="roster-modal-pos" id="rosterModalPos">1 / 29</span>
+        <span class="roster-modal-pos" id="rosterModalPos">1 / 30</span>
         <button type="button" class="roster-nav-btn" id="rosterNext" aria-label="다음 선수">다음 →</button>
       </div>
     </div>
@@ -11861,37 +11861,40 @@ body.race-status-open{overflow:hidden;}
      · 이미지: roster/roster_NN.webp (400×533 · loading="lazy")
      ════════════════════════════════════════════════════════════════════ */
   const ROSTER_MEMBERS = [
-    { no: 1,  name: '이피디',       bike: 'S-Works Tarmac SL6',  brand: 'S-WORKS',    vk: 'lee',  awards: ['봉사상'], exec: ['1기 운영진 스텝'], st: { km: 12483.7, el: 61444, ac: 198, mt: 100 } },
-    { no: 2,  name: '순프린트',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    vk: 'hong', exec: ['1기 운영진 회장'], st: { km: 9222.7,  el: 58936, ac: 238, mt: 97 } },
-    { no: 3,  name: '그분',         bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'han',  st: { km: null, el: null, ac: null, mt: 13 } },
-    { no: 4,  name: '노찐',         bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'noh',  awards: ['최다 이슈상'], st: { km: 5656.0,  el: 34422, ac: 115, mt: 60 } },
-    { no: 5,  name: '장군님',       bike: 'Cannondale LAB71',   brand: 'CANNONDALE', vk: 'jeon', awards: ['벙 최다 참가상'], st: { km: 12246.9, el: 69651, ac: 218, mt: 66 } },
-    { no: 6,  name: '올리비아',     bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'kw',   st: { km: 7480.2,  el: 44033, ac: 99,  mt: 53 } },
-    { no: 7,  name: 'Flame_eye',    bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'yh',   exec: ['2기 운영진 스텝'], st: { km: 8762.9, el: 57168, ac: 105, mt: 65 } },
-    { no: 8,  name: '지니렉카',     bike: 'WIAWIS Aero',        brand: 'WIAWIS',     vk: 'sj',   awards: ['헌신상'], exec: ['2기 운영진 스텝'], st: { km: 13965.1, el: 76492, ac: 297, mt: 78 } },
-    { no: 9,  name: 'jaeil lee',    bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 6925.4,  el: 24337, ac: 155, mt: 21 } },
-    { no: 10, name: 'RCS Rider #1', bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 5346.3,  el: 31713, ac: 118, mt: 24 } },
-    { no: 11, name: 'Lee sangaRCS', bike: 'LOOK',               brand: 'LOOK',       exec: ['1기 운영진 스텝'], st: { km: 5689.8, el: 27068, ac: 108, mt: 36 } },
     { no: 12, name: '조라이더',     bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'jo',   awards: ['최다 벙장상'], exec: ['2기 운영진 회장'], st: { km: null, el: null, ac: null, mt: 96 } },
-    { no: 13, name: 'RCS Rider #2', bike: 'Cervélo S5',         brand: 'CERVÉLO',    st: { km: 7295.2,  el: 34558, ac: 161, mt: 46 } },
+    { no: 8,  name: '지니렉카',     bike: 'WIAWIS Aero',        brand: 'WIAWIS',     vk: 'sj',   awards: ['헌신상'], exec: ['2기 운영진 스텝'], st: { km: 13965.1, el: 76492, ac: 297, mt: 78 } },
+    { no: 7,  name: 'Flame_eye',    bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'yh',   exec: ['2기 운영진 스텝'], st: { km: 8762.9, el: 57168, ac: 105, mt: 65 } },
+    { no: 28, name: '서쪽이',       bike: 'Giant Liv Aero',     brand: 'GIANT',      vk: 'seo',  exec: ['2기 운영진 스텝'], st: { km: 2755.7, el: 13183, ac: 72, mt: 31 } },
     { no: 14, name: '토니정',       bike: 'Giant Propel',       brand: 'GIANT',      vk: 'jh',   exec: ['2기 운영진 스텝'], st: { km: 8545.0, el: 41232, ac: 265, mt: 25 } },
+    { no: 24, name: '나름온순',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    exec: ['2기 운영진 스텝'], st: { km: 6257.1, el: 41076, ac: 174, mt: 16 } },
+    { no: 18, name: 'DH CHO[RCS]',  bike: 'Pinarello Dogma',    brand: 'PINARELLO',  vk: 'dh',   exec: ['2기 운영진 스텝'], st: { km: 3713.5, el: 23599, ac: 125, mt: 5 } },
+    { no: 2,  name: '순프린트',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    vk: 'hong', exec: ['1기 운영진 회장'], st: { km: 9222.7,  el: 58936, ac: 238, mt: 97 } },
+    { no: 27, name: 'RCS Rider #5', bike: 'FACTOR ONE',         brand: 'FACTOR',     vk: 'san',  exec: ['1기 운영진 스텝'], st: { km: 4239.2, el: 23400, ac: 82, mt: 51 } },
+    { no: 11, name: 'Lee sangaRCS', bike: 'LOOK',               brand: 'LOOK',       exec: ['1기 운영진 스텝'], st: { km: 5689.8, el: 27068, ac: 108, mt: 36 } },
+    { no: 17, name: '🌟나바리',     bike: 'Giant TCR Pro',      brand: 'GIANT',      vk: 'sa',   exec: ['1기 운영진 스텝'], st: { km: 2298.5, el: 16449, ac: 74, mt: 16 } },
+    { no: 5,  name: '장군님',       bike: 'Cannondale LAB71',   brand: 'CANNONDALE', vk: 'jeon', awards: ['벙 최다 참가상'], st: { km: 12246.9, el: 69651, ac: 218, mt: 66 } },
+    { no: 4,  name: '노찐',         bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'noh',  awards: ['최다 이슈상'], st: { km: 5656.0,  el: 34422, ac: 115, mt: 60 } },
+    { no: 6,  name: '올리비아',     bike: 'S-Works Tarmac SL8', brand: 'S-WORKS',    vk: 'kw',   st: { km: 7480.2,  el: 44033, ac: 99,  mt: 53 } },
+    { no: 30, name: '종민 김',      bike: 'Scott Foil',         brand: 'SCOTT',      st: { km: 0,      el: 0,     ac: 0,   mt: 53 } },
+    { no: 13, name: 'RCS Rider #2', bike: 'Cervélo S5',         brand: 'CERVÉLO',    st: { km: 7295.2,  el: 34558, ac: 161, mt: 46 } },
+    { no: 25, name: '쥐돌이',       bike: 'Scott RC',           brand: 'SCOTT',      st: { km: 6768.1,  el: 55637, ac: 392, mt: 40 } },
     { no: 15, name: 'RCS Rider #3', bike: 'Colnago V5Rs',       brand: 'COLNAGO',    vk: 'gun',  st: { km: 7303.6,  el: 62349, ac: 141, mt: 30 } },
     { no: 16, name: 'RCS Rider #4', bike: 'BMC Teammachine',    brand: 'BMC',        vk: 'gw',   st: { km: 7518.7,  el: 45303, ac: 203, mt: 28 } },
-    { no: 17, name: '🌟나바리',     bike: 'Giant TCR Pro',      brand: 'GIANT',      vk: 'sa',   exec: ['1기 운영진 스텝'], st: { km: 2298.5, el: 16449, ac: 74, mt: 16 } },
-    { no: 18, name: 'DH CHO[RCS]',  bike: 'Pinarello Dogma',    brand: 'PINARELLO',  vk: 'dh',   exec: ['2기 운영진 스텝'], st: { km: 3713.5, el: 23599, ac: 125, mt: 5 } },
     { no: 19, name: 'changkil son', bike: 'Giant TCR',          brand: 'GIANT',      st: { km: 2715.2,  el: 19759, ac: 67, mt: 28 } },
+    { no: 23, name: 'Sungju Jung',  bike: 'Giant TCR Pro',      brand: 'GIANT',      st: { km: 6281.1,  el: 41213, ac: 167, mt: 24 } },
+    { no: 10, name: 'RCS Rider #1', bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 5346.3,  el: 31713, ac: 118, mt: 24 } },
+    { no: 26, name: '넘버쓰리',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    awards: ['멀티플레이어상'], st: { km: 4634.7, el: 27960, ac: 38, mt: 24 } },
+    { no: 9,  name: 'jaeil lee',    bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 6925.4,  el: 24337, ac: 155, mt: 21 } },
     { no: 20, name: 'RCS hakmo',    bike: 'Pinarello Dogma',    brand: 'PINARELLO',  st: { km: 8966.4,  el: 29098, ac: 211, mt: 15 } },
     { no: 21, name: 'JJ kang',      bike: 'Scott Addict',       brand: 'SCOTT',      st: { km: 9147.0,  el: 38497, ac: 155, mt: 14 } },
-    { no: 22, name: 'Seokhwan Ko',  bike: 'Canyon Aeroad',      brand: 'CANYON',     st: { km: 2636.2,  el: 8619,  ac: 112, mt: 4 } },
-    { no: 23, name: 'Sungju Jung',  bike: 'Giant TCR Pro',      brand: 'GIANT',      st: { km: 6281.1,  el: 41213, ac: 167, mt: 24 } },
-    { no: 24, name: '나름온순',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    exec: ['2기 운영진 스텝'], st: { km: 6257.1, el: 41076, ac: 174, mt: 16 } },
-    { no: 25, name: '쥐돌이',       bike: 'Scott RC',           brand: 'SCOTT',      st: { km: 6768.1,  el: 55637, ac: 392, mt: 40 } },
-    { no: 26, name: '넘버쓰리',     bike: 'Cervélo S5',         brand: 'CERVÉLO',    awards: ['멀티플레이어상'], st: { km: 4634.7, el: 27960, ac: 38, mt: 24 } },
-    { no: 27, name: 'RCS Rider #5', bike: 'FACTOR ONE',         brand: 'FACTOR',     vk: 'san',  exec: ['1기 운영진 스텝'], st: { km: 4239.2, el: 23400, ac: 82, mt: 51 } },
-    { no: 28, name: '서쪽이',       bike: 'Giant Liv Aero',     brand: 'GIANT',      vk: 'seo',  exec: ['2기 운영진 스텝'], st: { km: 2755.7, el: 13183, ac: 72, mt: 31 } },
+    { no: 3,  name: '그분',         bike: 'Canyon Aeroad',      brand: 'CANYON',     vk: 'han',  st: { km: null, el: null, ac: null, mt: 13 } },
     { no: 29, name: '흑곰',         bike: 'Giant TCR',          brand: 'GIANT',      st: { km: 10635.3, el: 43855, ac: 141, mt: 11 } },
-    { no: 30, name: '종민 김',      bike: 'Scott Foil',         brand: 'SCOTT',      st: { km: 0,      el: 0,     ac: 0,   mt: 53 } }
+    { no: 22, name: 'Seokhwan Ko',  bike: 'Canyon Aeroad',      brand: 'CANYON',     st: { km: 2636.2,  el: 8619,  ac: 112, mt: 4 } },
+    { no: 1,  name: '이피디',       bike: 'S-Works Tarmac SL6',  brand: 'S-WORKS',    vk: 'lee',  awards: ['봉사상'], exec: ['1기 운영진 스텝'], st: { km: 12483.7, el: 61444, ac: 198, mt: 100 } },
   ];
+  /* v3.6.3 — 도감 표시 순서: ① 2기 운영진(회장 조라이더 → 스텝 벙 참석↓·마일리지↓) ② 1기 운영진(회장 순프린트 → 스텝) ③ 나머지 회원(벙 참석↓·마일리지↓) ④ 이피디는 맨 끝(#30)
+     · 배열 순서 = 화면 표시 순서(pos). m.no 는 이미지 파일 매핑(roster_NN.webp) 전용으로 종전 그대로 둔다. */
+  function rosterPos(m) { const i = ROSTER_MEMBERS.indexOf(m); return i < 0 ? m.no : i + 1; }
   const ROSTER_BRAND_FILTERS = ['S-WORKS', 'CERVÉLO', 'PINARELLO', 'GIANT', 'CANYON', 'SCOTT'];
   const rosterState = { filter: 'all', brand: null, view: [] };
   const rosterModalState = { idx: -1 };
@@ -11957,7 +11960,8 @@ body.race-status-open{overflow:hidden;}
         const btn = el('button', 'roster-card' + (m.pending ? ' is-pending' : ''));
         btn.type = 'button';
         btn.dataset.no = String(m.no);
-        btn.setAttribute('aria-label', m.name + ' — ' + m.bike + ', 아바타 크게 보기');
+        btn.dataset.pos = String(rosterPos(m));
+        btn.setAttribute('aria-label', '#' + rosterPad2(rosterPos(m)) + ' ' + m.name + ' — ' + m.bike + ', 아바타 크게 보기');
         const thumb = el('span', 'roster-thumb' + (m.pending ? ' is-pending' : ''));
         const img = document.createElement('img');
         img.src = m.pending ? ROSTER_PLACEHOLDER_SVG : ('roster/roster_' + rosterPad2(m.no) + '.webp');
@@ -11969,7 +11973,7 @@ body.race-status-open{overflow:hidden;}
         img.draggable = false;
         thumb.appendChild(img);
         const no = el('span', 'roster-no');
-        no.textContent = '#' + rosterPad2(m.no);
+        no.textContent = '#' + rosterPad2(rosterPos(m));
         thumb.appendChild(no);
         if (rosterHasVideo(m)) {
           const vb = el('span', 'roster-video-badge');
@@ -12093,7 +12097,7 @@ body.race-status-open{overflow:hidden;}
       const p = player.play(); if (p && p.catch) p.catch(function () {});
     }
     const set = function (id, txt) { const e = document.getElementById(id); if (e) e.textContent = txt; };
-    set('rosterModalNo', '#' + rosterPad2(m.no) + ' · RCS 3D ROSTER');
+    set('rosterModalNo', '#' + rosterPad2(rosterPos(m)) + ' · RCS 3D ROSTER');
     set('rosterModalName', m.name);
     set('rosterModalBrand', m.brand);
     set('rosterModalBike', m.bike);
