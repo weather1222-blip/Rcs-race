@@ -12892,7 +12892,7 @@ body.is-replay-fullfit .rfo-rotate-hint:not([hidden]){display:flex;}
      ════════════════════════════════════════════════════════════════════ */
   const RACE_STATUS_VALUES = ['idle', 'preparing', 'live', 'aggregating'];
   /* 2027-01-01 09:00 정각 전환 예약 지점: 아래 값을 'preparing' → 'live' 로 바꿔 배포 */
-  const RACE_STATUS_DEFAULT = 'live';
+  const RACE_STATUS_DEFAULT = 'aggregating';
   const RSO_RACE_START_MS = Date.parse('2027-01-01T09:00:00+09:00');
   const RSO_RACE_AGG_MS = Date.parse('2027-01-01T10:30:00+09:00');
   /* 오늘(2027-01-01) 참가 라인업 9명 — 공개 표시명만(실명 0) · 순프린트 제외(사용자 확정)
